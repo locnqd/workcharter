@@ -1457,7 +1457,6 @@ class WorktreeTests(RepoTestCase):
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn("1 other git repo,", res.stderr)
 
-
     def _finished(self, slug: str) -> tuple[str, Path]:
         """A committed, done item with a worktree that holds nothing Git does not know."""
         item = self.setup_item(slug)
@@ -1465,117 +1464,224 @@ class WorktreeTests(RepoTestCase):
         record.write_text(_lib.set_fm_value(record.read_text(encoding="utf-8"), "status", "done"), encoding="utf-8")
         git(self.repo, "add", "-A")
         git(self.repo, "commit", "-qm", slug)
-        return item, Path(self.ok("worktree", "create", item))
+        return item, Path(self.ok("worktree", "create", item)).resolve()
 
     @staticmethod
-    def _put(path: Path, text: str) -> Path:
+    def _put(path: Path, text: str = "keep me\n") -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         return path
 
-    def _stops(self, item: str, wt: Path, *args: str) -> str:
-        """The removal refuses; the worktree stays and the main checkout gets no plan."""
-        plans = self.repo / "work" / "plans"
-        before = sorted(plans.rglob("*"))
-        out = self.fails("worktree", "remove", item, *args)
-        self.assertIn("nothing removed", out)
-        self.assertTrue(wt.is_dir())
-        self.assertEqual(sorted(plans.rglob("*")), before)
-        return out
+    @staticmethod
+    def _files(top: Path) -> dict[str, str]:
+        return {p.relative_to(top).as_posix(): p.read_bytes().hex() for p in top.rglob("*") if p.is_file()}
 
-    def test_worktree_remove_moves_plans_to_the_main_checkout(self) -> None:
-        item, wt = self._finished("plans-move")
-        self._put(wt / "work" / "plans" / "2026-01-01-topic" / "plan.md", "private plan\n")
-        out = self.ok("worktree", "remove", item)
+    def _gone_to(self, wt: Path) -> Path:
+        return self.repo.resolve().parent / f"{self.repo.name}-removed" / wt.name
+
+    def _moves(self, item: str, wt: Path, *args: str) -> Path:
+        """The removal moves the folder with every file in it, and says where."""
+        before = self._files(wt)
+        out = self.ok("worktree", "remove", item, *args)
+        target = self._gone_to(wt)
+        self.assertIn(str(target), out)
         self.assertFalse(wt.exists())
-        self.assertIn("work/plans/2026-01-01-topic/plan.md", out)
-        moved = self.repo / "work" / "plans" / "2026-01-01-topic" / "plan.md"
-        self.assertEqual(moved.read_text(encoding="utf-8"), "private plan\n")
-        self.assertEqual(git(self.repo, "status", "--porcelain"), "")
+        self.assertEqual(self._files(target), before)
+        return target
 
-    def test_worktree_remove_keeps_both_plans_of_one_name(self) -> None:
-        item, wt = self._finished("plans-clash")
-        plans = self.repo / "work" / "plans"
-        self._put(plans / "p.md", "main\n")
-        self._put(plans / f"p.from-{item}.md", "older\n")
-        self._put(plans / "same.md", "same\n")
-        self._put(wt / "work" / "plans" / "p.md", "worktree\n")
-        self._put(wt / "work" / "plans" / "same.md", "same\n")
-        out = self.ok("worktree", "remove", item)
-        self.assertFalse(wt.exists())
-        self.assertIn(f"p.from-{item}-2.md", out)
-        self.assertEqual({p.name: p.read_text(encoding="utf-8") for p in plans.iterdir()},
-                         {"p.md": "main\n", f"p.from-{item}.md": "older\n", f"p.from-{item}-2.md": "worktree\n",
-                          "same.md": "same\n"})
+    def _stops(self, item: str, wt: Path, reason: str, *args: str) -> None:
+        """The removal refuses and changes nothing: no file, no registration, no waiting question."""
+        before = self._files(wt), git(self.repo, "worktree", "list", "--porcelain"), self._files(self.repo / "work")
+        self.assertIn(reason, self.fails("worktree", "remove", item, *args))
+        self.assertEqual((self._files(wt), git(self.repo, "worktree", "list", "--porcelain"),
+                          self._files(self.repo / "work")), before)
 
-    def test_worktree_remove_stops_for_an_ignored_or_untracked_file(self) -> None:
-        item, wt = self._finished("other-files")
-        self._put(wt / "work" / "plans" / "p.md", "plan\n")
-        for name in (".env", "notes.txt", "dist/out.bin"):
-            with self.subTest(name=name):
-                path = self._put(wt / name, "keep me\n")
-                out = self._stops(item, wt)
-                self.assertIn(name.split("/")[0], out)
-                self.assertEqual(path.read_text(encoding="utf-8"), "keep me\n")
-                path.unlink()
-        self.assertFalse((self.repo / "work" / "plans" / "p.md").exists())
-        self.ok("worktree", "remove", item)
+    def test_worktree_remove_moves_files_that_git_ignores(self) -> None:
+        item, wt = self._finished("ignored")
+        for name in (".env", "work/plans/topic/plan.md", "work/plans/.venv/plan.md", "project.pyc/.env", "dist/out.bin"):
+            self._put(wt / name)
+        self._moves(item, wt)
 
-    def test_worktree_remove_is_not_stopped_by_what_can_be_made_again(self) -> None:
-        item, wt = self._finished("caches")
-        for name in ("tools/__pycache__/x.cpython-313.pyc", "stray.pyc", ".DS_Store", "node_modules/a/b.js", ".venv/c",
-                     ".pytest_cache/d", "work/.locks/written.json"):
-            self._put(wt / name, "x\n")
-        (wt / "work" / "items" / item / "scratch").mkdir(parents=True)  # ignored and empty
-        self.ok("worktree", "remove", item)
-        self.assertFalse(wt.exists())
+    def test_worktree_remove_moves_what_git_status_does_not_show(self) -> None:
+        item, wt = self._finished("unseen")
+        self._put(wt / "demo" / ".git" / "notes.txt")
+        for flag, name in (("--assume-unchanged", "README.md"), ("--skip-worktree", "AGENTS.md")):
+            git(wt, "update-index", flag, name)
+            self._put(wt / name, "edited\n")
+        self._moves(item, wt)
 
-    def test_worktree_remove_keeps_text_written_by_hand_next_to_questions(self) -> None:
-        item, wt = self._finished("hand-notes")
-        queue = self._put(wt / "work" / "HUMAN.md", "## My notes\n\nAsk about the disks.\n")
-        self.assertIn("work/HUMAN.md", self._stops(item, wt))
-        self.assertTrue(queue.is_file())
-
-    def test_worktree_remove_refuses_a_link_in_plans(self) -> None:
-        item, wt = self._finished("plans-link")
-        outside = self._put(self.repo.parent / "outside" / "secret.md", "outside\n")
-        self._put(wt / "work" / "plans" / "p.md", "plan\n")
-        main_plans = self.repo / "work" / "plans"
-        shutil.rmtree(main_plans, ignore_errors=True)
-        for link, target in ((wt / "work" / "plans" / "linked.md", outside),
-                             (wt / "work" / "plans" / "folder", outside.parent),
-                             (main_plans / "linked.md", outside),
-                             (main_plans, outside.parent)):
-            with self.subTest(link=str(link)):
-                link.parent.mkdir(parents=True, exist_ok=True)
-                link.symlink_to(target, target_is_directory=target.is_dir())
-                for force in ((), ("--force",)):
-                    out = self.fails("worktree", "remove", item, *force)
-                    self.assertIn("symbolic link", out)
-                    self.assertIn(link.name, out)
-                    self.assertTrue((wt / "work" / "plans" / "p.md").is_file())
-                self.assertEqual(sorted(p.name for p in outside.parent.iterdir()), ["secret.md"])
-                link.unlink()
-                shutil.rmtree(main_plans, ignore_errors=True)
-
-    def test_worktree_remove_force_moves_plans_and_says_what_it_deletes(self) -> None:
-        item, wt = self._finished("forced")
-        self._put(wt / "work" / "plans" / "p.md", "plan\n")
-        self._put(wt / ".env", "TOKEN=x\n")
-        self._put(wt / "notes.txt", "n\n")
+    def test_worktree_remove_moves_uncommitted_work_only_with_force(self) -> None:
+        item, wt = self._finished("uncommitted")
+        self._put(wt / ".venv", "a regular file\n")
+        self._stops(item, wt, ".venv")
         self._put(wt / "README.md", "changed\n")
-        out = self.ok("worktree", "remove", item, "--force")
-        self.assertFalse(wt.exists())
-        self.assertEqual((self.repo / "work" / "plans" / "p.md").read_text(encoding="utf-8"), "plan\n")
-        for name in (".env", "notes.txt", "README.md", "work/plans/p.md"):
-            self.assertIn(name, out)
-        self.assertNotIn("TOKEN", out)
+        self._moves(item, wt, "--force")
 
-    def test_worktree_remove_moves_nothing_from_a_locked_worktree(self) -> None:
-        item, wt = self._finished("locked")
-        self._put(wt / "work" / "plans" / "p.md", "plan\n")
-        git(self.repo, "worktree", "lock", str(wt))
-        self.assertIn("locked", self._stops(item, wt, "--force"))
+    @unittest.skipIf(os.name != "posix" or getattr(os, "geteuid", lambda: -1)() == 0, "needs POSIX permissions")
+    def test_worktree_remove_and_folders_without_write_permission(self) -> None:
+        item, wt = self._finished("read-only")
+        for name in (".env", "closed/file.txt"):
+            self._put(wt / name)
+        for folder in (wt / "closed", self._gone_to(wt) / "closed", wt):
+            self.addCleanup(lambda f=folder: f.exists() and f.chmod(0o755))
+        (wt / "closed").chmod(0o555)
+        self._moves(item, wt, "--force")
+        self.ok("worktree", "create", item)
+        wt.chmod(0o555)  # the folder itself: some systems cannot move it then
+        self._stops(item, wt, "no permission", "--force")
+
+    def test_worktree_remove_refuses_what_cannot_move_in_one_step(self) -> None:
+        item, wt = self._finished("stuck")
+        self._put(wt / "work" / "HUMAN.md", "### Q-0001: Waits?\n- on_hold: x\n")
+        git(self.repo, "worktree", "lock", "--reason", "in use", str(wt))
+        self._stops(item, wt, "is locked in use", "--force")
+        git(self.repo, "worktree", "unlock", str(wt))
+        git(self.repo, "worktree", "add", "-q", "--detach", str(wt / "inner"))
+        self._stops(item, wt, "another worktree lies inside", "--force")
+        git(self.repo, "worktree", "remove", str(wt / "inner"))
+        self._moves_question(item, wt)
+        git(self.repo, "switch", "-qc", f"item/{item}-x")  # the main checkout itself on an item branch
+        git(self.repo, "branch", "-m", f"item/{item}")
+        self._stops(item, self.repo, "main checkout", "--force")
+
+    def _moves_question(self, item: str, wt: Path) -> None:
+        self.ok("worktree", "remove", item, "--force")
+        self.assertTrue(self._gone_to(wt).is_dir())
+        self.assertIn("Q-0001", (self.repo / "work" / "HUMAN.md").read_text(encoding="utf-8"))
+
+    def test_worktree_remove_refuses_another_disk(self) -> None:
+        import worktree
+
+        item, wt = self._finished("other-disk")
+        self._put(wt / ".env")
+        real = Path.stat
+
+        def stat(path: Path, **kwargs):
+            found = real(path, **kwargs)
+            return mock.Mock(wraps=found, st_dev=-1, st_mode=found.st_mode) if path == wt else found
+
+        before = self._files(wt)
+        with mock.patch.object(Path, "stat", stat), self.assertRaisesRegex(ValueError, "nothing removed: .* another disk"):
+            worktree.remove(self.repo, item, force=True)
+        self.assertEqual(self._files(wt), before)
+        self.assertFalse(self._gone_to(wt).parent.exists())
+
+    def test_worktree_remove_refuses_a_checked_out_submodule(self) -> None:
+        lib = self._other_repo("lib")
+        git(lib, "commit", "-q", "--allow-empty", "-m", "lib")
+        git(self.repo, "-c", "protocol.file.allow=always", "submodule", "add", "-q", str(lib), "lib")
+        first, wt = self._finished("submodule")
+        git(wt, "-c", "protocol.file.allow=always", "submodule", "update", "-q", "--init")
+        self._put(Path(git(wt / "lib", "rev-parse", "--absolute-git-dir")) / "info" / "exclude", ".env\n")
+        self._put(wt / "lib" / ".env")
+        for force in (("--force",), ()):
+            self._stops(first, wt, "is a submodule", *force)
+
+    def test_worktree_remove_takes_along_what_is_written_while_it_runs(self) -> None:
+        import worktree
+
+        item, wt = self._finished("late")
+        self._put(wt / "work" / "plans" / "p.md", "old\n")
+
+        def late(*_: object) -> None:
+            self._put(wt / "work" / "plans" / "p.md", "new\n")
+            self._put(wt / ".env")
+
+        with mock.patch.object(worktree.question, "rescue", late):
+            worktree.remove(self.repo, item)
+        self.assertEqual((self._gone_to(wt) / "work" / "plans" / "p.md").read_text(encoding="utf-8"), "new\n")
+        self.assertTrue((self._gone_to(wt) / ".env").is_file())
+
+    def test_two_removals_at_once_keep_every_file(self) -> None:
+        item, wt = self._finished("twice")
+        for n in range(36):
+            self._put(wt / "work" / "plans" / f"{n}.md", f"{n}\n")
+        before = self._files(wt)
+        runs = [subprocess.Popen([sys.executable, str(self.repo / "tools" / "worktree.py"), "remove", item], cwd=self.repo,
+                                 env={**os.environ, "REPO_ROOT": str(self.repo)}, stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE, text=True) for _ in range(2)]
+        for r in runs:
+            r.communicate(timeout=120)
+        self.assertEqual(sorted(r.returncode for r in runs), [0, 2])
+        self.assertEqual(self._files(self._gone_to(wt)), before)
+        self.assertFalse(wt.exists())
+
+    def test_a_removal_killed_at_any_point_loses_nothing(self) -> None:
+        # The run ends without any cleanup just before its n-th command, rename, deletion or new folder.
+        script = ("import os, sys\nsys.path.insert(0, 'tools')\nimport worktree\nleft = [int(sys.argv[1])]\n"
+                  "def hook(event, args):\n"
+                  "    if event in ('subprocess.Popen', 'os.rename', 'os.remove', 'os.mkdir'):\n"
+                  "        left[0] -= 1\n"
+                  "        if left[0] == 0: os._exit(9)\n"
+                  "sys.addaudithook(hook)\nworktree.main(['remove', sys.argv[2]])\n")
+        entry = "### Q-20260101-{:06x}: Waits?\n- on_hold: x\n"
+        item, wt = self._finished("killed")
+        for n in range(1, 200):
+            self._put(wt / ".env", f"{n}\n")
+            self._put(wt / "work" / "HUMAN.md", entry.format(n))
+            r = subprocess.run([sys.executable, "-c", script, str(n), item], cwd=self.repo, capture_output=True, text=True,
+                               env={**os.environ, "REPO_ROOT": str(self.repo)}, timeout=120)
+            trees = [Path(e["worktree"]) for e in _lib.worktree_entries(self.repo)[1:]]
+            holders = [t for t in trees if (t / ".env").is_file() and (t / ".env").read_text(encoding="utf-8") == f"{n}\n"]
+            self.assertEqual(len(holders), 1, f"killed before step {n}: {r.stderr}")  # there, and Git knows the folder
+            shutil.rmtree(self.repo / "work" / ".locks", ignore_errors=True)  # else the next run waits until they are old
+            shutil.rmtree(wt / "work" / ".locks", ignore_errors=True)
+            self.assertIn(f"{n:06x}", self.ok("question", "list"))
+            if r.returncode == 0:
+                break
+            self.assertEqual(r.returncode, 9, r.stderr)
+            if holders[0] != wt:  # it had moved: a second run completes it, or finds nothing left to do
+                self.sh("worktree", "remove", item, "--force")
+                wt = Path(self.ok("worktree", "create", item)).resolve()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertGreater(n, 10)
+
+    def test_a_move_cut_off_before_git_noted_it_can_be_completed(self) -> None:
+        item, wt = self._finished("cut-off")
+        self._put(wt / ".env")
+        target = self._gone_to(wt)
+        target.parent.mkdir()
+        wt.rename(target)
+        out = self.fails("worktree", "remove", item)
+        self.assertIn("git worktree repair <folder>", out)
+        self.assertIn(str(target.parent), out)
+        git(self.repo, "worktree", "repair", str(target))
+        self.ok("worktree", "remove", item)
+        self.assertEqual(len(list(target.parent.glob("*/.env"))), 1)
+
+    def test_commits_and_staged_work_of_a_removed_worktree_stay_reachable(self) -> None:
+        item, wt = self._finished("reachable")
+        git(wt, "switch", "-q", "--detach")
+        git(wt, "commit", "-q", "--allow-empty", "-m", "on no branch")
+        lost = git(wt, "rev-parse", "HEAD")
+        self.assertIn("no registered worktree", self.fails("worktree", "remove", item, "--force"))
+        git(wt, "switch", "-q", f"item/{item}")
+        self._put(wt / "staged.txt", "staged\n")
+        git(wt, "add", "staged.txt")
+        self._put(wt / "staged.txt", "later\n")
+        target = self._moves(item, wt, "--force")
+        git(self.repo, "gc", "-q", "--prune=now")
+        self.assertEqual(git(target, "cat-file", "-t", lost), "commit")
+        self.assertIn(lost, git(target, "reflog", "--no-abbrev"))
+        self.assertEqual(git(target, "show", ":staged.txt"), "staged")
+
+    def test_a_removed_name_can_be_created_and_removed_again(self) -> None:
+        item, wt = self._finished("again")
+        self._put(wt / ".env", "first\n")
+        self._moves(item, wt)
+        self.assertEqual(Path(self.ok("worktree", "create", item)).resolve(), wt)
+        self._put(wt / "unmerged.txt")
+        git(wt, "add", "-A")
+        git(wt, "commit", "-qm", "unmerged")
+        self._put(wt / ".env", "second\n")
+        self.ok("worktree", "remove", item)
+        self.ok("worktree", "create", item)
+        self.assertTrue((wt / "unmerged.txt").is_file())  # on the branch that was kept
+        place = self._gone_to(wt).parent
+        self.assertEqual(sorted(p.read_text(encoding="utf-8") for p in place.glob("*/.env")), ["first\n", "second\n"])
+        # What the pages say on emptying: one folder goes, the rest stays.
+        git(self.repo, "worktree", "remove", "--force", str(place / wt.name))
+        self.assertEqual([p.read_text(encoding="utf-8") for p in place.glob("*/.env")], ["second\n"])
 
 
 class ShippedRoleTests(RepoTestCase):

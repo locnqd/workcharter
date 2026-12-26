@@ -11,7 +11,7 @@
 
 ### Fixed
 
-- `worktree.py remove` no longer deletes private files without a word. It moves the worktree's `work/plans/` to the main checkout first, and stops and names any other file that Git does not hold, such as `.env`; caches do not stop it. It refuses a symbolic link at or inside `work/plans/`. `--force` still removes anyway, and now says what it deletes. A script that removed such worktrees now needs `--force` or has to move the files first.
+- `worktree.py remove` no longer deletes files. It moves the whole worktree in one step to `../<repo>-removed/`, private files, commits and staged work included, and says where. If it cannot, for example because the folder is locked, on another disk or holds a submodule, nothing moves. Removed folders take up space until you empty the place: look through a folder, then run `git worktree remove --force <folder>` for it, which deletes it for good.
 - Pages that contradicted each other now say the same: on known faults in a grant, the list for projects without a "Limits" section, a machine that nothing may leave, taking a merge into your folder while another branch is checked out, CI on other forges, and what removing a module deletes.
 
 ## [0.19.0] - 2026-12-26

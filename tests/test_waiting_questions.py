@@ -46,8 +46,8 @@ def test_a_private_matter_stays_out_of_public_text():
 
 def test_the_rules_on_removing_a_worktree_name_the_step_that_saves_its_questions():
     text = flat("template/agents/skills/orchestrate-work/references/several-parts.md")
-    assert "It moves the waiting questions and the plans in `work/plans/`" in text
-    assert "It removes nothing while other changes or files that Git does not hold are there" in text
+    assert "It deletes no file: the waiting questions go to the main checkout" in text
+    assert "Emptying that place is up to the user." in text
     assert "`git worktree remove` deletes ignored files without a word." in text
 
 
