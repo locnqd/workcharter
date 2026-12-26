@@ -1510,6 +1510,9 @@ class WorktreeTests(RepoTestCase):
         self._place().symlink_to(self.repo.parent, target_is_directory=True)
         self._stops(item, wt, "is a link", "--force")
         self._place().unlink()
+        git(self.repo, "worktree", "add", "-q", "--detach", str(self._place()))
+        self._stops(item, wt, "a checkout", "--force")
+        git(self.repo, "worktree", "remove", str(self._place()))
         git(self.repo, "config", "status.showUntrackedFiles", "no")
         self._put(wt / "notes.txt")
         self._stops(item, wt, "notes.txt")
@@ -1528,6 +1531,9 @@ class WorktreeTests(RepoTestCase):
         item, wt = self._finished("git-refuses")
         git(self.repo, "worktree", "lock", "--reason", "in use", str(wt))
         self._stops(item, wt, "in use", "--force")
+        self._place().mkdir()
+        self._stops(item, wt, "in use", "--force")  # an empty folder that was there before stays
+        self._place().rmdir()
         git(self.repo, "worktree", "unlock", str(wt))
         git(wt, "-c", "protocol.file.allow=always", "submodule", "update", "-q", "--init")
         self._stops(item, wt, "submodules", "--force")
@@ -1547,8 +1553,10 @@ class WorktreeTests(RepoTestCase):
         record.write_text(text, encoding="utf-8")
         git(self.repo, "worktree", "move", str(target), f"../{self.repo.name}-{item}")
         self.assertTrue((wt / "README.md").is_file())
+        first = target.parent
         self.ok("worktree", "remove", item)
         target = self._gone_to(wt)
+        self.assertNotEqual(target.parent, first)
         self._put(target / "notes.txt")
         self._put(target / ".env")
         git(self.repo, "config", "status.showUntrackedFiles", "no")  # the page's commands must work with this too
@@ -1595,6 +1603,7 @@ class WorktreeTests(RepoTestCase):
             if r.returncode != 9:
                 break
             if now != wt:
+                self.assertIn(f"worktree repair {now}", r.stdout)  # said before the move
                 git(self.repo, "worktree", "move", str(now), str(wt))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(places, {True, False})
@@ -1608,9 +1617,36 @@ class WorktreeTests(RepoTestCase):
         for command in ("remove", "create"):
             err = self.fails("worktree", command, item)
             self.assertIn(f"the folder is in {self._place()}: run `git worktree repair <folder>`", err)
+            self.assertIn("before any `git gc` or `git worktree prune`", err)
         git(self.repo, "worktree", "repair", str(target))
         self.assertIn(str(target), self.fails("worktree", "remove", item))
         self.assertTrue((target / ".env").is_file())
+
+    def test_create_refuses_while_a_folder_waits_that_git_does_not_list(self) -> None:
+        item, wt = self._finished("unlisted")
+        self._put(wt / "staged.txt", "staged\n")
+        git(wt, "add", "staged.txt")
+        gitdir = Path(git(wt, "rev-parse", "--absolute-git-dir")) / "gitdir"
+        self.ok("worktree", "remove", item, "--force")
+        target = self._gone_to(wt)
+        gitdir.write_text("", encoding="utf-8")  # what a write that was cut off leaves
+        self.assertNotIn(str(target), self.ok("worktree", "list"))
+        for args in ((), ("--path", str(self.repo.parent / "elsewhere" / "wt"))):
+            err = self.fails("worktree", "create", item, *args)
+            self.assertIn(f"Git does not list: {target}", err)
+            self.assertIn("before any `git gc` or `git worktree prune`", err)
+        git(self.repo, "worktree", "repair", str(target))
+        self.assertEqual(git(target, "show", ":staged.txt"), "staged")
+
+    def test_the_move_is_one_git_command_without_force_or_timeout(self) -> None:
+        import worktree
+
+        item, wt = self._finished("plain-move")
+        with mock.patch.object(worktree.subprocess, "run", wraps=subprocess.run) as calls:
+            worktree.remove(self.repo, item)
+        moves = [c for c in calls.call_args_list if "move" in c.args[0]]
+        self.assertEqual([c.args[0][3:] for c in moves], [["worktree", "move", str(wt), str(self._gone_to(wt))]])
+        self.assertNotIn("timeout", moves[0].kwargs)
 
     @unittest.skipIf(os.name != "posix" or getattr(os, "geteuid", lambda: -1)() == 0, "needs POSIX permissions")
     def test_a_move_that_git_does_not_record_is_reported_with_the_way_out(self) -> None:
@@ -1623,6 +1659,7 @@ class WorktreeTests(RepoTestCase):
         target = self._gone_to(wt)
         self.assertIn(f"moved to {target} with every file, but Git did not fully record that", err)
         self.assertIn("Permission denied", err)
+        self.assertIn("Do not run `git gc` or `git worktree prune` before", err)
         self.assertEqual(self._files(target), before)
         gitdir.chmod(0o644)
         subprocess.run(shlex.split(re.search(r"then run: (git .*)", err)[1]), check=True, capture_output=True, timeout=60)
@@ -1643,6 +1680,15 @@ class WorktreeTests(RepoTestCase):
         self.addCleanup(wt.parent.chmod, 0o755)
         wt.parent.chmod(0o555)
         self._stops(item, wt, "Permission denied")
+        wt.parent.chmod(0o755)
+        inner = self.repo.parent / "closed"
+        inner.mkdir()
+        git(self.repo, "worktree", "move", str(wt), str(inner))
+        self.addCleanup(inner.chmod, 0o755)
+        inner.chmod(0)
+        err = self.fails("worktree", "remove", item)
+        self.assertIn("Permission denied", err)
+        self.assertNotIn("is not there", err)
 
     def test_a_removal_inside_an_enclosing_repository_leaves_that_one_alone(self) -> None:
         outer = self.repo.parent

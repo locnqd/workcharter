@@ -50,6 +50,12 @@ def test_the_rules_on_removing_a_worktree_say_where_its_questions_are():
     assert "Deleting it for good is up to the user, because `git worktree remove` deletes ignored files without a word" in text
 
 
+def test_the_page_on_deleting_a_worktree_does_not_promise_that_its_commands_show_everything():
+    text = flat("template/docs/dev/reference/commands.md.jinja")
+    warning = text.index("The commands here do not show every private file: open the folder and look yourself. If you are unsure, leave it")
+    assert warning < text.index("`git status --ignored --untracked-files=normal`") < text.index("worktree remove <folder>`")
+
+
 GRANT_RECORD = {
     "template/docs/dev/explanation/ownership-and-handoffs.md":
         r"Record it in the pull request description as a dated English paraphrase, and keep the original words private\.",

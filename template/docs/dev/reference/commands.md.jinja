@@ -32,19 +32,20 @@ Run `python3 tools/<name>.py` with Python 3.13 or newer, unless the command's ow
 
 ## Worktrees
 
-`worktree.py remove` moves the whole folder to `../<repo>-removed/<random name>/` and says where it is. Nothing is deleted: files, staged work and commits stay, and the branch stays checked out there. `question.py list` still finds the questions that wait in it. Uncommitted work stops a removal; with `--force` it moves along. `worktree.py list` shows where every folder is.
+`worktree.py remove` moves the whole folder to `../<repo>-removed/<item-id>.<random>/` and says where it is. Nothing is deleted: files, staged work and commits stay, and the branch stays checked out there. `question.py list` still finds the questions that wait in it. Uncommitted work stops a removal; with `--force` it moves along. `worktree.py list` shows where every folder is.
 
-**Move it back.** While a folder waits, `create` refuses its item. In the main checkout, run `git worktree move <folder> ../<repo>-<item-id>`; the empty folder around it can go too.
+**Move it back.** While a folder waits, `create` refuses its item. In the main checkout, run `git worktree move <folder> ../<repo>-<item-id>`. No folder may have that name yet, or Git puts this one inside it. Afterwards the empty folder around it can go too.
 
-**Delete it for good.** This cannot be undone, so only the user decides it. First look, inside the folder:
+**Delete it for good.** This cannot be undone, so only the user decides it. The commands here do not show every private file: open the folder and look yourself. If you are unsure, leave it; it costs only space. These help you look, inside the folder:
 
 1. `python3 tools/question.py list` moves the questions that wait there to the main checkout. If `work/HUMAN.md` is still in the folder afterwards, read it: something in it could not move.
 2. `git status --ignored --untracked-files=normal` lists changes that are not committed, and under "Ignored files" the private ones, such as `.env` and `work/plans/`. Copy out what you need: **Git deletes ignored files without a word.**
 3. `git log --oneline --reflog --not --branches --tags --remotes` lists commits that no branch holds, for example after a rebase. To keep one, run `git branch <new-name> <commit>`.
+4. `git ls-files -v` marks files that Git was told not to check with a small letter or an `S`. Git does not mention edits in them.
 
 Then, in the main checkout:
 
-1. `git -c status.showUntrackedFiles=normal worktree remove <folder>` deletes the folder; the empty one around it can go too. It stops when work is not committed: commit that work first if you want to keep it.
+1. `git -c status.showUntrackedFiles=normal worktree remove <folder>` deletes the folder; the empty one around it can go too. It stops when Git sees work that is not committed: commit that work first if you want to keep it.
 2. `git branch -d <branch>` deletes the branch. If Git says it is not fully merged, the branch holds work that may be nowhere else: keep it.
 
 ## Generated copies
