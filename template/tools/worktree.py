@@ -205,8 +205,10 @@ def remove(root: Path, query: str, force: bool = False) -> str:
         queue = wt_path / (question._git(root, "rev-parse", "--show-prefix") or "") / question.QUEUE_FILE
         try:
             waiting = len(question._read(queue.parents[1]))
-            fresh = not place.exists()
-            place.mkdir(exist_ok=True)
+            made = []
+            with contextlib.suppress(FileExistsError):
+                place.mkdir()
+                made = [place]
             holder = Path(tempfile.mkdtemp(prefix=f"{item_id}.", dir=place))  # new, so nothing can be in the way
         except (OSError, ValueError) as exc:
             raise ValueError(f"nothing removed: {place} or {queue} cannot be used: {exc}") from exc
@@ -219,7 +221,7 @@ def remove(root: Path, query: str, force: bool = False) -> str:
         res = subprocess.run(["git", "-C", str(main), "worktree", "move", str(wt_path), str(target)], capture_output=True, text=True)
         said = res.stderr.strip() or f"git worktree move ended with exit code {res.returncode}"
         if not target.exists():
-            for folder in [holder, place][:1 + fresh]:  # only what this run made
+            for folder in [holder, *made]:  # only what this run made
                 with contextlib.suppress(OSError):  # only an empty one goes
                     folder.rmdir()
             raise RuntimeError(f"nothing removed, {wt_path} is where it was: {said}" if wt_path.exists() else

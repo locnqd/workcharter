@@ -1534,6 +1534,18 @@ class WorktreeTests(RepoTestCase):
         self._place().mkdir()
         self._stops(item, wt, "in use", "--force")  # an empty folder that was there before stays
         self._place().rmdir()
+        import worktree
+
+        mkdir = Path.mkdir
+
+        def raced(path: Path, *args: object, **kwargs: object) -> None:
+            if path == self._place():
+                mkdir(path)  # another process is a moment earlier
+            mkdir(path, *args, **kwargs)
+        with mock.patch.object(Path, "mkdir", raced), self.assertRaisesRegex(RuntimeError, "in use"):
+            worktree.remove(self.repo, item)
+        self.assertEqual(list(self._place().iterdir()), [])  # not made by this run, so it stays
+        self._place().rmdir()
         git(self.repo, "worktree", "unlock", str(wt))
         git(wt, "-c", "protocol.file.allow=always", "submodule", "update", "-q", "--init")
         self._stops(item, wt, "submodules", "--force")
@@ -1641,11 +1653,11 @@ class WorktreeTests(RepoTestCase):
                         self.assertNotIn("git -C", err)
                     shutil.rmtree(second.parent)
                     self.assertTrue((target / ".git").read_text(encoding="utf-8").strip().endswith(f".git/worktrees/{gitdir.parent.name}"))
-                    git(self.repo, "worktree", "repair", str(target))  # as the page says
+                    git(self.repo, "worktree", "repair", str(target))
                     self.assertEqual(git(target, "show", ":staged.txt"), "staged")
                     self.assertIn("waits there", self.fails("worktree", "remove", item))
 
-    def test_staged_work_of_a_deleted_folder_is_kept_and_can_be_copied_out(self) -> None:
+    def test_staged_work_of_a_deleted_folder_is_kept(self) -> None:
         for relative in ("false", "true"):
             with self.subTest(relative=relative):
                 git(self.repo, "config", "worktree.useRelativePaths", relative)
@@ -1659,14 +1671,8 @@ class WorktreeTests(RepoTestCase):
                 for err in (self._refuses_to_create(item), self.fails("worktree", "remove", item)):
                     self.assertIn(f"{wt} is missing. Nothing was changed. Git may still hold the only copy", err)
                     self.assertNotIn("git -C", err)
-                self.assertIn(f"item/{item}", (record / "HEAD").read_text(encoding="utf-8"))  # from here on as the page says
-                self.assertIn("README.md", git(self.repo, f"--git-dir={record}", "diff", "--cached", "--stat"))
-                copy = self.repo.parent / f"copy-{relative}"
-                git(self.repo, f"--git-dir={record}", "checkout-index", "--all", f"--prefix={copy}/")
-                self.assertEqual((copy / "README.md").read_text(encoding="utf-8"), "staged only\n")
-                self.assertEqual((self.repo / "README.md").read_text(encoding="utf-8"), readme)
-                git(self.repo, "worktree", "remove", str(wt))
-                self.ok("worktree", "create", item)
+                self.assertIn(f"item/{item}", (record / "HEAD").read_text(encoding="utf-8"))
+                self.assertEqual(git(self.repo, f"--git-dir={record}", "show", ":README.md"), "staged only")
 
     def test_another_checkout_at_a_reused_path_is_left_alone_and_warned_about(self) -> None:
         other = self._other_repo("other-project")
@@ -1685,7 +1691,7 @@ class WorktreeTests(RepoTestCase):
                 out = self.ok("worktree", "remove", item)
                 self.assertRegex(out, r"worktree repair .*\nFirst make sure that no other checkout stands at an old path")
                 self.assertEqual(self._files(path), before)
-                self.assertIn(str(path), git(self.repo, "worktree", "list"))  # the page's check: listed here, but of another project
+                self.assertIn(str(path), git(self.repo, "worktree", "list"))  # listed here, but of another project
                 self.assertEqual((path / git(path, "rev-parse", "--git-common-dir")).resolve(), (other / ".git").resolve())
 
     def test_a_folder_of_another_clone_with_the_same_name_is_left_alone(self) -> None:
