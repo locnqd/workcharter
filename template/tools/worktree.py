@@ -71,8 +71,8 @@ def waiting_place(root: Path, wt_path: Path) -> Path:
 def _gone(wt_path: Path, place: Path) -> str:
     """Why a registered worktree is not in use any more, or nothing."""
     if not wt_path.exists():
-        return (f"{wt_path} is not there. If a removal was cut off, the folder is in {place}: run `git worktree repair <folder>` with it, "
-                "and not `git worktree prune`, which forgets its staged work. Prune only when you deleted the folder yourself")
+        return (f"{wt_path} is not there. If a removal was cut off, the folder is in {place}: run `git worktree repair <folder>` in the main "
+                "checkout, and not `git worktree prune`, which forgets its staged work. Prune only when you deleted the folder yourself")
     return f"{wt_path} was removed before and waits there; to move it back, see {PAGE}" if place in wt_path.parents else ""
 
 
@@ -171,22 +171,23 @@ def discard(root: Path, item_id: str) -> None:
 
 def remove(root: Path, query: str, force: bool = False) -> str:
     item_id, record = _resolve_item(root, query)
-    status = str(read_fm(record).get("status") or "") if record.exists() else ""
-    if not force and status not in ("done", "canceled"):  # the second from an earlier version
-        raise ValueError(f"{item_id} is '{status}'; only a done item should have its worktree removed (pass --force to override)")
     with file_lock(question._checkouts(root)[1] or root, "worktree-remove"):
-        return _move_away(root, item_id, force)
+        return _move_away(root, item_id, record, force)
 
 
-def _move_away(root: Path, item_id: str, force: bool) -> str:
+def _move_away(root: Path, item_id: str, record: Path, force: bool) -> str:
     wt_path = registered_worktree(root, item_id)
     if wt_path is None:
         raise ValueError(f"no registered worktree for branch {branch_name(item_id)}")
     trees = [Path(e["worktree"]).resolve() for e in worktree_entries(root)]
     main, place = trees[0], waiting_place(root, wt_path)
     inside = [str(p) for p in trees if wt_path in p.parents]
+    status = str(read_fm(record).get("status") or "") if record.exists() else ""
     why = (f"{wt_path} is the main checkout" if wt_path == main else _gone(wt_path, place) or
-           (f"another worktree lies inside it, {inside[0]}; `git worktree move` takes that one out" if inside else ""))
+           (f"another worktree lies inside it, {inside[0]}; `git worktree move` takes that one out" if inside else "") or
+           (f"{place} is a link" if place.is_symlink() else ""))
+    if not why and not force and status not in ("done", "canceled"):  # the second from an earlier version
+        why = f"{item_id} is '{status}'; only a done item should have its worktree removed (pass --force to override)"
     if why:
         raise ValueError(f"nothing removed: {why}")
     if not force:
@@ -194,16 +195,17 @@ def _move_away(root: Path, item_id: str, force: bool) -> str:
         if res.returncode != 0 or res.stdout:
             raise ValueError(f"nothing removed: {wt_path} holds work that is not committed. Commit it, or pass --force to move it "
                              f"along\n{res.stderr or res.stdout}".rstrip())
-    waiting = len(question._read(wt_path / (question._git(root, "rev-parse", "--show-prefix") or "")))
+    queue = wt_path / (question._git(root, "rev-parse", "--show-prefix") or "") / question.QUEUE_FILE
     try:
+        waiting = len(question._read(queue.parents[1]))
         place.mkdir(exist_ok=True)
         own = Path(tempfile.mkdtemp(prefix="", dir=place))  # nobody else has this folder, so nothing can be in the way
-    except OSError as exc:
-        raise ValueError(f"nothing removed: {exc}") from exc
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"nothing removed: {place} or {queue} cannot be used: {exc}") from exc
     target = own / wt_path.name
     # No timeout: it could cut the move off. No force: Git itself refuses what is locked or cannot move.
     res = subprocess.run(["git", "-C", str(main), "worktree", "move", str(wt_path), str(target)], capture_output=True, text=True)
-    said = res.stderr.strip() or "git worktree move failed"
+    said = res.stderr.strip() or f"git worktree move ended with exit code {res.returncode}"
     if not target.exists():
         for folder in (own, place):
             with contextlib.suppress(OSError):  # only an empty one goes
@@ -217,7 +219,7 @@ def _move_away(root: Path, item_id: str, force: bool) -> str:
         repair = shlex.join(["git", "-C", str(main), "worktree", "repair", str(target)])
         raise RuntimeError(f"{wt_path} moved to {target} with every file, but Git did not fully record that: {said}\n"
                            f"Clear the cause, then run: {repair}\nDo not run `git worktree prune` before: it forgets the staged work there")
-    questions = f"\nquestions that wait there: {waiting}; `python3 tools/question.py list` collects them" if waiting else ""
+    questions = f"\nquestions that wait there: {waiting}; run `python3 tools/question.py list` next" if waiting else ""
     return (f"moved {wt_path} to {target}; nothing was deleted, and branch {branch_name(item_id)} stays checked out there{questions}\n"
             f"to move it back or delete it for good, see {PAGE}")
 

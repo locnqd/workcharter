@@ -1507,6 +1507,9 @@ class WorktreeTests(RepoTestCase):
         git(self.repo, "worktree", "add", "-q", "--detach", str(wt / "inner"))
         self._stops(item, wt, "another worktree lies inside", "--force")
         git(self.repo, "worktree", "remove", str(wt / "inner"))
+        self._place().symlink_to(self.repo.parent, target_is_directory=True)
+        self._stops(item, wt, "is a link", "--force")
+        self._place().unlink()
         git(self.repo, "config", "status.showUntrackedFiles", "no")
         self._put(wt / "notes.txt")
         self._stops(item, wt, "notes.txt")
@@ -1537,15 +1540,23 @@ class WorktreeTests(RepoTestCase):
             err = self.fails("worktree", command, item)
             self.assertIn(str(target), err)
             self.assertIn("waits there", err)
+        record = self.repo / "work" / "items" / f"{item}.md"
+        text = record.read_text(encoding="utf-8")
+        record.unlink()  # as after archiving: the same words give the same id again
+        self.assertIn(str(target), self.fails("new_item", "again", "--worktree"))
+        record.write_text(text, encoding="utf-8")
         git(self.repo, "worktree", "move", str(target), f"../{self.repo.name}-{item}")
         self.assertTrue((wt / "README.md").is_file())
         self.ok("worktree", "remove", item)
         target = self._gone_to(wt)
         self._put(target / "notes.txt")
+        self._put(target / ".env")
+        git(self.repo, "config", "status.showUntrackedFiles", "no")  # the page's commands must work with this too
+        self.assertIn(".env", git(target, "status", "--ignored", "--untracked-files=normal"))
         with self.assertRaises(subprocess.CalledProcessError):
-            git(self.repo, "worktree", "remove", str(target))
+            git(self.repo, "-c", "status.showUntrackedFiles=normal", "worktree", "remove", str(target))
         (target / "notes.txt").unlink()
-        git(self.repo, "worktree", "remove", str(target))
+        git(self.repo, "-c", "status.showUntrackedFiles=normal", "worktree", "remove", str(target))
         git(self.repo, "branch", "-d", f"item/{item}")
         self.assertEqual(Path(self.ok("worktree", "create", item)).resolve(), wt)
 
@@ -1616,6 +1627,15 @@ class WorktreeTests(RepoTestCase):
         gitdir.chmod(0o644)
         subprocess.run(shlex.split(re.search(r"then run: (git .*)", err)[1]), check=True, capture_output=True, timeout=60)
         self.assertIn(str(target), self.ok("worktree", "list"))
+
+    def test_a_move_that_git_calls_done_but_does_not_list_is_no_success(self) -> None:
+        import worktree
+
+        item, wt = self._finished("stale")
+        with mock.patch.object(worktree, "registered_worktree", return_value=wt), \
+                self.assertRaisesRegex(RuntimeError, "did not fully record that: git worktree move ended with exit code 0"):
+            worktree.remove(self.repo, item)
+        self.assertTrue((self._gone_to(wt) / "README.md").is_file())
 
     @unittest.skipIf(os.name != "posix" or getattr(os, "geteuid", lambda: -1)() == 0, "needs POSIX permissions")
     def test_a_folder_without_permission_stops_a_removal(self) -> None:
