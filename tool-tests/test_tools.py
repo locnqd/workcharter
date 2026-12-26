@@ -1629,7 +1629,8 @@ class WorktreeTests(RepoTestCase):
                         self.assertEqual("git -C" in err, relative == "false", err)  # a relative link is broken: Git cannot say
                         self.assertNotIn("worktree remove", err)
                     elsewhere = subprocess.run([sys.executable, str(self.repo / "tools" / "worktree.py"), "create", item],
-                                               cwd=self.repo.parent, capture_output=True, text=True, timeout=120)
+                                               cwd=self.repo.parent, env={**os.environ, "REPO_ROOT": str(self.repo)},
+                                               capture_output=True, text=True, timeout=120)
                     self.assertEqual("git -C" in elsewhere.stderr, relative == "false", elsewhere.stderr)
                     if relative == "false":
                         self.assertIn("before any `git gc` or `git worktree prune`", err)
