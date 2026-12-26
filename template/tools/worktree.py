@@ -31,8 +31,6 @@ import question  # noqa: E402
 from _lib import file_lock, find_item, read_fm, repo_root, worktree_entries  # noqa: E402
 
 PAGE = '"Worktrees" in docs/dev/reference/commands.md'
-REPAIR = ("run `git worktree repair <folder>` in the main checkout before any `git gc` or `git worktree prune`, "
-          "which make Git forget its staged work")
 
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
@@ -70,13 +68,34 @@ def waiting_place(root: Path, wt_path: Path) -> Path:
     return around if around.name == name else wt_path.parent / name
 
 
-def _gone(wt_path: Path, place: Path) -> str:
+def _whose(folder: Path) -> tuple[Path | None, str]:
+    """The repository of a folder and the branch checked out there, as Git says it, or (None, "") when it cannot."""
+    res = _git(folder, "rev-parse", "--git-common-dir", "--symbolic-full-name", "HEAD")
+    lines = res.stdout.splitlines()
+    return ((folder / lines[0]).resolve(), lines[1]) if res.returncode == 0 and len(lines) == 2 else (None, "")
+
+
+def _lost(root: Path, item_id: str, *places: Path) -> str:
+    """What to do about a folder that a cut-off removal may have left, or nothing. Its name does not say whose it is."""
+    ours = _whose(root)[0]
+    for folder in (found.parent for place in places for found in place.glob(f"{item_id}.*/*/.git")):
+        owner, branch = _whose(folder)
+        if owner == ours and branch == f"refs/heads/{branch_name(item_id)}":
+            return (f"{folder} holds it, but Git does not list it there. Run this before any `git gc` or `git worktree prune`, which "
+                    f"make Git forget its staged work: {shlex.join(['git', '-C', str(root), 'worktree', 'repair', str(folder)])}")
+        if owner in (None, ours):  # not surely another repository's
+            return f"{folder} may hold it, but Git does not confirm that. Look whose it is before you change anything there"
+    return ""
+
+
+def _gone(root: Path, item_id: str, wt_path: Path) -> str:
     """Why a registered worktree is not in use any more, or nothing."""
+    place = waiting_place(root, wt_path)
     try:
         wt_path.stat()
     except FileNotFoundError:
-        return (f"{wt_path} is not there. If a removal was cut off, the folder is in {place}: {REPAIR}. "
-                "Prune only when you deleted the folder yourself")
+        return f"{wt_path} is not there. " + (_lost(root, item_id, place) or "Look where it went. Only if you deleted it yourself, let Git "
+                                              f"forget it: {shlex.join(['git', '-C', str(root), 'worktree', 'remove', str(wt_path)])}")
     except OSError as exc:
         return f"{wt_path} cannot be read: {exc}"
     return f"{wt_path} was removed before and waits there; to move it back, see {PAGE}" if place in wt_path.parents else ""
@@ -148,10 +167,10 @@ def create_for_id(root: Path, item_id: str, custom_path: str | None = None) -> P
         raise ValueError("worktree path must be outside the repository root (prefer a sibling folder)")
     known = registered_worktree(root, item_id)
     if known is not None:
-        raise ValueError(_gone(known, waiting_place(root, known)) or f"{item_id} already has a worktree: {known}")
-    for path in (wt_path, default_wt_path(root, item_id)):
-        for found in waiting_place(root, path).glob(f"{item_id}.*/*/.git"):  # a cut-off move can leave one that Git does not list
-            raise ValueError(f"{item_id} has a folder that Git does not list: {found.parent}. To keep it, {REPAIR}. If that fails, move the folder elsewhere")
+        raise ValueError(_gone(root, item_id, known) or f"{item_id} already has a worktree: {known}")
+    lost = _lost(root, item_id, waiting_place(root, wt_path), waiting_place(root, default_wt_path(root, item_id)))
+    if lost:
+        raise ValueError(f"no new worktree for {item_id}: {lost}")
     if custom_path is None:  # an explicit --path is the person's own choice of place
         _warn_if_crowded(root)
     branch = branch_name(item_id)
@@ -186,12 +205,13 @@ def remove(root: Path, query: str, force: bool = False) -> str:
 def _move_away(root: Path, item_id: str, record: Path, force: bool) -> str:
     wt_path = registered_worktree(root, item_id)
     if wt_path is None:
-        raise ValueError(f"no registered worktree for branch {branch_name(item_id)}. If a removal was cut off, {REPAIR}")
+        raise ValueError(f"no registered worktree for branch {branch_name(item_id)}. "
+                         f"{_lost(root, item_id, waiting_place(root, default_wt_path(root, item_id)))}".rstrip())
     trees = [Path(e["worktree"]).resolve() for e in worktree_entries(root)]
     main, place = trees[0], waiting_place(root, wt_path)
     inside = [str(p) for p in trees if wt_path in p.parents]
     status = str(read_fm(record).get("status") or "") if record.exists() else ""
-    why = (f"{wt_path} is the main checkout" if wt_path == main else _gone(wt_path, place) or
+    why = (f"{wt_path} is the main checkout" if wt_path == main else _gone(root, item_id, wt_path) or
            (f"another worktree lies inside it, {inside[0]}; `git worktree move` takes that one out" if inside else "") or
            (f"{place} is a link or a checkout, so nothing can wait there" if place.is_symlink() or (place / ".git").exists() else ""))
     if not why and not force and status not in ("done", "canceled"):  # the second from an earlier version
