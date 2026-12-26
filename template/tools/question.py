@@ -142,17 +142,6 @@ def collect(root: Path) -> tuple[list[tuple[Path, dict[str, Any]]], list[str]]:
     return found, notes
 
 
-def rescue(root: Path, worktree: Path) -> None:
-    """Before a worktree goes: move its questions out, or raise."""
-    folder = (worktree / (_git(root, "rev-parse", "--show-prefix") or "")).resolve()
-    if not _read(folder):
-        return
-    _, notes = collect(root)
-    if _read(folder):
-        raise ValueError(f"nothing removed: questions wait in {folder / QUEUE_FILE} and would be lost" +
-                         "".join(f"; {n}" for n in notes if str(folder) in n))
-
-
 def ask(root: Path, title: str, asked_by: str, recommended: str, if_no_answer: str, cost: str,
         options: str | None = None, item: str | None = None, *, why: str, on_hold: str, link: str | None = None) -> str:
     roles = load_roles(root)

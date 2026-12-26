@@ -93,7 +93,9 @@ def main(argv: list[str] | None = None) -> int:
             _prepare(root, slug, args.who, args.status)
             item_id = allocate_id(root, slug)
             if worktree.branch_exists(root, item_id):
-                raise ValueError(f"branch {worktree.branch_name(item_id)} already exists")
+                known = worktree.registered_worktree(root, item_id)
+                raise ValueError(f"branch {worktree.branch_name(item_id)} already exists" +
+                                 (f" and belongs to the worktree {known}" if known else "") + "; choose other words for the new item")
             wt_path = worktree.create_for_id(root, item_id)
             try:
                 target = create(wt_path, slug, args.title, args.who, args.status, item_id=item_id)
