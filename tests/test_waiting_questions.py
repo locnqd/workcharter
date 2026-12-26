@@ -44,11 +44,10 @@ def test_a_private_matter_stays_out_of_public_text():
     assert "“a private matter waits”" in flat("template/.github/pull_request_template.md")
 
 
-def test_the_rules_on_removing_a_worktree_name_the_step_that_saves_its_questions():
+def test_the_rules_on_removing_a_worktree_say_where_its_questions_are():
     text = flat("template/agents/skills/orchestrate-work/references/several-parts.md")
-    assert "It deletes no file: the waiting questions go to the main checkout" in text
-    assert "Emptying that place is up to the user." in text
-    assert "`git worktree remove` deletes ignored files without a word." in text
+    assert "`question.py list` still finds the questions that wait there" in text
+    assert "Deleting it for good is up to the user, because `git worktree remove` deletes ignored files without a word" in text
 
 
 GRANT_RECORD = {

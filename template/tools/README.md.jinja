@@ -18,7 +18,7 @@ Plain `python3 tools/<name>.py`, no installs. Run any tool with `--help`. Comman
 | `new_item.py` | Creates a work item, one file in `todo` (optionally with `--worktree`) |
 | `transition.py` | Sets an item's state (`todo`, `doing`, `done`), next step, who and pull request, and refreshes the board |
 | `archive_item.py` | Archives `done` items; `--sweep` archives the ones not updated for a week |
-| `worktree.py` | Creates, lists and removes isolated sibling git worktrees (`../<repo>-<item-id>`) for parallel work items |
+| `worktree.py` | Creates and lists isolated sibling git worktrees (`../<repo>-<item-id>`) for parallel work items, and moves finished ones aside |
 | `new_adr.py` | Creates the next numbered ADR (lock-protected), or restates an old one with `--supersedes` |
 | `new_doc.py` | Creates a doc from its template |
 | `install_skills.py` | Copies portable skills from `agents/skills/` into `.claude/skills/`, `.opencode/skills/` or the shared `.agents/skills/` folder used by Codex |

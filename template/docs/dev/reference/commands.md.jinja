@@ -18,7 +18,7 @@ Run `python3 tools/<name>.py` with Python 3.13 or newer, unless the command's ow
 | `new_item.py <slug> [--title T] [--who NAME] [--status S] [--worktree]` | `work/items/` | Creates one file, `<date>-<slug>.md`; duplicates get `-2`, `-3`. `--status` is `todo` (default), `doing` or `done`. `--worktree` creates the sibling git worktree first and writes the item inside it, so commit it on the item branch |
 | `transition.py <id> [status] [--next TEXT] [--who NAME] [--pr LINK]` | the item, board | States: `todo doing done`; any may follow any other. Only what you name changes, and `updated` is set. Exit 2: refused, nothing written to the item, except when the message is about a board that could not be refreshed |
 | `archive_item.py <id>` / `--sweep [--dry-run]` | `work/items/`, `work/archive/` | Only `done` items archive, and `canceled` ones from an earlier version. Sweep archives those not updated for 7 days, never rewrites an item, and stops with the item's name at one it cannot read |
-| `worktree.py create <id> [--path DIR]` / `remove <id> [--force]` / `list` | sibling git worktrees | Creates a worktree on branch `item/<item-id>`, or moves it away without deleting a file ([details](#worktrees)). `create` (and `new_item.py --worktree`) prints one warning, never an error, when the first worktree is created and the folder holding the clone also holds other git repos; an explicit `--path` skips it |
+| `worktree.py create <id> [--path DIR]` / `remove <id> [--force]` / `list` | sibling git worktrees | Creates a worktree on branch `item/<item-id>`, or moves its folder aside without deleting anything ([details](#worktrees)). `create` (and `new_item.py --worktree`) prints one warning, never an error, when the first worktree is created and the folder holding the clone also holds other git repos; an explicit `--path` skips it |
 | `new_adr.py "Title" [--supersedes NNNN] [--status proposed\|accepted] [--decider NAME]` | `docs/decisions/` | Number allocated under a lock. `--supersedes` (`3`, `0003` or `ADR-0003`) copies that record into the new one, moves it to `superseded/` and updates the links; the title may then be left out |
 | `new_doc.py <type> "Title" [--summary S] [--audience dev\|user]` | `docs/` | Types: `tutorial how-to reference explanation runbook postmortem` (last two need the `operations` module). The first four go to `docs/<audience>/<type folder>/`, default audience `dev`; `--audience` is refused for the last two |
 | `install_skills.py --target claude\|opencode\|agents (--all \| --skill NAME [--skill NAME ...]) [--include-tracker-bound] [--project DIR] [--root DIR] [--force] [--dry-run]` | `.claude/skills/`, `.opencode/skills/` or `.agents/skills/` | Copies skill folders with regular source files and directories. Source symlinks and destination symlinks below the project root cause refusal, including in a dry run and with `--force`. `--all` skips tracker-bound skills unless paired with `--include-tracker-bound`. Alternatively, repeat `--skill NAME` to copy specific skills, including tracker-bound ones. Existing destinations require `--force` to replace. `--dry-run` writes nothing. A skipped destination exits 1, including in a dry run |
@@ -32,12 +32,20 @@ Run `python3 tools/<name>.py` with Python 3.13 or newer, unless the command's ow
 
 ## Worktrees
 
-`worktree.py remove` finds the worktree by its branch and moves the whole folder in one step to `../<repo>-removed/`. The questions that wait in its `work/HUMAN.md` go to the main checkout.
+`worktree.py remove` moves the whole folder to `../<repo>-removed/<random name>/` and says where it is. Nothing is deleted: files, staged work and commits stay, and the branch stays checked out there. `question.py list` still finds the questions that wait in it. Uncommitted work stops a removal; with `--force` it moves along. `worktree.py list` shows where every folder is.
 
-- **What stays:** every file. Git still knows the folder, so its commits and staged work stay reachable and `list` shows it. The branch is deleted only when it is merged.
-- **When it refuses:** uncommitted work stops it; `--force` moves that work along. A folder that is locked, on another disk, or holds a submodule or another worktree stays where it is, `--force` included. So does every folder when `../<repo>-removed` is a link, a file or a checkout.
-- **To empty the place:** only the user decides it, because it cannot be undone. Look through the folder, private files such as `.env` and `work/plans/` too. Then run this in the main checkout: `git worktree remove --force "../<repo>-removed/<folder>"`. `remove` also prints the full command, which works from anywhere.
-- **It says `Permission denied`:** a folder inside is read-only, and Git has deleted only a part and forgotten the rest. Run `chmod -R u+w "../<repo>-removed/<folder>"` and delete what is left of that folder by hand.
+**Move it back.** While a folder waits, `create` refuses its item. In the main checkout, run `git worktree move <folder> ../<repo>-<item-id>`.
+
+**Delete it for good.** This cannot be undone, so only the user decides it. First look, inside the folder:
+
+1. `python3 tools/question.py list` moves the questions that wait there to the main checkout. If `work/HUMAN.md` is still in the folder afterwards, read it: something in it could not move.
+2. `git status --ignored` lists changes that are not committed, and under "Ignored files" the private ones, such as `.env` and `work/plans/`. Copy out what you need: **Git deletes ignored files without a word.**
+3. `git log --oneline --reflog --not --branches --tags --remotes` lists commits that no branch holds, for example after a rebase. To keep one, run `git branch <new-name> <commit>`.
+
+Then, in the main checkout:
+
+1. `git worktree remove <folder>` deletes the folder; the empty one around it can go too. It stops when work is not committed: commit that work first if you want to keep it.
+2. `git branch -d <branch>` deletes the branch. If Git says it is not fully merged, the branch holds work that may be nowhere else: keep it.
 
 ## Generated copies
 

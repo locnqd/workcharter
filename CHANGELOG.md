@@ -11,7 +11,7 @@
 
 ### Fixed
 
-- `worktree.py remove` no longer deletes files. It moves the whole worktree in one step to `../<repo>-removed/`, private files, commits and staged work included, and says where. If it cannot, for example because the folder is locked, on another disk or holds a submodule, nothing moves. Removed folders take up space until you empty the place: `docs/dev/reference/commands.md` says how, under "Worktrees".
+- `worktree.py remove` no longer deletes anything. It moves the whole folder to `../<repo>-removed/`, with its private files, staged work and branch, and says where. The questions that wait in it are kept, as 0.17.0 promised, but they now stay in the moved folder until `question.py list` collects them. Merged branches are no longer deleted for you, and `create` refuses an item whose folder waits there. "Worktrees" in `docs/dev/reference/commands.md` says how to move a folder back or delete it for good.
 - Pages that contradicted each other now say the same: on known faults in a grant, the list for projects without a "Limits" section, a machine that nothing may leave, taking a merge into your folder while another branch is checked out, CI on other forges, and what removing a module deletes.
 
 ## [0.19.0] - 2026-12-26
