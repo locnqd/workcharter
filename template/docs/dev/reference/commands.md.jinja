@@ -34,7 +34,15 @@ Run `python3 tools/<name>.py` with Python 3.13 or newer, unless the command's ow
 
 `worktree.py remove` moves the whole folder to `../<repo>-removed/<item-id>.<random>/` and says where it is. Nothing is deleted: files, staged work and commits stay, and the branch stays checked out there. `question.py list` still finds the questions that wait in it. Uncommitted work stops a removal; with `--force` it moves along. `worktree.py list` shows where every folder is.
 
-**Move it back.** While a folder waits, `create` refuses its item. In the main checkout, run `git worktree move <folder> ../<repo>-<item-id>`. No folder may have that name yet, or Git puts this one inside it. Afterwards the empty folder around it can go too.
+**Move it back.** While a folder waits, `create` refuses its item. In the main checkout, run `git worktree move <folder> ../<repo>-<item-id>`. No folder may have that name yet, or Git puts this one inside it. Afterwards the empty folder around it can go too. A worktree inside another one is moved out the same way.
+
+**A folder is missing, or a removal was cut off.** Git keeps a record of every worktree in the main checkout, in a folder below `.git/worktrees/`. The one whose file `HEAD` names the branch `item/<item-id>` is the right one. Staged work, and commits that no branch holds, may exist only through that record. So until you are done here, run no `git gc`, `git worktree prune` or `git worktree remove`.
+
+- **The folder is still somewhere,** for example in `../<repo>-removed/`: `git worktree repair <folder>`, in the main checkout, connects it with its record again. The command can also change other checkouts, so check three things first. If one is not so, or you are unsure, do not run it and ask the user:
+  1. The file `.git` in the folder names the record you found, in this project and not in another clone.
+  2. `git worktree list` shows no other folder that exists for the same branch.
+  3. Look at every other folder that `git worktree list` shows and that exists. `git -C <that folder> rev-parse --git-common-dir` must name the `.git` of this project. If it names another one, somebody put another checkout at the old path of a worktree, and the repair would connect that checkout with this project.
+- **The folder was deleted:** its files are gone, but staged work may be left. `git --git-dir=.git/worktrees/<record> diff --cached --stat` lists it, and `git --git-dir=.git/worktrees/<record> checkout-index --all --prefix=<new empty folder>/` writes a copy of all staged files there. For commits, use step 3 of the next list. Only when you need nothing more, and the user agrees, `git worktree remove <old path>` deletes the record. This cannot be undone.
 
 **Delete it for good.** This cannot be undone, so only the user decides it. The commands here do not show every private file: open the folder and look yourself. If you are unsure, leave it; it costs only space. These help you look, inside the folder:
 

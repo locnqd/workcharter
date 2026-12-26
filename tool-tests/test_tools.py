@@ -1542,8 +1542,7 @@ class WorktreeTests(RepoTestCase):
         item, wt = self._finished("again")
         self.ok("worktree", "remove", item)
         target = self._gone_to(wt)
-        for command in ("create", "remove"):
-            err = self.fails("worktree", command, item)
+        for err in (self._refuses_to_create(item), self.fails("worktree", "remove", item)):
             self.assertIn(str(target), err)
             self.assertIn("waits there", err)
         record = self.repo / "work" / "items" / f"{item}.md"
@@ -1608,7 +1607,17 @@ class WorktreeTests(RepoTestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(places, {True, False})
 
-    def test_a_folder_that_a_cut_off_move_left_is_named_and_repaired_only_when_git_confirms_it(self) -> None:
+    def _refuses_to_create(self, item: str, *args: str, repo: Path | None = None) -> str:
+        """create stops, changes nothing, and prints no command that would change something."""
+        repo = repo or self.repo
+        before = git(repo, "worktree", "list", "--porcelain")
+        r = run(repo, "worktree", "create", item, *args)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertNotRegex(r.stdout + r.stderr, r"`|git -|worktree (add|move|prune|remove|repair)")
+        self.assertEqual(git(repo, "worktree", "list", "--porcelain"), before)
+        return r.stderr
+
+    def test_a_folder_that_a_cut_off_move_left_is_named_without_a_command(self) -> None:
         for relative in ("false", "true"):
             git(self.repo, "config", "worktree.useRelativePaths", relative)
             for cut in ("not noted", "half noted"):
@@ -1618,36 +1627,66 @@ class WorktreeTests(RepoTestCase):
                     git(wt, "add", "staged.txt")
                     gitdir = Path(git(wt, "rev-parse", "--absolute-git-dir")) / "gitdir"
                     target = self._place() / f"{item}.x" / wt.name
+                    second = self._place() / f"{item}.y" / wt.name
                     target.parent.mkdir(parents=True)
                     wt.rename(target)
+                    self._put(second / ".git", "gitdir: gone\n")
                     if cut == "half noted":
                         gitdir.write_text("", encoding="utf-8")
                         self.assertNotIn(wt.name, self.ok("worktree", "list"))
-                    for args in (("remove",), ("create",), ("create", "--path", str(self.repo.parent / "elsewhere" / "wt"))):
-                        err = self.fails("worktree", args[0], item, *args[1:])
-                        self.assertIn(str(target), err)
-                        self.assertEqual("git -C" in err, relative == "false", err)  # a relative link is broken: Git cannot say
-                        self.assertNotIn("worktree remove", err)
-                    elsewhere = subprocess.run([sys.executable, str(self.repo / "tools" / "worktree.py"), "create", item],
-                                               cwd=self.repo.parent, env={**os.environ, "REPO_ROOT": str(self.repo)},
-                                               capture_output=True, text=True, timeout=120)
-                    self.assertEqual("git -C" in elsewhere.stderr, relative == "false", elsewhere.stderr)
-                    if relative == "false":
-                        self.assertIn("before any `git gc` or `git worktree prune`", err)
-                        subprocess.run(shlex.split(re.search(r"staged work: (git .*)", err)[1]), check=True, capture_output=True, timeout=60)
-                        self.assertEqual(git(target, "show", ":staged.txt"), "staged")
-                        self.assertIn("waits there", self.fails("worktree", "remove", item))
+                    for err in (self._refuses_to_create(item), self.fails("worktree", "remove", item),
+                                self._refuses_to_create(item, "--path", str(self.repo.parent / "elsewhere" / "wt"))):
+                        self.assertIn(f"{target}, {second}", err)
+                        self.assertIn("do not prune", err)
+                        self.assertNotIn("git -C", err)
+                    shutil.rmtree(second.parent)
+                    self.assertTrue((target / ".git").read_text(encoding="utf-8").strip().endswith(f".git/worktrees/{gitdir.parent.name}"))
+                    git(self.repo, "worktree", "repair", str(target))  # as the page says
+                    self.assertEqual(git(target, "show", ":staged.txt"), "staged")
+                    self.assertIn("waits there", self.fails("worktree", "remove", item))
 
-    def test_a_worktree_that_is_nowhere_can_be_forgotten_without_the_others(self) -> None:
-        item, wt = self._finished("nowhere")
-        other = self._finished("unplugged")[1]
-        shutil.rmtree(wt)
-        other.rename(other.with_name("away"))
-        err = self.fails("worktree", "create", item)
-        subprocess.run(shlex.split(re.search(r"forget it: (git .*)", err)[1]), check=True, capture_output=True, timeout=60)
-        listed = self.ok("worktree", "list")
-        self.assertNotIn(wt.name, listed)
-        self.assertIn(other.name, listed)
+    def test_staged_work_of_a_deleted_folder_is_kept_and_can_be_copied_out(self) -> None:
+        for relative in ("false", "true"):
+            with self.subTest(relative=relative):
+                git(self.repo, "config", "worktree.useRelativePaths", relative)
+                item, wt = self._finished(f"deleted-{relative}")
+                readme = (wt / "README.md").read_text(encoding="utf-8")
+                self._put(wt / "README.md", "staged only\n")
+                git(wt, "add", "README.md")
+                self._put(wt / "README.md", readme)
+                record = Path(git(wt, "rev-parse", "--absolute-git-dir"))
+                shutil.rmtree(wt)
+                for err in (self._refuses_to_create(item), self.fails("worktree", "remove", item)):
+                    self.assertIn(f"{wt} is missing. Nothing was changed. Git may still hold the only copy", err)
+                    self.assertNotIn("git -C", err)
+                self.assertIn(f"item/{item}", (record / "HEAD").read_text(encoding="utf-8"))  # from here on as the page says
+                self.assertIn("README.md", git(self.repo, f"--git-dir={record}", "diff", "--cached", "--stat"))
+                copy = self.repo.parent / f"copy-{relative}"
+                git(self.repo, f"--git-dir={record}", "checkout-index", "--all", f"--prefix={copy}/")
+                self.assertEqual((copy / "README.md").read_text(encoding="utf-8"), "staged only\n")
+                self.assertEqual((self.repo / "README.md").read_text(encoding="utf-8"), readme)
+                git(self.repo, "worktree", "remove", str(wt))
+                self.ok("worktree", "create", item)
+
+    def test_another_checkout_at_a_reused_path_is_left_alone_and_warned_about(self) -> None:
+        other = self._other_repo("other-project")
+        git(other, "commit", "-q", "--allow-empty", "-m", "other")
+        for relative in ("false", "true"):
+            with self.subTest(relative=relative):
+                for repo in (self.repo, other):
+                    git(repo, "config", "worktree.useRelativePaths", relative)
+                old, path = self._finished(f"old-{relative}")
+                item, _ = self._finished(f"moves-{relative}")
+                shutil.rmtree(path)
+                git(other, "worktree", "add", "-q", "-b", f"theirs-{relative}", str(path))
+                before = self._files(path)
+                self._refuses_to_create(old)
+                self.assertIn("nothing removed", self.fails("worktree", "remove", old, "--force"))
+                out = self.ok("worktree", "remove", item)
+                self.assertRegex(out, r"worktree repair .*\nFirst make sure that no other checkout stands at an old path")
+                self.assertEqual(self._files(path), before)
+                self.assertIn(str(path), git(self.repo, "worktree", "list"))  # the page's check: listed here, but of another project
+                self.assertEqual((path / git(path, "rev-parse", "--git-common-dir")).resolve(), (other / ".git").resolve())
 
     def test_a_folder_of_another_clone_with_the_same_name_is_left_alone(self) -> None:
         for relative in ("false", "true"):
@@ -1669,20 +1708,7 @@ class WorktreeTests(RepoTestCase):
                     self.assertEqual(git(folder, "symbolic-ref", "--short", "HEAD"), f"item/{item}")
                 (parked / ".git").write_text("gitdir: ../gone/.git/worktrees/dev\n", encoding="utf-8")  # nobody can say whose it is
                 git(other, "worktree", "remove", str(shared))
-                err = run(other, "worktree", "create", item, "--path", str(shared)).stderr
-                self.assertIn(f"{parked.resolve()} may hold it", err)
-                self.assertNotIn("repair", err)
-
-    def test_a_folder_whose_entry_now_belongs_to_another_worktree_gets_no_repair_command(self) -> None:
-        item, wt = self._finished("reused")
-        target = self._place() / f"{item}.x" / wt.name
-        target.parent.mkdir(parents=True)
-        wt.rename(target)
-        git(self.repo, "worktree", "prune")
-        git(self.repo, "worktree", "add", "-q", "--detach", str(self.repo.parent / "new" / wt.name))
-        err = self.fails("worktree", "create", item)
-        self.assertIn(f"{target} may hold it", err)
-        self.assertNotIn("repair", err)
+                self.assertIn(str(parked.resolve()), self._refuses_to_create(item, "--path", str(shared), repo=other))
 
     def test_the_move_is_one_git_command_without_force_or_timeout(self) -> None:
         import worktree
@@ -1705,10 +1731,11 @@ class WorktreeTests(RepoTestCase):
         target = self._gone_to(wt)
         self.assertIn(f"moved to {target} with every file, but Git did not fully record that", err)
         self.assertIn("Permission denied", err)
-        self.assertIn("Do not run `git gc` or `git worktree prune` before", err)
+        self.assertIn("use no `git gc` and no `git worktree prune`", err)
+        self.assertIn("First make sure that no other checkout stands at an old path", err)
         self.assertEqual(self._files(target), before)
         gitdir.chmod(0o644)
-        subprocess.run(shlex.split(re.search(r"then run: (git .*)", err)[1]), check=True, capture_output=True, timeout=60)
+        subprocess.run(shlex.split(re.search(r"mends Git's record: (git .*)", err)[1]), check=True, capture_output=True, timeout=60)
         self.assertIn(str(target), self.ok("worktree", "list"))
 
     def test_a_move_that_git_calls_done_but_does_not_list_is_no_success(self) -> None:
