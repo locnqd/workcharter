@@ -12,18 +12,18 @@ first worktree is created and the folder that holds the clone also holds other g
 prints one warning (it never blocks): the owner should keep the project in its own folder,
 <name>/<name>, so its worktrees stay together.
 
-`remove` deletes no file. It first moves the questions that wait in that worktree's work/HUMAN.md to the main
-checkout, then moves the whole folder in one step to ../<repo>-removed/ and says where it is. Git still knows
-the folder there, so its commits and staged work stay reachable; only its branch is let go, and deleted when
-it is merged. When the folder cannot be moved, it stays as it is, also with --force.
-To empty that place, a person looks through a folder in it and then runs, for that folder,
-`git worktree remove --force <folder>`. That deletes it for good, with every private file and every commit
-that only it held.
+`remove` deletes no file. It moves the whole folder in one step to ../<repo>-removed/ and says where it is, then
+moves the questions that wait in its work/HUMAN.md to the main checkout. Git still knows the folder there, so its
+commits and staged work stay reachable; only its branch is let go, and deleted when it is merged. When a step
+fails, the folder goes back and nothing has changed, also with --force. How to empty that place:
+docs/dev/reference/commands.md.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -146,9 +146,9 @@ def removed_path(entries: list[dict[str, str]], name: str) -> Path:
     """A free place for a removed worktree, beside the main checkout. A path that Git still knows is not free."""
     main = Path(entries[0]["worktree"]).resolve()
     place = main.parent / f"{main.name}-removed"
-    known = {e["worktree"] for e in entries}
+    known = {Path(e["worktree"]).resolve() for e in entries}
     target, number = place / name, 1
-    while os.path.lexists(target) or str(target) in known:
+    while os.path.lexists(target) or target in known:
         number += 1
         target = place / f"{name}-{number}"
     return target
@@ -165,11 +165,16 @@ def _refuse_unmovable(entries: list[dict[str, str]], wt_path: Path, target: Path
             raise ValueError(f"nothing removed: {wt_path} is locked {entry['locked']}".rstrip() + "; `git worktree unlock` lifts that")
         if wt_path in path.parents:
             raise ValueError(f"nothing removed: another worktree lies inside it, {path}")
-    if not (wt_path / ".git").is_file():
+    if not (wt_path / ".git").is_file() or (wt_path / ".git").is_symlink():
         raise ValueError(f"nothing removed: {wt_path} is not there or is no worktree. If a removal was cut off, the folder is in "
-                         f"{target.parent}: run `git worktree repair <folder>` with it and remove again. Do not run "
+                         f"{target.parent} or back in its old place: run `git worktree repair <folder>` in the main checkout and remove again. Do not run "
                          "`git worktree prune` before")
-    place = target.parent if target.parent.exists() else main.parent
+    place = target.parent
+    checkout = any(os.path.lexists(place / name) for name in (".git", "HEAD")) or any(Path(e["worktree"]).resolve() == place for e in entries)
+    if checkout or os.path.lexists(place) and (place.is_symlink() or not place.is_dir()):
+        raise ValueError(f"nothing removed: removed worktrees wait in {place}, and that is a link, a file or a checkout. "
+                         "Move or rename it first (`git worktree move` for a worktree)")
+    place = place if place.exists() else main.parent
     if place.stat().st_dev != wt_path.stat().st_dev:
         raise ValueError(f"nothing removed: {wt_path} is on another disk than {place}, so it cannot be moved there in one step")
     for folder in (wt_path, wt_path.parent, place):
@@ -182,6 +187,18 @@ def _refuse_unmovable(entries: list[dict[str, str]], wt_path: Path, target: Path
         info, _, rel = line.partition("\t")
         if info.startswith("160000 ") and os.path.lexists(wt_path / rel / ".git"):
             raise ValueError(f"nothing removed: {wt_path / rel} is a submodule, and Git cannot move a worktree that holds one")
+
+
+def _refuse_stuck_questions(home: Path | None, folder: Path) -> None:
+    """Raise when not all questions could go to the main checkout: they would be split, or written into the folder that goes."""
+    if home is None or not question._read(folder):
+        return
+    if folder in (home / question.QUEUE_FILE).resolve().parents:
+        raise ValueError(f"nothing removed: {home / question.QUEUE_FILE} is a link into {folder}")
+    there = {q["id"]: q["lines"] for q in question._read(home) if q["id"]}
+    clash = [q["id"] for q in question._read(folder) if there.get(q["id"], q["lines"]) != q["lines"]]
+    if clash:
+        raise ValueError(f"nothing removed: the main checkout has another question {', '.join(clash)}; change one id by hand first")
 
 
 def discard(root: Path, item_id: str) -> None:
@@ -212,24 +229,53 @@ def _move_away(root: Path, item_id: str, force: bool) -> str:
     target = removed_path(entries, wt_path.name)
     _refuse_unmovable(entries, wt_path, target)
     if not force:
-        res = _git(wt_path, "--no-optional-locks", "status", "--porcelain")
+        res = _git(wt_path, "--no-optional-locks", "status", "--porcelain", "--untracked-files=normal")
         if res.returncode != 0 or res.stdout:
             raise ValueError(f"nothing removed: {wt_path} holds work that is not committed. Commit it, or pass --force to move it "
                              f"away with the folder\n{res.stderr or res.stdout}".rstrip())
-    question.rescue(root, wt_path)
-    target.parent.mkdir(exist_ok=True)
-    res = _git(main, "worktree", "move", str(wt_path), str(target))
-    if res.returncode != 0:
-        where = f"{wt_path} is still there" if wt_path.exists() else f"look for the folder in {target.parent}"
-        raise RuntimeError(f"not removed, {where}; any waiting questions are in the main checkout now: {res.stderr.strip()}")
-    result = f"moved worktree {wt_path} to {target}, with everything in it; nothing was deleted"
-    # Let the branch go, so that it can be deleted or checked out again. Files and staged work stay as they are.
-    res = _git(target, "update-ref", "--no-deref", "HEAD", "HEAD")
-    if res.returncode != 0:
-        return f"{result}; branch {branch} is still checked out there: {res.stderr.strip()}"
+    prefix = _git(root, "rev-parse", "--show-prefix").stdout.strip()
+    _refuse_stuck_questions(question._checkouts(root)[1], wt_path / prefix)
+    new_place = not target.parent.exists()
+    try:
+        target.parent.mkdir(exist_ok=True)
+        _must(main, "worktree", "move", str(wt_path), str(target))
+        # Let the branch go, so that it can be deleted or checked out again. Files and staged work stay as they are.
+        _must(target, "update-ref", "--no-deref", "HEAD", "HEAD")
+        question.rescue(root if root.exists() else target / prefix, target)
+    except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        _put_back(main, wt_path, target, item_id, exc)
+        if new_place:
+            with contextlib.suppress(OSError):  # never made, or somebody put something there
+                target.parent.rmdir()
+        raise ValueError(f"nothing removed, {wt_path} is where it was: {exc}") from exc
+    result = (f"moved worktree {wt_path} to {target}, with everything in it; nothing was deleted. When nobody needs it any more, "
+              f"the user can delete it for good: {shlex.join(['git', '-C', str(main), 'worktree', 'remove', '--force', str(target)])}")
     if _git(main, "branch", "-d", branch).returncode == 0:
-        return f"{result}; deleted the merged branch {branch}"
-    return f"{result}; branch {branch} kept because it is not merged (merge it, then run: git branch -D {branch})"
+        return f"{result}\ndeleted the merged branch {branch}"
+    return f"{result}\nbranch {branch} kept because it is not merged (merge it, then run: git branch -D {branch})"
+
+
+def _must(folder: Path, *args: str) -> None:
+    res = _git(folder, *args)
+    if res.returncode != 0:
+        raise RuntimeError(res.stderr.strip() or f"git {args[0]} failed")
+
+
+def _put_back(main: Path, wt_path: Path, target: Path, item_id: str, cause: Exception) -> None:
+    """Undo a move of which a part failed, or say where the folder is."""
+    try:
+        if target.exists():
+            os.rename(target, wt_path)
+            _git(main, "worktree", "repair", str(wt_path))
+            _git(wt_path, "symbolic-ref", "HEAD", f"refs/heads/{branch_name(item_id)}")
+        if registered_worktree(main, item_id) == wt_path:
+            return
+        problem = "Git does not know the folder"
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        problem = str(exc)
+    where = target if target.exists() else wt_path
+    raise RuntimeError(f"stopped halfway ({cause}; {problem}). The files are in {where}. Run this, then remove again: "
+                       + shlex.join(["git", "-C", str(main), "worktree", "repair", str(where)])) from cause
 
 
 def list_worktrees(root: Path) -> str:
