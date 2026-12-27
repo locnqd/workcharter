@@ -28,7 +28,7 @@ No level relaxes a limit.
   - **Closed when:** what must then work, in which similar places too, and what must keep working.
   - **Is the part needed?** The smallest part it sits in that could be left out, held against the words of the request. Yes, no or cannot tell, and why.
   - **Can it be solved** while that part stays? Same answers. No means by nobody, or only at a cost out of proportion; if another approach could, yes.
-  - Optional, but asked of a security review: a direction for the repair, marked tried or not tried. Only a small fault may carry a tried repair itself.
+  - Optional: a direction for the repair, marked tried or not tried. Only a small fault may carry a tried repair itself. A security review owes a direction, or "I see none, I looked at ..."; it reports the hole at once, with or without one.
 - A no lowers no fault and removes nothing. An ordinary reviewer's (Tier 1) is first confirmed by a fresh session of the strongest model you may use, which needs no yes, or by the user.
 - The builder may answer with evidence. Whoever leads passes both on word for word, lowers and leaves out nothing, and marks its own idea as a suggestion. No merge while they disagree: a fresh session looks at that one question, or the user decides. Only the reviewer changes its verdict.
 - A finding that reads a sentence against its plain sense does not count once its reviewer withdraws it or a second reader agrees, with one line why; never on the builder's word alone, and never when it is about a limit or was shown by running it.

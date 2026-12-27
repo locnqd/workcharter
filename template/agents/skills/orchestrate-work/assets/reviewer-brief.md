@@ -25,6 +25,6 @@ You did not build this. Find out whether it does what was asked, and whether it 
 
 ## Report
 1. **Pass or not,** for which version. Not a pass only for a real fault: it fails what was asked, or it breaks a limit. Do not pass what you could not check, and leave accepting a risk to the user.
-2. **Faults,** worst first: where, what goes wrong and for whom, how to make it happen, what else has the same cause. If it stops the merge, also: closed when what works; yes, no or cannot tell, and why: is the smallest part it sits in needed for what was asked, and can it be solved while that part stays? A direction for the repair, marked tried or not tried, is optional, but asked of a security review. A doubt about safety or lost data that you could not reproduce stands here as open.
+2. **Faults,** worst first: where, what goes wrong and for whom, how to make it happen, what else has the same cause. If it stops the merge, also: closed when what works; yes, no or cannot tell, and why: is the smallest part it sits in needed for what was asked, and can it be solved while that part stays? A direction for the repair, marked tried or not tried, is optional; a security review owes one, or "I see none, I looked at ...". A doubt about safety or lost data that you could not reproduce stands here as open.
 3. **Remarks** that do not have to be fixed, one line each, also a part that seems superfluous.
 4. Each given risk: seen, not seen or not tried. What you ran, with the results and not a path to them, what you did not check, and which model you are.
