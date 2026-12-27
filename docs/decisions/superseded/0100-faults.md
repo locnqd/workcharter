@@ -1,17 +1,18 @@
 ---
 title: Faults and when patching stops
 type: decision
-status: accepted
+status: superseded
 summary: Only a real fault stops a merge. It comes with when it is closed, whether the part is needed and whether it can be solved. A confirmed "no", or a second round with a real fault, ends the patching, and the level says who picks the way on. The user may accept a known fault, a serious one with a yes that names it.
 date: 2026-12-27
 decision_makers: human
 supersedes: ["0085"]
+superseded_by: ["0104"]
 ---
 # 0100: Faults and when patching stops
 
 ## What changed and why
 
-This record replaces [ADR 0085](superseded/0085-faults.md). A verdict said that something was wrong, but not whether it could be repaired at all or whether anybody needed that part. A builder could take a reviewer's suggestion as an order, and a user could hear of a fault too late to see that their own idea was the problem. The figures behind the stop rule move here from the page on faults.
+This record replaces [ADR 0085](0085-faults.md). A verdict said that something was wrong, but not whether it could be repaired at all or whether anybody needed that part. A builder could take a reviewer's suggestion as an order, and a user could hear of a fault too late to see that their own idea was the problem. The figures behind the stop rule move here from the page on faults.
 
 ## Decision
 
@@ -26,7 +27,7 @@ The owner decided these points by 2026-12-27 (paraphrase).
 - **A quality level** moves the line between fixing and noting. It never moves a limit. At `polished` only the user, or the advisor where it decides, may drop a remark.
 - **After two reviews** with a real fault, a fresh session says whether the approach is right. Whether the idea is worth it, the user decides. Then another approach and one more review.
 - **Who picks the way on** after that, or after a confirmed "no": at `normal` whoever leads, who may change the approach, split a part off or note a limit, and asks before the user gets less than they asked for or loses a part. Under a grant or in handed-over work the agreed plan or the user's own words may settle that instead; at `thorough` the lead for the technical way, the user for "not needed" and for less than promised; at `hardcore` the user, all faults of one review together; at `extreme` the same, after a fresh session tried to refute each "no" and the faults were held against the plan. While the user is away, such a part waits as a draft with its question unless the grant covers it, nothing is merged in its place as if it were whole, and the rest goes on. When to ask at `normal`, and this waiting, are the lead agent's decision, not the owner's. Ordinary faults are repaired without a question at every level.
-- **Faults left over** go into the report. A line in the project's limits ([ADR 0102](0102-merging.md)) says whether agents may also open issues for them: ordinary ones only, at most three at a time, never security or lost data. In somebody else's repository each one is asked, with its text. It starts unanswered, and an agent asks when the first one comes up; at `normal` it only offers it in the report. In this repository agents may.
+- **Faults left over** go into the report. A line in the project's limits ([ADR 0102](../0102-merging.md)) says whether agents may also open issues for them: ordinary ones only, at most three at a time, never security or lost data. In somebody else's repository each one is asked, with its text. It starts unanswered, and an agent asks when the first one comes up; at `normal` it only offers it in the report. In this repository agents may.
 - **The user may accept a known fault.** The agent stops, says it once and merges on the user's word. The status says that the user accepted it. Before leaving, the user can tick in a grant that a part with a fault that could not be repaired goes in. The tick never covers possible data loss, a security hole, a fault that breaks what worked before, or a part that goes public with the merge. A serious fault needs a yes of its own that names it. In a project that chose so, the user merges that one by hand.
 - **No yes covers** a leaked secret, a false report, deliberate harm to others or breaking the law.
 
@@ -49,5 +50,5 @@ In this repository's own history, 21 of 58 faults found in later rounds came fro
 
 ## Where it runs
 
-- [Faults](../../template/agents/components/faults.md), [finishing a review](../../template/agents/components/finish-review.md), [review work](../../template/agents/skills/review-work/SKILL.md) and the briefs for the [builder](../../template/agents/skills/orchestrate-work/assets/builder-brief.md) and the [reviewer](../../template/agents/skills/orchestrate-work/assets/reviewer-brief.md)
-- The line in the [root file](../../template/AGENTS.md.jinja) and the page on [how careful](../../template/agents/cases/how-careful.md)
+- [Faults](../../../template/agents/components/faults.md), [finishing a review](../../../template/agents/components/finish-review.md), [review work](../../../template/agents/skills/review-work/SKILL.md) and the briefs for the [builder](../../../template/agents/skills/orchestrate-work/assets/builder-brief.md) and the [reviewer](../../../template/agents/skills/orchestrate-work/assets/reviewer-brief.md)
+- The line in the [root file](../../../template/AGENTS.md.jinja) and the page on [how careful](../../../template/agents/cases/how-careful.md)

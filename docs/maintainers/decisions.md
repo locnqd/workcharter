@@ -44,7 +44,7 @@ Say "tested in", never "supported", and name only what was tested. What was, and
 [ADR 0088](../decisions/0088-roles.md) governs the four roles, who builds and what a new role needs.
 [ADR 0089](../decisions/0089-leading-several-agents.md) governs how several agents are led.
 [ADR 0099](../decisions/0099-who-checks-a-change.md) governs the tiers and their tool,
-[ADR 0100](../decisions/0100-faults.md) what a reviewer says about a fault and who picks the way on.
+[ADR 0104](../decisions/0104-faults.md) what a reviewer says about a fault and who picks the way on.
 [ADR 0033](../decisions/0033-agent-harness.md) governs the flat skill library and checked lists,
 and separates charter routing from skill method.
 

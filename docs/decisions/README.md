@@ -21,7 +21,7 @@ A generated project has its own [decision directory](../../template/docs/decisio
 | Orchestrating | [0089](0089-leading-several-agents.md) | One entry page for GitHub with pages that open when a case comes up, and briefs that keep apart what the user said, what the lead decided and what is only suggested. |
 | What can go wrong | [0096](0096-looking-for-what-can-go-wrong.md) | One page with nine places to look and ten ways to show a fault replaces `case-breakdown` and its lenses, methods and case tables. |
 | Who checks a change | [0099](0099-who-checks-a-change.md) | Three tiers by what a mistake could cost, with a short list of files as a floor, small tested code changes without a second reader where the project allows it, one strong reviewer at the top, one look at files that steer agents, and nobody as the only judge of their own repair. |
-| Faults | [0100](0100-faults.md) | Only a real fault stops a merge. It says when it is closed, whether the part is needed and whether it can be solved; a confirmed "no" or a second failed round ends the patching, and the level says who picks the way on. The user may accept a known fault, a serious one with a yes that names it. |
+| Faults | [0104](0104-faults.md) | Only a real fault that somebody meets, in ordinary use or on purpose, stops a merge. It says when it is closed, for the whole kind, whether the part is needed and whether it can be solved; a confirmed "no" or a second failed round ends the patching, and the level says who picks the way on, also when a repair costs more than the part is worth. The user may accept a known fault, a serious one with a yes that names it. |
 | Merging | [0102](0102-merging.md) | The user merges unless the project says otherwise, one sentence at the start is enough, permissions may be passed on unchanged, six lines in the root file hold the project's choices, and the merge script reads two of them from the default branch. |
 | Governance and releases | [0087](0087-this-repositorys-gate.md) | This repository merges through its own script with green ci-gate and agent-review, every code change gets a second reader, only the owner changes settings, and agents work with the owner's account. |
 | Looking things up | [0101](0101-looking-things-up.md) | Agents look things up at three moments, as guidance and without a gate. A real run counts more than the documentation, and an old finding is looked at again by what changed and how fast its field moves. Only public names go into searches, and no outside package comes in without a look. |
@@ -79,17 +79,17 @@ The old records keep their original text; only their front matter marks them sup
 | [0045](superseded/0045-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0046](superseded/0046-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0047](superseded/0047-review-method.md) | What can go wrong | [0096](0096-looking-for-what-can-go-wrong.md) |
-| [0048](superseded/0048-fix-loops.md) | Fix loops | [0100](0100-faults.md) |
+| [0048](superseded/0048-fix-loops.md) | Fix loops | [0104](0104-faults.md) |
 | [0049](superseded/0049-asking-and-authority.md) | Asking the human and authority | [0098](0098-asking-the-user-and-authority.md) |
 | [0050](superseded/0050-merge-gate-and-governance.md) | This repository's merge gate and governance | [0099](0099-who-checks-a-change.md), [0102](0102-merging.md), [0087](0087-this-repositorys-gate.md) |
 | [0051](superseded/0051-roles.md) | Roles | [0088](0088-roles.md) |
 | [0052](superseded/0052-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0053](superseded/0053-review-method.md) | What can go wrong | [0096](0096-looking-for-what-can-go-wrong.md) |
-| [0054](superseded/0054-merge-gate-and-governance.md) | This repository's merge gate and governance | [0099](0099-who-checks-a-change.md), [0100](0100-faults.md), [0102](0102-merging.md), [0087](0087-this-repositorys-gate.md) |
+| [0054](superseded/0054-merge-gate-and-governance.md) | This repository's merge gate and governance | [0099](0099-who-checks-a-change.md), [0104](0104-faults.md), [0102](0102-merging.md), [0087](0087-this-repositorys-gate.md) |
 | [0055](superseded/0055-asking-and-authority.md) | Asking the human and authority | [0098](0098-asking-the-user-and-authority.md) |
 | [0056](superseded/0056-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0057](superseded/0057-shared-skill-components.md) | Shared skill components and skill load checks | [0091](0091-shared-skill-components-and-explicit-paths.md) |
-| [0058](superseded/0058-quality-levels-and-fix-loops.md) | Quality levels and fix loops | [0100](0100-faults.md) |
+| [0058](superseded/0058-quality-levels-and-fix-loops.md) | Quality levels and fix loops | [0104](0104-faults.md) |
 | [0059](superseded/0059-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0060](superseded/0060-roles.md) | Roles | [0088](0088-roles.md) |
 | [0061](superseded/0061-review-method.md) | Review method | [0096](0096-looking-for-what-can-go-wrong.md) |
@@ -105,7 +105,7 @@ The old records keep their original text; only their front matter marks them sup
 | [0071](superseded/0071-roles.md) | Roles | [0088](0088-roles.md) |
 | [0072](superseded/0072-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0073](superseded/0073-looking-things-up.md) | Looking things up | [0101](0101-looking-things-up.md) |
-| [0074](superseded/0074-quality-levels-and-fix-loops.md) | Quality levels and fix loops | [0100](0100-faults.md) |
+| [0074](superseded/0074-quality-levels-and-fix-loops.md) | Quality levels and fix loops | [0104](0104-faults.md) |
 | [0075](superseded/0075-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0076](superseded/0076-asking-and-authority.md) | Asking the human and authority | [0098](0098-asking-the-user-and-authority.md) |
 | [0077](superseded/0077-orchestrating-in-four-places.md) | Orchestrating in four places | [0089](0089-leading-several-agents.md) |
@@ -116,10 +116,11 @@ The old records keep their original text; only their front matter marks them sup
 | [0082](superseded/0082-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0083](superseded/0083-advisor-merge-word-and-briefs.md) | The advisor's merge word and brief check | [0097](0097-advisor-method.md) |
 | [0084](superseded/0084-who-checks-a-change.md) | Who checks a change | [0099](0099-who-checks-a-change.md) |
-| [0085](superseded/0085-faults.md) | Faults and when patching stops | [0100](0100-faults.md) |
+| [0085](superseded/0085-faults.md) | Faults and when patching stops | [0104](0104-faults.md) |
 | [0086](superseded/0086-merging.md) | Merging, and the merge script | [0102](0102-merging.md) |
 | [0093](superseded/0093-advisor-method.md) | Advisor method | [0097](0097-advisor-method.md) |
 | [0094](superseded/0094-asking-the-user-and-authority.md) | Asking the user and authority | [0098](0098-asking-the-user-and-authority.md) |
 | [0095](superseded/0095-looking-things-up.md) | Looking things up | [0101](0101-looking-things-up.md) |
+| [0100](superseded/0100-faults.md) | Faults and when patching stops | [0104](0104-faults.md) |
 
 Merges since pull request #97 carry `Merged-under: merge_policy=agent`; earlier merges carry `Delegated-under: ADR-0011`, `ADR-0015` or `ADR-0017`, read against the record named.

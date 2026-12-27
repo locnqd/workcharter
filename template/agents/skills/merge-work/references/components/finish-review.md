@@ -24,7 +24,7 @@ gh api repos/<owner>/<repo>/statuses/<full commit id> -f context=agent-review \
 The description has at most 140 characters: shorten the fault, never the other words. Whoever posts and is not the reviewer adds for whom: `posted-for=reviewer`, or `posted-for=user` for a fault that the user accepted.
 
 ## Other cases
-- **A doubt about data or security is open:** that is no pass. A failed verdict also holds for new commits, another pull request or another reviewer, until the fault is fixed, shown to be wrong, or accepted by the user.
+- **A [doubt](faults.md#who-decides) about data or security is open:** that is no pass. A failed verdict also holds for new commits, another pull request or another reviewer, until the fault is fixed, shown to be wrong, or accepted by the user.
 - **A trifle** (a typo, a dead link): if you may push, repair it in a commit of its own; the builder, or whoever leads, looks at that difference. If not, hand back the exact words. The lead puts them in word for word, with nothing else in that commit, and posts for you; otherwise you look again. The status then goes on the new commit, never on the one before. Anything that changes what the result does goes back to the builder.
 - **You are the builder at Tier 0:** name yourself as the reviewer with `tier=0`. Above Tier 0 a builder's own green status is no review: nobody merges on it.
 - **An earlier pass stands there and you now find a real fault:** post `failure` over it.

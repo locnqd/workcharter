@@ -25,4 +25,4 @@ description: Looks for security and privacy faults in a change. Use when a chang
 
 A hole that somebody could really use does not go in without the user knowing it: [faults](references/components/faults.md), [merge](references/components/merge.md).
 
-A doubt that you cannot settle stays in the report as a doubt, and is no pass: [who checks](references/components/review-tiers.md), [record the verdict](references/components/finish-review.md).
+A doubt that you cannot settle stays in the report as a doubt, and is no pass: [what counts as one](references/components/faults.md#who-decides), [who checks](references/components/review-tiers.md), [record the verdict](references/components/finish-review.md).

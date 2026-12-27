@@ -11,7 +11,7 @@ supersedes: ["0084"]
 
 ## What changed and why
 
-This record replaces [ADR 0084](superseded/0084-who-checks-a-change.md). A reviewer may now suggest a repair ([ADR 0100](0100-faults.md)). When it is adopted, the same reviewer would judge its own work. The figures behind two rules also move here from the page on tiers, which agents read at every review.
+This record replaces [ADR 0084](superseded/0084-who-checks-a-change.md). A reviewer may now suggest a repair ([ADR 0104](0104-faults.md)). When it is adopted, the same reviewer would judge its own work. The figures behind two rules also move here from the page on tiers, which agents read at every review.
 
 ## Decision
 
