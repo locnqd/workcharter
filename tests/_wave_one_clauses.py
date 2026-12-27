@@ -72,9 +72,76 @@ BUNDLE_CLAUSES = {
             'model-domain).'
         ),
         (
-            "6. Write a file only when asked: at the path named, else in the project's research "
-            'folder, else in the working directory. Report its path. A work item gets a link, not the '
-            'text.'
+            '6. Write a file only when asked; "write me a note" asks for one. Open [where a note '
+            "goes](references/where-a-note-goes.md) first, also when a path is named: the user's own "
+            "notes never go into Git without their yes, and a company's report never into a public "
+            'repository. The answer and the path always stand in the reply. A work item gets a link, '
+            'not the text.'
+        ),
+    ),
+    'research-question/references/where-a-note-goes.md': (
+        (
+            "The project's rules name one, or Git already holds research notes that lie together "
+            '(`git ls-files`). Notes that Git ignores make no place. Use the place and its form, '
+            'unless both are true:'
+        ),
+        (
+            '- other people work in the repository or can read it;'
+        ),
+        (
+            "- the note is the user's own, or you cannot tell. **Their own:** they think over how to "
+            'go about something or compare before they decide, or it names people, customers, money '
+            'or a security hole. **For everybody:** somebody asked for a document of the team, or it '
+            'describes the project itself.'
+        ),
+        (
+            'Do not ask first. The note lies in the main worktree, also when you work in another one:'
+            ' `MAIN` below is the full path in the first line of `git worktree list`. Write it out in'
+            ' every command. One folder for each question, `MAIN/research/SHORT_NAME/`:'
+        ),
+        (
+            '1. **A new name,** only from the letters a to z, digits and hyphens, in every language: '
+            '`gia-ve`, not `giá-vé`. The folder does not exist, and both of these print nothing: `git'
+            " -C MAIN ls-files -- ':(icase)research/SHORT_NAME'` and `git -C MAIN log --all --oneline"
+            " -- ':(icase)research/SHORT_NAME'`. Else take another name: Git could take the note "
+            'along, or a switch of branches overwrite it without a word.'
+        ),
+        (
+            '2. **Hide it, then check.** Write a file with the name .gitignore that holds only `*` '
+            'inside the folder. `git -C MAIN check-ignore research/SHORT_NAME/README.md` must print '
+            'that path before you write the note. A later yes to one note then lets out no other. No '
+            'Git here? Leave this out.'
+        ),
+        (
+            'You cannot or may not write there? Use the folder you are in, by the same three steps, '
+            'and say in the question below: "It is gone when this worktree is removed." The check '
+            'fails? Write no file, give the whole note in the reply, and say why.'
+        ),
+        (
+            '- **Keep it private.** No answer means this too.'
+        ),
+        (
+            '- **Put it into Git.** Say who can read it then.'
+        ),
+        (
+            '- **Always put such notes into Git here.** Leave this one out where other people work in'
+            " the repository. After this yes, write one line on it into the project's `AGENTS.md` "
+            '(optional integration: project-rules). No such file? Make it, with that line.'
+        ),
+        (
+            'A subagent or a background agent asks nobody and hands the question on in its reply. '
+            'Never offer it for a note with a secret, private data or an open security hole.'
+        ),
+        (
+            '- **A report that a company handed over** is a source: one line with a link. Neither the'
+            ' report nor anything it says goes into Git, no figure and no excerpt either, unless you '
+            'know that the repository is not public. You cannot tell? Then it counts as public: put '
+            'the finding into the reply only, and say so.'
+        ),
+        (
+            '- **What was chosen because of it** goes where the project keeps decisions, such as '
+            '`docs/decisions/` (optional integration: record-decision), with a link back. Link no '
+            'private note; name the sources there.'
         ),
     ),
 }
