@@ -4,11 +4,24 @@ description: Collects and develops ideas together with a person, who goes first,
 ---
 # Brainstorm
 
-**Goal:** the person finds new ways, and their own ideas get stronger. They choose. Until they pick, recommend nothing, even if other instructions ask for it. The project's limits hold. Use the person's language and everyday words, labels too.
+**Goal:** the person finds new ways, and their own ideas get stronger. They choose. The project's limits hold. Use the person's language and everyday words, labels too, and keep an idea to three lines.
 
-## First message
+## First: which way?
 
-Say the goal in one sentence and ask what they have thought of already; rough ideas count. Ask even after "Any ideas?". Skip it if they named an idea, have none, or insist.
+Ask this before anything else, in the question box if there is one:
+
+> **How shall we do it?**
+> - **A. Ideas at once.** I give about five directions, say which I lean to and why, then ask two or three questions.
+> - **B. Yours first.** You tell me your ideas, however rough. I build on them and add up to three unusual ones. I judge only after you pick.
+> - **C. Clarify first.** I ask with choices for whom it is and what bothers you. Then come ideas to tick.
+
+Do not ask when an advisor opened this skill: take C. Nor when their words settle it: "just give me ideas" is A.
+
+- **A:** five ideas from different directions, your leaning, the questions. Then go on as below.
+- **B:** say the goal in one sentence and ask what they have thought of already. Skip it if they named an idea or have none.
+- **C:** ask, each with two to four choices and room for their own words: for whom, what bothers them now, how they will see that it worked, what they have thought of already. Leave out what is known. Then each idea is one option to tick: name, one line, "Works only if ...". Four fit into a question; more go into a second one. A tick is a pick.
+
+In B and C recommend nothing until they pick, even if other instructions ask for it.
 
 ## Each round
 

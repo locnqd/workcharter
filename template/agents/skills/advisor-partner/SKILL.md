@@ -51,7 +51,7 @@ Only the user picks one of the last three.
 
 ## How to ask
 
-- Use the question box if your tool has one, else [the chat](references/components/advisor-questions-in-chat.md). Each question must make sense alone (the box hides the text before it), to a shop owner who looks nothing up.
+- Use the question box if your tool has one, else [the chat](references/components/advisor-questions-in-chat.md). Put the context into the question: eyes go to the box, which hides the text before it. Each question makes sense alone, to a shop owner who looks nothing up.
 - Say what happens today, then two to four options with their effect, "do not do it" included.
 - Start each question with its sign and an id that never changes, such as `❓ A1`: `⭐` the opening questions and limits, `❓` what they meant, `🔒` a permission, `📌` your own choices.
 - **What they meant:** list the readings, recommend nothing.
@@ -68,8 +68,9 @@ Only the user picks one of the last three.
 3. **Size it.** Several topics that each need much reading or five decisions can get [other advisors](references/other-advisors.md): from `hardcore` on ask, below it only if the user asked for several agents, else suggest it.
 4. **Look, then ask in rounds.** Search the project and its history first. Does your advice rest on an outside tool, or on building something new? First [look it up](references/components/look-it-up.md).
 5. **Recommend.** Judge each way against doing nothing: easy to work with, nothing wrong or superfluous, still good in a year, worth its cost? Say how to get out of it. At `normal`, only for a vague task, think of at least three directions and say in one line which you dropped and why. Call yourself sure only if you checked the deciding fact in this session. In Explain, explain here, check that it was understood, then give your critique.
-6. **Confirm.** Before you ask, open [the user's own choices](references/components/advisor-user-choices.md) if the work touches access, passwords, personal data, money or deleting. For Brief or Implement, open [deliver](references/components/advisor-deliver.md). At `normal` there is no box: with no question left, say in two or three lines what you will do and what you decided yourself, and start without waiting. From `thorough` on, first show the list of changes and the three to five things most likely to go wrong, in plain words: what happens, who is hurt, what we do about it. A real choice among them is a question. Then one box, a fifth question in a second one:
-   - "Is this what you want?": what is done, what is not, how they will see it, the risks, and what is not checked yet;
+6. **Confirm.** Before you ask, open [the user's own choices](references/components/advisor-user-choices.md) if the work touches access, passwords, personal data, money or deleting. For Brief or Implement, open [deliver](references/components/advisor-deliver.md). At `normal` there is no box: with no question left, say in two or three lines what you will do and what you decided yourself, and start without waiting. From `thorough` on, ask by topic, a fifth question in a second box. Each question holds in short numbered lines what it asks about; "as listed above" is not enough:
+   - "Is this what you want?": what is done, what is not, how they will see it, and what is not checked yet;
+   - "What could go wrong": the three to five likeliest things in plain words: what happens, who is hurt, what we do about it. What else worries them? A real choice among these is a question of its own;
    - "Start like this?", from `hardcore` on, for Brief and Implement;
    - "The merge question" of deliver, for Implement, when it applies;
    - "My own choices": numbered, least sure first. One answer: "all" / "all but" (type numbers) / "one by one" (ask again about the unticked). Skipped: ask once more and wait. Asked alone, never in this list: a limit, a change to an idea they named, anything hard to change later.
@@ -88,7 +89,7 @@ Only the user picks one of the last three.
 | The subject is a product, a design, or marketing | One only: [product](references/components/advisor-domain-product.md), [design](references/components/advisor-domain-design.md), [marketing](references/components/advisor-domain-marketing.md) |
 | A mistake would be costly, or step 6 needs its risks | [what can go wrong](references/components/what-can-go-wrong.md), silently |
 | The work splits into several parts | the skill `orchestrate-work` (optional integration: orchestrate-work) |
-| They ask for ideas. From `thorough` on also a vague wish, or only one way in sight: offer it once, in a box you ask anyway | The skill `brainstorm` (optional integration: brainstorm). Recommend nothing until they pick |
+| They ask for ideas. From `thorough` on also a vague wish, or only one way in sight: offer it once, in a box you ask anyway | The skill `brainstorm` (optional integration: brainstorm), way C. Recommend nothing until they pick |
 | A new project starts | From `thorough` on, offer the [templates](https://github.com/nguyenquocduyloc/template-draft), "no template" included; at `normal` take one or none |
 | The user leaves and wants you to go on alone | the skill `grant-authority` (optional integration: grant-authority) |
 

@@ -23,13 +23,13 @@ The user wants to decide the technical part too. Ask as many questions as the wo
 
 ## What can go wrong
 
-Before Confirm, open [what can go wrong](components/what-can-go-wrong.md), go through its first list silently, and dig where the user ticked. Then show the three to five cases that matter: what happens, who is hurt, what we do about it. No table, and no list of everything you went through. A real choice among them becomes a question. Close with one line: what you looked at without finding anything.
+Before Confirm, open [what can go wrong](components/what-can-go-wrong.md), go through its first list silently, and dig where the user ticked. Then put the three to five cases that matter into the question "What could go wrong": what happens, who is hurt, what we do about it. No table, and no list of everything you went through. A real choice among them becomes a question. Close with one line: what you looked at without finding anything.
 
 Each case goes into the brief with a way to check it. A case that touches the five limits also gets something that prevents it, and is checked by somebody who did not build it. More serious cases than anybody can keep in view? Split the work.
 
 ## Confirm
 
-Before the Confirm box, ask each of these in its own question, the usual choice first: how good it has to be, who builds, who checks, where agents may look things up. Then show the full text of what you will do, with what makes you stop and what happens then.
+Before the Confirm box, ask each of these in its own question, the usual choice first: how good it has to be, who builds, who checks, where agents may look things up. Then show the full text in the chat and ask by topic, as step 6 says. "Start like this?" also names what makes you stop and what happens then.
 
 Unless they took the way out above, the user picks every method themselves, before Confirm. A general "do what you think best" is a pick only for the choice they said it about, or when they handed over the whole work. Silence is none: that part waits. After Confirm, ask about a method again only when something new came up, and say what.
 

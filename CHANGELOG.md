@@ -8,12 +8,12 @@
 
 ### Added
 
-- **The skill `brainstorm`.** You name your ideas first, the agent develops them and adds up to three of its own, and nobody judges before you pick. From `thorough` on, the advisors offer it once when a wish is vague or only one way is in sight.
+- **The skill `brainstorm`.** Pick one of three ways: ideas at once, your own ideas first, or clarify first with choices. Your ideas are developed, not judged, until you pick. From `thorough` on, the advisors offer it once when a wish is vague or only one way is in sight.
 - A sixth line under the limits in `AGENTS.md`, "Issues for leftover faults". It starts as `not asked yet`; an agent asks at the first small fault that is left over. Without your yes nothing changes, and security and lost data never go into an issue. `copier update` brings the line to an existing project.
 
 ### Changed
 
-- **What the advisors ask.** Each box ends with one question: which point you want to know more about first, and whether to ask another AI. "The advisor chooses" stands beside a choice only when there is room. The advisor's own choices are numbered, and you answer all, all but some, or one by one; silence no longer accepts them.
+- **What the advisors ask.** Each box ends with one question: which point you want to know more about first, and whether to ask another AI. The last box before the work asks topic by topic, and each question holds the list it is about. "The advisor chooses" stands beside a choice only when there is room. The advisor's own choices are numbered, and you answer all, all but some, or one by one; silence no longer accepts them.
 - **What a review says about a fault that stops a merge:** when it counts as closed, whether the part is needed, and whether it can be solved at all. A "no" to the last two is confirmed once, and then nobody goes on patching. A suggested repair is one candidate, not an order. From `thorough` on, the advisor tells you at once what a review found.
 - **Before you leave,** `grant-authority` asks in as many boxes as the plan needs, also what to do when a part cannot be repaired, when an idea of yours does not work, and when something comes up that nobody foresaw.
 - `second-opinion` has two briefs, one for ideas and one for a decision, and one session for each topic. `research-question` looks in the project first and says how old a finding may be.

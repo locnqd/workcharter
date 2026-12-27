@@ -38,7 +38,7 @@ These five always go to the user, each in its own question: who can see or chang
 
 ## How to ask
 
-- Use the question box if your tool has one, else [the chat](references/components/advisor-questions-in-chat.md). Each question must make sense alone (the box hides the text before it), to a shop owner who looks nothing up.
+- Use the question box if your tool has one, else [the chat](references/components/advisor-questions-in-chat.md). Put the context into the question: the box hides the text before it. Each question makes sense alone, to a shop owner who looks nothing up.
 - Give two to four options with their effect. Start with a sign and an id that never changes, such as `❓ A1`: `⭐` the opening questions and limits, `❓` what they meant, `🔒` a permission, `📌` your own choices.
 - **What they meant:** list the readings, recommend nothing.
 - **A choice:** put "(Recommended)" on one option, with the main reason. If a slot is free, and never for the five above, add "The advisor chooses", then say what and why; "The advisor tests, then chooses" only for a free trial here that can be undone, touches no limit or private data and needs no new package. If a wrong pick would cost money, data or trust, or cannot be undone, put `⚠️ Needs your thought: <why>` above it, once per box.
@@ -65,7 +65,7 @@ These five always go to the user, each in its own question: who can see or chang
 | It has several parts, needs several people, or a mistake would be costly | Offer the skill `advisor-partner` (optional integration: advisor-partner), with a short handover. Start no orchestrator. |
 | A mistake would be costly, and the work still fits you | [what can go wrong](references/components/what-can-go-wrong.md), silently |
 | The talk gets long, or somebody else will build | [the plan](references/components/advisor-plan.md) |
-| They ask for ideas. At `thorough` also a vague wish, or only one way in sight: offer it once, in a box you ask anyway | The skill `brainstorm` (optional integration: brainstorm) |
+| They ask for ideas. At `thorough` also a vague wish, or only one way in sight: offer it once, in a box you ask anyway | The skill `brainstorm` (optional integration: brainstorm), way C |
 | The user wants another view on a choice | the page for asking of the skill `second-opinion` (optional integration: second-opinion) |
 | The subject is a product, a design, or marketing | One only: [product](references/components/advisor-domain-product.md), [design](references/components/advisor-domain-design.md), [marketing](references/components/advisor-domain-marketing.md) |
 
