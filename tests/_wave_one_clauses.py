@@ -72,10 +72,11 @@ BUNDLE_CLAUSES = {
             'model-domain).'
         ),
         (
-            '6. Write a file only when asked. Open [where a note goes](references/where-a-note-'
-            "goes.md) first, also when a path is named: the user's own notes never go into Git "
-            "without their yes, and a company's report never into a public repository. The answer and"
-            ' the path always stand in the reply. A work item gets a link, not the text.'
+            '6. Write a file only when asked; "write me a note" asks for one. Open [where a note '
+            "goes](references/where-a-note-goes.md) first, also when a path is named: the user's own "
+            "notes never go into Git without their yes, and a company's report never into a public "
+            'repository. The answer and the path always stand in the reply. A work item gets a link, '
+            'not the text.'
         ),
     ),
     'research-question/references/where-a-note-goes.md': (
@@ -94,24 +95,25 @@ BUNDLE_CLAUSES = {
             'describes the project itself.'
         ),
         (
-            'Do not ask first. Write to `research/SHORT_NAME/` in the main worktree (`git worktree '
-            'list`, first line), one folder for each question:'
+            'Do not ask first. The note lies in the main worktree, also when you work in another one:'
+            ' `MAIN` below is the full path in the first line of `git worktree list`. Write it out in'
+            ' every command. One folder for each question, `MAIN/research/SHORT_NAME/`:'
         ),
         (
-            '1. **A new name.** Neither the folder nor Git may know it: `git log --all --oneline -- '
-            'research/SHORT_NAME` prints nothing. Else a switch of branches can overwrite the note '
-            'without a word.'
+            '1. **A new name.** Neither the folder nor Git may know it: `git -C MAIN log --all '
+            '--oneline -- research/SHORT_NAME` prints nothing. Else a switch of branches can '
+            'overwrite the note without a word.'
         ),
         (
             '2. **Hide it, then check.** Write a file with the name .gitignore that holds only `*` '
-            'inside the folder. `git check-ignore research/SHORT_NAME/README.md` must print that path'
-            ' before you write the note. A later yes to one note then lets out no other. No Git here?'
-            ' Leave this out.'
+            'inside the folder. `git -C MAIN check-ignore research/SHORT_NAME/README.md` must print '
+            'that path before you write the note. A later yes to one note then lets out no other. No '
+            'Git here? Leave this out.'
         ),
         (
-            'You cannot write there? Use the folder you are in, by the same three steps, and say that'
-            ' the note is gone when that worktree is removed. The check fails? Write no file, give '
-            'the whole note in the reply, and say why.'
+            'You cannot or may not write there? Use the folder you are in, by the same three steps, '
+            'and say in the question below: "It is gone when this worktree is removed." The check '
+            'fails? Write no file, give the whole note in the reply, and say why.'
         ),
         (
             '- **Keep it private.** No answer means this too.'
@@ -129,8 +131,10 @@ BUNDLE_CLAUSES = {
             'Never offer it for a note with a secret, private data or an open security hole.'
         ),
         (
-            '- **A report that a company handed over** is a source: one line with a link. In a public'
-            ' repository neither the report nor what it reveals goes into Git, no excerpt either.'
+            '- **A report that a company handed over** is a source: one line with a link. Neither the'
+            ' report nor anything it says goes into Git, no figure and no excerpt either, unless you '
+            'know that the repository is not public. You cannot tell? Then it counts as public: put '
+            'the finding into the reply only, and say so.'
         ),
         (
             '- **What was chosen because of it** goes where the project keeps decisions, such as '

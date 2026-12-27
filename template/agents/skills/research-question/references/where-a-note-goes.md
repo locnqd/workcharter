@@ -14,16 +14,16 @@ The project's rules name one, or Git already holds research notes that lie toget
 
 ## 2. No place, or their own
 
-Do not ask first. Write to `research/SHORT_NAME/` in the main worktree (`git worktree list`, first line), one folder for each question:
-1. **A new name.** Neither the folder nor Git may know it: `git log --all --oneline -- research/SHORT_NAME` prints nothing. Else a switch of branches can overwrite the note without a word.
-2. **Hide it, then check.** Write a file with the name .gitignore that holds only `*` inside the folder. `git check-ignore research/SHORT_NAME/README.md` must print that path before you write the note. A later yes to one note then lets out no other. No Git here? Leave this out.
+Do not ask first. The note lies in the main worktree, also when you work in another one: `MAIN` below is the full path in the first line of `git worktree list`. Write it out in every command. One folder for each question, `MAIN/research/SHORT_NAME/`:
+1. **A new name.** Neither the folder nor Git may know it: `git -C MAIN log --all --oneline -- research/SHORT_NAME` prints nothing. Else a switch of branches can overwrite the note without a word.
+2. **Hide it, then check.** Write a file with the name .gitignore that holds only `*` inside the folder. `git -C MAIN check-ignore research/SHORT_NAME/README.md` must print that path before you write the note. A later yes to one note then lets out no other. No Git here? Leave this out.
 3. **Write.** A small question: one file, named README.md, with the question, the answer, how sure it is, and the sources with the day you read them. Many findings or sources: also findings.md (what was found, how sure, shown by which source) and sources.md (number, link, day read, what it says).
 
-You cannot write there? Use the folder you are in, by the same three steps, and say that the note is gone when that worktree is removed. The check fails? Write no file, give the whole note in the reply, and say why.
+You cannot or may not write there? Use the folder you are in, by the same three steps, and say in the question below: "It is gone when this worktree is removed." The check fails? Write no file, give the whole note in the reply, and say why.
 
 ## 3. Ask once, when the work is done
 
-Only for a note from 2: "This note lies only on this computer, in `<path>`, and has no copy: cleaning up the project can delete it. What shall happen with it?" In this order, without a recommendation, so that nobody lets it out by habit:
+Only for a note from 2: "This note lies only on this computer, in `<full path>`, and has no copy: cleaning up the project can delete it. What shall happen with it?" In this order, without a recommendation, so that nobody lets it out by habit:
 - **Keep it private.** No answer means this too.
 - **Put it into Git.** Say who can read it then.
 - **Always put such notes into Git here.** Leave this one out where other people work in the repository. After this yes, write one line on it into the project's `AGENTS.md` (optional integration: project-rules). No such file? Make it, with that line.
@@ -35,5 +35,5 @@ After a yes, move the note to the project's place, or delete its .gitignore file
 ## What does not belong in a note, wherever it lies
 
 - **Files of numbers:** `data/raw/` as they came, `data/processed/` after cleaning. Those of a private note stay in its folder.
-- **A report that a company handed over** is a source: one line with a link. In a public repository neither the report nor what it reveals goes into Git, no excerpt either.
+- **A report that a company handed over** is a source: one line with a link. Neither the report nor anything it says goes into Git, no figure and no excerpt either, unless you know that the repository is not public. You cannot tell? Then it counts as public: put the finding into the reply only, and say so.
 - **What was chosen because of it** goes where the project keeps decisions, such as `docs/decisions/` (optional integration: record-decision), with a link back. Link no private note; name the sources there.
