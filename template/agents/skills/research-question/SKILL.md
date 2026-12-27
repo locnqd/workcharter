@@ -7,7 +7,7 @@ description: Answers a question with sources, confidence and gaps, in a research
 Reduce uncertainty before a plan or decision. Leave any work status and next action as they were. The requester keeps the decision.
 
 1. Restate the question from the request or brief. If it is unclear, ask.
-2. **Look here first.** Search the project's research notes, decisions and plans by words of the topic and other words for it, also in hidden folders and those that Git ignores (`rg --hidden --no-ignore <words> <folders>`). Always write one line: "Found here: <file, date>" or "Found nothing here for: <words>". Nothing from private notes, file names included, goes into an outside search or a public file.
+2. **Look here first.** Search the project's research notes, decisions and plans by words of the topic and other words for it, also in hidden folders and those that Git ignores (`rg --hidden --no-ignore <words> <note folders>`, never the whole project: it would read files with secrets). Always write one line: "Found here: <file, date>" or "Found nothing here for: <words>". Nothing from private notes, file names included, goes into an outside search or a public file.
 3. **Is an old finding still good?** Count from when its source was written or last checked, not from the note.
    - What it is about changed (version, model, setup)? Look again now.
    - Money, law, security, or cannot be undone? Always look again.
