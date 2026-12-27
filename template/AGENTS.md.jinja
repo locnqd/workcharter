@@ -13,12 +13,13 @@ A yes from the user lifts a limit for what it names. No yes covers letting a sec
 - **Only what is true:** never report a check, result or permission that does not exist. Say what you did not check.
 - **Security holes:** never let in a serious usable hole, or an outside package nobody looked up (`agents/cases/add-a-package.md`), without telling the user, who decides. Never tell in public how an open hole is used.
 
-Allowed without asking: delete your own scratch copies, use the login `git` and `gh` have, push your own branch and open its pull request in this repository, comment and post its review status there, and delete the branch once merged if no open pull request points to it. Ask before anything else others can see, such as an issue or a push elsewhere. The rest:
+Allowed without asking: delete your own scratch copies, use the login `git` and `gh` have, push your own branch and open its pull request in this repository, comment and post its review status there, and delete the branch once merged if no open pull request points to it. Ask before anything else others can see, such as a push elsewhere, or an issue that its line below does not allow. The rest:
 - Who may merge: {{ 'agents' if merge_policy == 'agent' else 'the user' }}
 - Red CI: {{ 'must be green' if strictness == 'real-people' else 'may be merged with a reason' }}
 - Second reader: {{ 'every code change' if strictness == 'real-people' else 'where a mistake matters' }}
 - Serious known fault: {{ 'the user merges it by hand' if strictness == 'real-people' else 'merged after a yes to that fault' }}
 - More authority for agents: {{ 'yes to the finished text' if strictness == 'real-people' else 'ask again if it grew' }}
+- Issues for leftover faults: not asked yet
 
 With `the user` in the first line, merge only after a yes that covers it, or the exact revert that `merge-work` allows. Without that page, merge nothing and post no result.
 
