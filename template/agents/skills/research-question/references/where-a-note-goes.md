@@ -15,7 +15,7 @@ The project's rules name one, or Git already holds research notes that lie toget
 ## 2. No place, or their own
 
 Do not ask first. The note lies in the main worktree, also when you work in another one: `MAIN` below is the full path in the first line of `git worktree list`. Write it out in every command. One folder for each question, `MAIN/research/SHORT_NAME/`:
-1. **A new name.** Neither the folder nor Git may know it: `git -C MAIN log --all --oneline -- research/SHORT_NAME` prints nothing. Else a switch of branches can overwrite the note without a word.
+1. **A new name.** The folder does not exist, and both of these print nothing: `git -C MAIN ls-files -- ':(icase)research/SHORT_NAME'` and `git -C MAIN log --all --oneline -- ':(icase)research/SHORT_NAME'`. Else take another name: Git could take the note along, or a switch of branches overwrite it without a word.
 2. **Hide it, then check.** Write a file with the name .gitignore that holds only `*` inside the folder. `git -C MAIN check-ignore research/SHORT_NAME/README.md` must print that path before you write the note. A later yes to one note then lets out no other. No Git here? Leave this out.
 3. **Write.** A small question: one file, named README.md, with the question, the answer, how sure it is, and the sources with the day you read them. Many findings or sources: also findings.md (what was found, how sure, shown by which source) and sources.md (number, link, day read, what it says).
 
