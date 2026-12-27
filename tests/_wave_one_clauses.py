@@ -72,17 +72,65 @@ BUNDLE_CLAUSES = {
             'model-domain).'
         ),
         (
-            '6. Write a file only when asked. No path named? Open '
-            "[where a note goes](references/where-a-note-goes.md) first: the user's own notes never go "
-            'into Git without their yes. The answer and the path always stand in the reply. A work '
-            'item gets a link, not the text.'
+            '6. Write a file only when asked. Open [where a note goes](references/where-a-note-'
+            "goes.md) first, also when a path is named: the user's own notes never go into Git "
+            "without their yes, and a company's report never into a public repository. The answer and"
+            ' the path always stand in the reply. A work item gets a link, not the text.'
         ),
     ),
     'research-question/references/where-a-note-goes.md': (
         (
-            '- **Always put such notes into Git here.** Leave this one out where other people work in '
-            'the repository. After this yes, write one line on it into the project\'s `AGENTS.md` '
-            '(optional integration: project-rules); without that file, ask again next time.'
+            "The project's rules name one, or Git already holds research notes that lie together "
+            '(`git ls-files`). Notes that Git ignores make no place. Use the place and its form, '
+            'unless both are true:'
+        ),
+        (
+            '- other people work in the repository or can read it;'
+        ),
+        (
+            "- the note is the user's own, or you cannot tell. **Their own:** they think over how to "
+            'go about something or compare before they decide, or it names people, customers, money '
+            'or a security hole. **For everybody:** somebody asked for a document of the team, or it '
+            'describes the project itself.'
+        ),
+        (
+            'Do not ask first. Write to `research/SHORT_NAME/` in the main worktree (`git worktree '
+            'list`, first line), one folder for each question:'
+        ),
+        (
+            '1. **A new name.** Neither the folder nor Git may know it: `git log --all --oneline -- '
+            'research/SHORT_NAME` prints nothing. Else a switch of branches can overwrite the note '
+            'without a word.'
+        ),
+        (
+            '2. **Hide it, then check.** Write a file with the name .gitignore that holds only `*` '
+            'inside the folder. `git check-ignore research/SHORT_NAME/README.md` must print that path'
+            ' before you write the note. A later yes to one note then lets out no other. No Git here?'
+            ' Leave this out.'
+        ),
+        (
+            'You cannot write there? Use the folder you are in, by the same three steps, and say that'
+            ' the note is gone when that worktree is removed. The check fails? Write no file, give '
+            'the whole note in the reply, and say why.'
+        ),
+        (
+            '- **Keep it private.** No answer means this too.'
+        ),
+        (
+            '- **Put it into Git.** Say who can read it then.'
+        ),
+        (
+            '- **Always put such notes into Git here.** Leave this one out where other people work in'
+            " the repository. After this yes, write one line on it into the project's `AGENTS.md` "
+            '(optional integration: project-rules). No such file? Make it, with that line.'
+        ),
+        (
+            'A subagent or a background agent asks nobody and hands the question on in its reply. '
+            'Never offer it for a note with a secret, private data or an open security hole.'
+        ),
+        (
+            '- **A report that a company handed over** is a source: one line with a link. In a public'
+            ' repository neither the report nor what it reveals goes into Git, no excerpt either.'
         ),
         (
             '- **What was chosen because of it** goes where the project keeps decisions, such as '

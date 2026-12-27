@@ -17,7 +17,7 @@ The skill wrote into the project's research folder, or else into the folder it s
 The owner decided these points on 2026-12-27 (paraphrase).
 
 - **The project's place and form come first.**
-- **No place:** `research/SHORT_NAME/` in the main worktree, with a `.gitignore` of its own. Nobody is asked before.
+- **No place:** `research/SHORT_NAME/` in the main worktree, under a name that Git has never held, with a `.gitignore` of its own that is checked before the note is written. Nobody is asked before. Such folders never count as the project's place.
 - **A repository that others read:** a note for the team or about the project goes to the project's place. Somebody's own note, or one that cannot be told apart, stays private as above.
 - **One question afterwards:** keep it private, put it into Git, or, in a project of one person, always do so. "Keep it private" comes first, so that nobody lets a note out by habit.
 - **Form:** a small question is one `README.md`; many findings or sources add `findings.md` and `sources.md`.
@@ -33,7 +33,7 @@ The owner decided these points on 2026-12-27 (paraphrase).
 
 ## Consequences
 
-- A private note has no history and no copy. `git clean -x` deletes it, and a container takes it along when it ends. So the answer always stands in the reply too.
+- A private note has no history and no copy. `git clean -x` deletes it, a branch that later brings the same path overwrites it, and a container takes it along when it ends. So the answer always stands in the reply, and the question says that there is no copy.
 - An owner whose repository is about research pays one yes.
 - A build that copies the whole folder can still take a private note along.
 
