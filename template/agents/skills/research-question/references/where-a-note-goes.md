@@ -34,6 +34,6 @@ After a yes, move the note to the project's place, or delete its .gitignore file
 
 ## What does not belong in a note, wherever it lies
 
-- **Files of numbers:** `data/raw/` as they came, `data/processed/` after cleaning. Those of a private note stay in its folder.
+- **Files of numbers:** data/raw/ as they came, data/processed/ after cleaning. Those of a private note stay in its folder.
 - **A report that a company handed over** is a source: one line with a link. Neither the report nor anything it says goes into Git, no figure and no excerpt either, unless you know that the repository is not public. You cannot tell? Then it counts as public: put the finding into the reply only, and say so.
 - **What was chosen because of it** goes where the project keeps decisions, such as `docs/decisions/` (optional integration: record-decision), with a link back. Link no private note; name the sources there.
