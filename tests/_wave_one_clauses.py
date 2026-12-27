@@ -100,10 +100,11 @@ BUNDLE_CLAUSES = {
             ' every command. One folder for each question, `MAIN/research/SHORT_NAME/`:'
         ),
         (
-            '1. **A new name.** The folder does not exist, and both of these print nothing: `git -C '
-            "MAIN ls-files -- ':(icase)research/SHORT_NAME'` and `git -C MAIN log --all --oneline -- "
-            "':(icase)research/SHORT_NAME'`. Else take another name: Git could take the note along, "
-            'or a switch of branches overwrite it without a word.'
+            '1. **A new name,** only from the letters a to z, digits and hyphens, in every language: '
+            '`gia-ve`, not `giá-vé`. The folder does not exist, and both of these print nothing: `git'
+            " -C MAIN ls-files -- ':(icase)research/SHORT_NAME'` and `git -C MAIN log --all --oneline"
+            " -- ':(icase)research/SHORT_NAME'`. Else take another name: Git could take the note "
+            'along, or a switch of branches overwrite it without a word.'
         ),
         (
             '2. **Hide it, then check.** Write a file with the name .gitignore that holds only `*` '
