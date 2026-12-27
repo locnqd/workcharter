@@ -109,7 +109,7 @@ def test_the_filled_template_passes_without_notes(tmp_path):
     text = TEMPLATE.read_text(encoding="utf-8")
     for old, new in (("<goal in one line>", "Sort the catalog"), ("<advisor-partner or advisor-associate>", "advisor-partner"),
                      ("<advise, explain, brief or implement>", "implement"),
-                     ("<associate has normal or thorough, partner has normal, guided, hardcore or extreme>", "guided"),
+                     ("<normal or thorough; advisor-partner also hardcore or extreme>", "thorough"),
                      ("<what happens next, and what it waits for>", "Build the list."),
                      ("How they will see that it worked. What is in, what is out.", "How they will see that it worked. What is in, what is out."),
                      ("<choice>: <main reason>", "One list: one place to edit"), ("<part>: <evidence when done>", "the list: both totals match"),
@@ -129,7 +129,7 @@ def test_the_filled_template_passes_without_notes(tmp_path):
     (ANSWERS, ANSWERS + b"### A2\n~~~~text\nyes\n~~~~\n", "an answer without its question"),
     (ANSWERS, ANSWERS + b"- yes, all of them\n", "an answer without its question"),
     (b"intensity: normal", b"intensity: long", "level `long` is old and no longer offered"),
-    (b"intensity: normal", b"intensity: thorough", "advisor-partner has no level `thorough`"),
+    (b"intensity: normal", b"intensity: deep", "advisor-partner has no level `deep`"),
 ])
 def test_each_missing_part_is_one_note(filled, old, new, note):
     assert checked(filled) == []
@@ -139,7 +139,7 @@ def test_each_missing_part_is_one_note(filled, old, new, note):
     assert len(notes) == 1, notes
 
 
-@pytest.mark.parametrize(("skill", "levels"), [("advisor-partner", ("normal", "guided", "hardcore", "extreme")),
+@pytest.mark.parametrize(("skill", "levels"), [("advisor-partner", ("normal", "thorough", "hardcore", "extreme")),
                                                ("advisor-associate", ("normal", "thorough"))])
 def test_the_offered_levels_give_no_note(filled, skill, levels):
     change(filled, b"advisor-partner", skill.encode())
