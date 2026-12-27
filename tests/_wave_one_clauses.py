@@ -72,9 +72,10 @@ BUNDLE_CLAUSES = {
             'model-domain).'
         ),
         (
-            "6. Write a file only when asked: at the path named, else in the project's research "
-            'folder, else in the working directory. Report its path. A work item gets a link, not the '
-            'text.'
+            '6. Write a file only when asked. No path named? Open '
+            "[where a note goes](references/where-a-note-goes.md) first: the user's own notes never go "
+            'into Git without their yes. The answer and the path always stand in the reply. A work '
+            'item gets a link, not the text.'
         ),
     ),
 }
