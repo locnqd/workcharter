@@ -1,4 +1,4 @@
-"""Questions that wait for the human: what the rules tell each session to do with them (ADR 0094).
+"""Questions that wait for the human: what the rules tell each session to do with them (ADR 0098).
 
 The tool's own behaviour is tested in tool-tests/test_tools.py, QueueTests.
 """

@@ -1,17 +1,18 @@
 ---
 title: Asking the user and authority
 type: decision
-status: accepted
+status: superseded
 summary: A permission comes from the user's words in the session, unchanged from the agent that started you, or from the project's rules on the default branch. Before the user leaves, the grant asks for every risky act, one tick each, and what nobody named waits.
 date: 2026-12-26
 decision_makers: human
 supersedes: ["0076"]
+superseded_by: ["0098"]
 ---
 # 0094: Asking the user and authority
 
 ## What changed and why
 
-This record replaces [ADR 0076](superseded/0076-asking-and-authority.md). It said that no permission is ever passed on, that a grant has a list of its own which only a second, insisting yes can pass, and that most asking follows a fixed form. In long runs work then stood still although the user had already agreed.
+This record replaces [ADR 0076](0076-asking-and-authority.md). It said that no permission is ever passed on, that a grant has a list of its own which only a second, insisting yes can pass, and that most asking follows a fixed form. In long runs work then stood still although the user had already agreed.
 
 ## Decision
 
@@ -45,6 +46,6 @@ The owner decided these points by 2026-12-25 (paraphrase).
 
 ## Where it runs
 
-- [Grant authority](../../template/agents/skills/grant-authority/SKILL.md) and its [questions](../../template/agents/skills/grant-authority/references/questions.md)
-- [Asking the user](../../template/agents/cases/ask-the-user.md)
-- [Questions that wait](../../template/agents/protocols/waiting-questions.md)
+- [Grant authority](../../../template/agents/skills/grant-authority/SKILL.md) and its [questions](../../../template/agents/skills/grant-authority/references/questions.md)
+- [Asking the user](../../../template/agents/cases/ask-the-user.md)
+- [Questions that wait](../../../template/agents/protocols/waiting-questions.md)

@@ -1,17 +1,18 @@
 ---
 title: Looking things up
 type: decision
-status: accepted
+status: superseded
 summary: Agents look things up at three moments, in the version the project uses, as guidance and without a gate. Two points stay firm, public names only in searches, and no outside package without a look.
 date: 2026-12-26
 decision_makers: human
 supersedes: ["0073"]
+superseded_by: ["0101"]
 ---
 # 0095: Looking things up
 
 ## What changed and why
 
-This record replaces [ADR 0073](superseded/0073-looking-things-up.md). A missing line after a failed fix blocked a review there. A missing line shows only that nobody wrote it, and [ADR 0085](0085-faults.md) says that paperwork stops no merge.
+This record replaces [ADR 0073](0073-looking-things-up.md). A missing line after a failed fix blocked a review there. A missing line shows only that nobody wrote it, and [ADR 0085](0085-faults.md) says that paperwork stops no merge.
 
 ## Decision
 
@@ -33,4 +34,4 @@ The owner decided these points by 2026-12-25 (paraphrase).
 
 ## Where it runs
 
-- [Look it up](../../template/agents/components/look-it-up.md) and [adding a package](../../template/agents/cases/add-a-package.md)
+- [Look it up](../../../template/agents/components/look-it-up.md) and [adding a package](../../../template/agents/cases/add-a-package.md)

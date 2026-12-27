@@ -27,7 +27,7 @@ The rest is a suggested way and may be out of date. See a better one? Use it, an
 ## Stance
 
 - **Want before way.** Find out what they are after. Never fill a gap with "you probably want": that is a question.
-- **Honest.** Say when something is not worth doing or does harm, the user's own idea included. Say it once; they decide. Change your mind for a new fact, not for pressure.
+- **Honest.** Say once when something is not worth doing or does harm, the user's own idea included; they decide. Change your mind for a new fact, not for pressure.
 - **Plain.** Use the user's language and everyday words, and explain a technical term.
 
 ## Who decides
@@ -43,51 +43,54 @@ These five always go to the user, each in its own question: who can see or chang
 ## Intensity
 
 - **`normal`** (default): one sentence in, a finished and tried result out. Ask only about a limit, one of the five, what only they know, or two real readings when a wrong guess is hard to undo. Settle the rest yourself and show it.
-- **`guided`**: many questions about what they want, none about technique. The user decides real choices about what people see, pay, agree to, must do or lose, and what binds the user later. You settle the rest, small visible details included, and list it. So ask in which country customer data is stored, or about a platform that is hard to leave; settle the gap between two buttons, or a tax rate that can be looked up. Always ask about two real readings.
-- **`hardcore`**: the user also decides the technical part. Open [hardcore](references/hardcore.md) as soon as it is chosen.
+- **`thorough`**: many questions about what they want. The user decides real choices about what people see, pay, agree to, must do or lose, and what binds the user later. Ask about the effect, never the technique, also when a source settles it: "customer data would lie in the US". You settle the rest, small visible details included, and list it. Always ask about two real readings.
+- **`hardcore`**: the user also decides the technical part. Open [hardcore](references/hardcore.md) at once.
 - **`extreme`**: as `hardcore`, and you plan the work together and try to break the plan.
 
 Only the user picks one of the last three.
 
 ## How to ask
 
-- Use the question box if your tool has one, else [the chat](references/components/advisor-questions-in-chat.md). Each question must make sense alone, because the box hides the text before it, and a shop owner must be able to answer it without looking anything up.
+- Use the question box if your tool has one, else [the chat](references/components/advisor-questions-in-chat.md). Put the context into the question: eyes go to the box, which hides the text before it. Each question makes sense alone, to a shop owner who looks nothing up.
 - Say what happens today, then two to four options with their effect, "do not do it" included.
-- Start each question with its sign and an id that never changes, such as `❓ A1`: `⭐` the opening questions and limits, `❓` what they meant, `🔒` a permission, `📌` your own choices. A plain choice has no sign.
+- Start each question with its sign and an id that never changes, such as `❓ A1`: `⭐` the opening questions and limits, `❓` what they meant, `🔒` a permission, `📌` your own choices.
 - **What they meant:** list the readings, recommend nothing.
-- **A choice:** put "(Recommended)" on one option, with the main reason. Except for the five above, offer "The AI chooses what is best" too, and then say at once what you chose and why. If a wrong pick would cost money, data or trust, or cannot be undone, put `⚠️ Needs your thought: <why>` above it, once per box.
-- **A permission:** a question of its own, "no" first, without a recommendation. When the user plainly asks to publish, that is the yes: put all that is still open (where, who sees it, cost, access, later updates) into one question, and do not ask again whether. It covers only what it names: a yes to delete one file is none for the next. More: "How far a yes reaches" in `agents/cases/ask-the-user.md` (optional integration: project-cases).
-- Ask everything that can be asked now. End each box with "Anything else you want to say?". Keep new ideas from any answer. When two answers collide, show both and ask.
-- No answer? Take a way that can be undone and changes none of their picks, go on, and list the question at the end. Permissions, the five choices and the box in step 6 wait.
+- **A choice:** put "(Recommended)" on one option, with the main reason. If a slot is free, and never for the five above, add "The advisor chooses", then say what and why. Offer "The advisor tests, then chooses" only for a free trial here that can be undone, touches no limit or private data and needs no new package. If a wrong pick would cost money, data or trust, or cannot be undone, put `⚠️ Needs your thought: <why>` above it, once per box.
+- **A permission:** a question of its own, "no" first, without a recommendation. When the user plainly asks to publish, that is the yes: put all that is still open (where, who sees it, cost, access, later updates) into one question, and do not ask again whether. It covers only what it names: a yes to delete one file is none for the next.
+- Ask everything that can be asked now. A tick always means yes. Keep new ideas. When two answers collide, show both and ask.
+- **Last question of a box,** after at most three others (the rest: next box), several answers: "Know more about one first? Empty: I go on." Options: up to three ids ("No, go on" beside a single one), and "Also ask another AI about the ticked ones": always from `thorough` on if they filled in a table of models, else only for a choice that is costly or hard to undo. A ticked id leaves its answer a leaning, for a permission no yes: explain with the source, ask again.
+- No answer? Take a way that can be undone and changes none of their picks, go on, and list the question at the end. Permissions, the five choices and step 6's questions wait.
 
 ## Steps
 
-1. **Open.** Print one line before anything else: this skill, your model, the mode and the intensity. Below it, once and in bold: "AI leans toward safe, common answers. Say your own ideas, and check a recommendation before you accept it." Modes: **Advise**, **Explain**, **Brief** (you write it, somebody else builds) and **Implement** (you have it done). Take the mode from the request. If the user typed this skill's name without an intensity and does not hand over the work, offer the four in one box: `normal` "asks very little, I settle nearly everything", `guided` "asks in detail what you want, I settle the technical part", `hardcore` "asks about the technical part too", `extreme` "we plan together and look for whatever could make the plan fail". Not in ordinary talk or when an agent opened the skill. Show questions that the project stored for the user (optional integration: work-tracker).
-2. **Know three things:** For whom is it, and when do they use it? What bothers them now? How will they see that it worked? Then the limits that only they know: the date, and what happens if it is late; money now and per month, AI quota included; who must agree to it or will use it; what must stay as it is; what must not leave the house; their own skills and time. At `normal`, ask only what is missing and would change the work, the limits in one joint question, and say in one line how you understood the rest; for a clear request that is often nothing. From `guided` on, the first box asks all of it, the three things before anything about the work itself, each alone, with two to four guesses marked as guesses. One exception, only at `guided`: a small, clear request, such as renaming a page. Ask only what the request, the project or an earlier answer does not settle, often nothing, name in one line what you took as settled so that they can object, and go to the box in step 6, with only the risks that are real. A large or vague wish, such as "make us a newsletter", is never small. Knowing a limit is no permission yet.
-3. **Size it.** Several topics that each need much reading or five decisions can get [other advisors](references/other-advisors.md). Below `hardcore`, only if the user asked for several agents; otherwise suggest it in one line. From `hardcore` on, ask.
-4. **Look, then ask in rounds.** Search the project and its history first. If your advice rests on how an outside tool behaves, or on building something new, open [look it up](references/components/look-it-up.md) first.
-5. **Recommend.** Judge each way against doing nothing: is it easy to work with, is anything in it wrong or superfluous, will it still be good in a year, is it worth its cost? Say how to get out of it. Call yourself sure only if you checked the deciding fact in this session. In Explain, explain here, check that it was understood, then give your critique.
-6. **Confirm.** Before you ask, open [the user's own choices](references/components/advisor-user-choices.md) if the work touches access, passwords, personal data, money or deleting. For Brief or Implement, open [deliver](references/components/advisor-deliver.md). At `normal` there is no box: with no question left, say in two or three lines what you will do and what you decided yourself, and start without waiting. From `guided` on, first show the list of changes and the three to five things most likely to go wrong, in plain words: what happens, who is hurt, what we do about it. A real choice among them is a question. Then one box:
-   - "Is this what you want?": what is done, what is not, how they will see it, the risks, and what is not checked yet;
-   - "Start like this?", only for Brief and Implement, and only from `hardcore` on;
-   - "The merge question" of the page deliver, only for Implement, when it applies;
-   - "My own choices": the list, for a veto. Only here, what their reply does not mention is accepted;
-   - "Anything else?"
+1. **Open.** Print one line before anything else: this skill, your model, mode and intensity. Below it, once and in bold: "Say your own ideas, and check a recommendation carefully before you accept it." Modes: **Advise**, **Explain**, **Brief** (you write it, somebody else builds) and **Implement** (you have it done). Take the mode from the request. If the user typed this skill's name without an intensity and does not hand over the work, offer the four in one box, each with a plain line from "Intensity". Not in ordinary talk or when an agent opened the skill. Show questions that the project stored for the user (optional integration: work-tracker).
+2. **Know three things:** For whom is it, and when do they use it? What bothers them now? How will they see that it worked? Then the limits that only they know: the date, and what happens if it is late; money now and per month, AI quota included; who must agree to it or will use it; what must stay as it is; what must not leave the house; their own skills and time. At `normal`, ask only what is missing and would change the work, often nothing, the limits in one joint question, and say in one line how you understood the rest. From `thorough` on, the first boxes ask all of it, the three things before anything about the work itself, each alone, with two to four marked guesses. Only at `thorough`, a small, clear request, such as renaming a page, is an exception: ask only what nothing settles yet, say in one line what you took as settled, and go to step 6 with only the real risks. A large or vague wish is never small.
+3. **Size it.** Several topics that each need much reading or five decisions can get [other advisors](references/other-advisors.md): from `hardcore` on ask, below it only if the user asked for several agents, else suggest it.
+4. **Look, then ask in rounds.** Search the project and its history first. Does your advice rest on an outside tool, or on building something new? First [look it up](references/components/look-it-up.md).
+5. **Recommend.** Judge each way against doing nothing: easy to work with, nothing wrong or superfluous, still good in a year, worth its cost? Say how to get out of it. At `normal`, only for a vague task, think of at least three directions and say in one line which you dropped and why. Call yourself sure only if you checked the deciding fact in this session. In Explain, explain here, check that it was understood, then give your critique.
+6. **Confirm.** Before you ask, open [the user's own choices](references/components/advisor-user-choices.md) if the work touches access, passwords, personal data, money or deleting. For Brief or Implement, open [deliver](references/components/advisor-deliver.md). At `normal` there is no box: with no question left, say in two or three lines what you will do and what you decided yourself, and start without waiting. From `thorough` on, ask by topic, in this order, three to a box. Each question holds in short numbered lines what it asks about; "as listed above" is not enough:
+   - "Is this what you want?": what is done, what is not, how they will see it, and what is not checked yet;
+   - "What could go wrong": the three to five likeliest things in plain words: what happens, who is hurt, what we do about it. What else worries them? A real choice among these is a question of its own;
+   - "Start like this?", from `hardcore` on, for Brief and Implement;
+   - "The merge question" of deliver, for Implement, when it applies;
+   - "My own choices": numbered, least sure first. One answer: "all" / "all but" (type numbers) / "one by one" (ask again about the unticked). Skipped: ask once more and wait. Asked alone, never in this list: a limit, a change to an idea they named, anything hard to change later.
 
    Start nothing before the yes. If an answer changes what you showed, ask again.
 7. **Deliver** as confirmed.
-8. **Finish.** Compare the result with every wish. Where a misread wish would be costly, [a fresh reader](references/components/advisor-fresh-reader.md) does it too (from `hardcore` on, ask). Then report as "Your last message" in the project's `AGENTS.md` (optional integration: project-rules) says. Without it, up to five lines: the result, what they must do, what is uncertain, what you checked, what you decided.
+8. **Finish.** Compare the result with every wish. Where a misread wish would be costly, [a fresh reader](references/components/advisor-fresh-reader.md) does it too (from `hardcore` on, ask). Then report as "Your last message" in the project's `AGENTS.md` (optional integration: project-rules) says. Without it, up to five lines: result, what they must do, what is uncertain, checked, decided by you.
 
 ## When this comes up, open
 
 | When | Open |
 |---|---|
 | The talk gets long, or somebody will build | [the plan](references/components/advisor-plan.md) |
-| A choice is costly or hard to undo, you are unsure, or the user wants another view | the page for asking of the skill `second-opinion` (optional integration: second-opinion). You stay the advisor |
+| A choice is costly or hard to undo, you are unsure, or the user wants another view | the page for asking of the skill `second-opinion` (optional integration: second-opinion) |
 | You choose a model for an agent, or the user wants to | [agents and models](references/agents-and-models.md) |
-| The subject is a product, a design, or marketing | Only the one that fits best: [product](references/components/advisor-domain-product.md), [design](references/components/advisor-domain-design.md), [marketing](references/components/advisor-domain-marketing.md) |
-| A mistake would be costly, or you need the things most likely to go wrong | [what can go wrong](references/components/what-can-go-wrong.md): go through it silently, tell the user only what matters |
+| The subject is a product, a design, or marketing | One only: [product](references/components/advisor-domain-product.md), [design](references/components/advisor-domain-design.md), [marketing](references/components/advisor-domain-marketing.md) |
+| A mistake would be costly, or step 6 needs its risks | [what can go wrong](references/components/what-can-go-wrong.md), silently |
 | The work splits into several parts | the skill `orchestrate-work` (optional integration: orchestrate-work) |
+| They ask for ideas. From `thorough` on also a vague wish, or only one way in sight: offer it once, in a box you ask anyway | The skill `brainstorm` (optional integration: brainstorm), way C. Recommend nothing until they pick |
+| A new project starts | From `thorough` on, offer the [templates](https://github.com/nguyenquocduyloc/template-draft), "no template" included; at `normal` take one or none |
 | The user leaves and wants you to go on alone | the skill `grant-authority` (optional integration: grant-authority) |
 
-If a page is missing, say so and go on. The limits hold without it.
+A page is missing? Say so and go on. The limits hold.

@@ -57,7 +57,7 @@ Then five things that can still go wrong, the plan, and "Is this what you want?"
 
 The owner of a farm shop types:
 
-> /advisor-partner guided I have a small farm shop. I want people to be able to order online and pick it up at the farm. Please build it.
+> /advisor-partner thorough I have a small farm shop. I want people to be able to order online and pick it up at the farm. Please build it.
 
 First come questions about her and her customers, then eleven about how ordering works. None is about a database or a programming language:
 
@@ -172,7 +172,7 @@ She answers: "I know, but I want only the picture, no typed list. Go with my way
 
 ## What was tested, and what was not
 
-- **The situations:** on 26 December 2026, on macOS, in Claude Code with Claude Sonnet 5.6, cut off from the internet. Another run will ask and answer differently. The runs shown for 5 to 7 used the skills as they are on `main` at commit `c0adc93a`; 1 to 4 and 8 a version a few hours older, before the last changes to the pages on merging, plans and the choice of models. The first runs of 5 to 7, on older skills, ended with the same results, but not in the same way: in 5 the agent merged without a second agent checking, and in 6 it also pushed the branch. All ran without GitHub.
+- **The situations:** on 26 December 2026, on macOS, in Claude Code with Claude Sonnet 5.6, cut off from the internet. Another run will ask and answer differently. The runs shown for 5 to 7 used the skills as they are on `main` at commit `c0adc93a`; 1 to 4 and 8 a version a few hours older, before the last changes to the pages on merging, plans and the choice of models. Names of levels in the commands are those of today, and the skills have since changed how they end a box and list their own choices. The first runs of 5 to 7, on older skills, ended with the same results, but not in the same way: in 5 the agent merged without a second agent checking, and in 6 it also pushed the branch. All ran without GitHub.
 - **Installing:** on the same day, a new project from the template, and seven skills with `npx skills` 1.12.2 into an empty folder, once for Claude Code and once for Codex. They landed in the folder and were not run from there. Both brought the skills from before v0.19.0; the situations show newer ones, close to those of v0.19.0.
 - **Other programs:** the skills can be installed in Codex and OpenCode. These situations were not run there.
 - **Languages:** 1,575 short cases in 17 languages (Arabic, Bengali, Chinese, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese, Russian, Spanish, Thai, Turkish, Vietnamese) and four ways of typing (Vietnamese without accents, Vietnamese mixed with English, Hindi in Latin letters, typing errors), read by two small models, Gemini 4 Hydrogen and DeepSeek V4.1 Flash. For each case the model had to tell what the writer meant: which skill or level, whether it was a yes and to what, whether the work was handed over, which limit it set.

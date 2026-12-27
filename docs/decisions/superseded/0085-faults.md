@@ -1,17 +1,18 @@
 ---
 title: Faults and when patching stops
 type: decision
-status: accepted
+status: superseded
 summary: Only a real fault stops a merge, two rounds of fixing are followed by a second opinion on the approach, and the user may accept a known fault, a serious one with a yes that names it.
 date: 2026-12-26
 decision_makers: human
 supersedes: ["0074"]
+superseded_by: ["0100"]
 ---
 # 0085: Faults and when patching stops
 
 ## What changed and why
 
-This record replaces [ADR 0074](superseded/0074-quality-levels-and-fix-loops.md). There a block could only be merged by the owner's own hands, and missing paperwork could block. 21 of 58 faults found in later rounds came from a fix, and a third of the rounds after the second still found something new: more rounds alone do not help.
+This record replaces [ADR 0074](0074-quality-levels-and-fix-loops.md). There a block could only be merged by the owner's own hands, and missing paperwork could block. 21 of 58 faults found in later rounds came from a fix, and a third of the rounds after the second still found something new: more rounds alone do not help.
 
 ## Decision
 
@@ -35,4 +36,4 @@ The owner decided these points by 2026-12-25 (paraphrase).
 
 ## Where it runs
 
-- [Faults](../../template/agents/components/faults.md) and [finishing a review](../../template/agents/components/finish-review.md)
+- [Faults](../../../template/agents/components/faults.md) and [finishing a review](../../../template/agents/components/finish-review.md)

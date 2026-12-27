@@ -1,17 +1,18 @@
 ---
 title: Who checks a change
 type: decision
-status: accepted
+status: superseded
 summary: Three tiers by what a mistake could cost, with a short list of files as a floor, small tested code changes without a second reader where the project allows it, one strong reviewer at the top, and one look at files that steer agents.
 date: 2026-12-26
 decision_makers: human
 supersedes: ["0078"]
+superseded_by: ["0099"]
 ---
 # 0084: Who checks a change
 
 ## What changed and why
 
-This record replaces [ADR 0078](superseded/0078-review-loop.md) and, with [ADR 0086](0086-merging.md) and [ADR 0087](0087-this-repositorys-gate.md), [ADR 0054](superseded/0054-merge-gate-and-governance.md). The old tiers counted lines and kinds of files. Of 180 merges here, 172 were Tier 2, so the top tier no longer said anything. Of 24 passes lost to a push, three had no line of their own changed and 14 had at most 30.
+This record replaces [ADR 0078](0078-review-loop.md) and, with [ADR 0086](0086-merging.md) and [ADR 0087](../0087-this-repositorys-gate.md), [ADR 0054](0054-merge-gate-and-governance.md). The old tiers counted lines and kinds of files. Of 180 merges here, 172 were Tier 2, so the top tier no longer said anything. Of 24 passes lost to a push, three had no line of their own changed and 14 had at most 30.
 
 ## Decision
 
@@ -35,4 +36,4 @@ The owner decided these points by 2026-12-25 (paraphrase).
 
 ## Where it runs
 
-- [Review tiers](../../template/agents/components/review-tiers.md), the [tier tool](../../template/tools/review_tier.py), this repository's [list](../../.github/sensitive-paths.txt) and the [list for new projects](../../template/agents/sensitive-paths.txt)
+- [Review tiers](../../../template/agents/components/review-tiers.md), the [tier tool](../../../template/tools/review_tier.py), this repository's [list](../../../.github/sensitive-paths.txt) and the [list for new projects](../../../template/agents/sensitive-paths.txt)

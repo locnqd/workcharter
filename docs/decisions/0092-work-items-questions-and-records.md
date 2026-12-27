@@ -20,7 +20,7 @@ The owner decided these points by 2026-12-25 (paraphrase). The details follow fr
 
 - **When:** an item is a note for the next session. It exists when work outlives the session, passes through several agents, or the user wants it tracked. Other work needs none.
 - **One file, three states:** `todo`, `doing`, `done`. Any state can follow any other. The top of the file says the next step, who has it and which pull request it is.
-- **No gate in the item.** The review of a change stands in its pull request, and what needs a second reader is decided there: [ADR 0084](0084-who-checks-a-change.md).
+- **No gate in the item.** The review of a change stands in its pull request, and what needs a second reader is decided there: [ADR 0084](superseded/0084-who-checks-a-change.md).
 - **A plan is a section** of the item, and only when the order is unclear, parts wait for each other, or something could go badly wrong. It binds nobody.
 - **By hand or by tool.** An edit in the file is as good as the command.
 - **A record names who really chose.** Without a name it says `agent`, and is then a suggestion that a new record may replace. The user is named only when the user chose.

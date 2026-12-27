@@ -2,11 +2,11 @@
 title: How careful agents are, and who merges
 type: explanation
 status: active
-summary: The five lines that say how much is checked before a change goes in, who merges, what the merge script cannot see, and what a team adds.
+summary: The six lines that say how much is checked before a change goes in, who merges, what the merge script cannot see, and what a team adds.
 ---
 # How careful agents are, and who merges
 
-Five lines under the limits in `AGENTS.md` say it. You get them filled in and can change each one at any time, or tell an agent to. `agents/cases/how-careful.md` shows both ready-made sets side by side:
+Six lines under the limits in `AGENTS.md` say it. You get five of them filled in and can change each one at any time, or tell an agent to. The sixth, whether agents may open issues for small faults that are left over, an agent asks you about when the first one comes up. Security and lost data never go there. `agents/cases/how-careful.md` shows both ready-made sets side by side:
 
 - **Just me** (default): few stops. A small code change needs no second reader when its test was seen failing without it and an ordinary case was tried, and a red check may pass with a written reason.
 - **Real people use it:** all checks green, a second reader for every code change, and you merge by hand when a serious fault is known.
@@ -29,7 +29,7 @@ When agents merge, you no longer read each change first. What the review and CI 
 
 ## What really holds
 - **The merge script** (`tools/merge_guarded.py`, module `github`) reads "Who may merge" and "Red CI" from the default branch. It merges exactly the reviewed commit and refuses a fork, a running check, a red check that the line does not allow, and a review below what `agents/sensitive-paths.txt` asks for. Where agents merge, it also wants a second agent's look at every change to the limits part of `AGENTS.md`, CI, the check tools and itself. That stops mistakes, not an agent that means harm. It cannot see whether a review was honest or whether you really said yes. Anybody who can post a status can post `agent-review`.
-- **The other three lines** are text. They work because agents read them.
+- **The other four lines** are text. They work because agents read them.
 - **GitHub** refuses only what you switch on there: `docs/dev/how-to/protect-the-repo.md`. An agent could leave the script out, but not that.
 
 ## When a team answers for it

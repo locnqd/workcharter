@@ -21,7 +21,7 @@ description: Looks for security and privacy faults in a change. Use when a chang
    - text from outside that an agent could follow as an instruction, and text that readers should not see, such as hidden or invisible characters.
 4. Try the worst one in a scratch copy, never against something real.
 5. If the project has a threat model in `docs/security/` (optional integration: security-docs), compare, and say what is missing there.
-6. Report each fault with who is harmed, how, how likely, and a way to fix it. Name a secret by its place, never its value. How to provoke a fault goes only to whoever started you, never into a pull request, issue or commit.
+6. Report each fault at once, with who is harmed, how, how likely, and one or two sentences on how to close it: where to refuse, and what must always hold. No finished patch is asked for. See no way? "I see none, I looked at ..." is a full answer. Name a secret by its place, never its value. How to provoke or close an open hole goes only to whoever started you, never into a pull request, issue or commit.
 
 A hole that somebody could really use does not go in without the user knowing it: [faults](references/components/faults.md), [merge](references/components/merge.md).
 

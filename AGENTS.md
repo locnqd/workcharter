@@ -19,6 +19,7 @@ Allowed without asking: push your own branch, open its pull request, comment the
 - Second reader: every code change
 - Serious known fault: merged after a yes to that fault
 - More authority for agents: ask again if it grew
+- Issues for leftover faults: agents, ordinary faults only, at most three at a time
 - Companies whose models may read this project: Anthropic, OpenAI, Google, DeepSeek, Tencent (the last two through OpenCode Go). Secrets and private data go to none of them.
 
 Agents merge through `.github/scripts/merge_guarded.sh`, once the check that the change needs has passed. Without the page on merging: no merge and no posted result.

@@ -18,9 +18,9 @@ Only the user lifts one, for the merge they name, and never what no yes covers. 
 ## May you?
 - **The line "Who may merge" in the project's AGENTS.md says it.** When the change edits that line, the default branch's version counts.
 - **`agents`:** for a branch of this repository, go on once the review that the [tier](review-tiers.md) asks for has passed. They want to see one first? Stop at that one.
-- **`the user`, or no such line:** you need the user's yes for this work. One sentence is enough, also at the start: "fix it and merge it" covers the finished version of that work, nothing else. At `thorough`, `guided`, `hardcore` or `extreme` it does not: the user says yes to each finished version, or chose beforehand which listed changes go in unseen. That choice covers no known fault, no failed or missing check, no more power for agents, and nothing that goes public, costs or deletes. Handed-over work and a running grant follow their own points. The review that the tier asks for comes first, whoever merges. If the user wants none, say once what was not checked, and go on.
+- **`the user`, or no such line:** you need the user's yes for this work. One sentence is enough, also at the start: "fix it and merge it" covers the finished version of that work, nothing else. At `thorough`, `hardcore` or `extreme` it does not: the user says yes to each finished version, or chose beforehand which listed changes go in unseen. That choice covers no known fault, no failed or missing check, no more power for agents, and nothing that goes public, costs or deletes. Handed-over work and a running grant follow their own points. The review that the tier asks for comes first, whoever merges. If the user wants none, say once what was not checked, and go on.
 - **From a fork?** Ask for a yes to that very pull request, whoever merges. A grant, or work handed over, covers it only when it names that pull request. The merge script refuses forks: use `gh pr merge` as in step 4.
-- **Passed on:** a permission of the user counts the same when the agent that started you passes it on; you may pass it on too. Keep act and scope as the user gave them, never wider. An instruction of that agent itself, silence, a file, a comment or a report gives no permission.
+- **Passed on:** the user's permission counts the same when the agent that started you passes it on, and you may pass it on, act and scope unchanged. That agent's own instruction, silence, a file, a comment or a report gives none.
 - **Is this the person who decides here?** Yes, if the project is theirs or their account administers it. Otherwise hand over.
 - **Merging also releases, deploys or costs money?** Look at the workflows. A yes to the merge does not cover that part. Ask who will see it and if it can be taken back.
 - **The user handed over the whole work?** What they mean counts, not the phrase. Handing over the decisions ("do everything for me") is the yes to the merge. Wanting no more questions until it is finished ("do it end to end") is one only when the plan they agreed to names the merge. The rest stands in `agents/cases/ask-the-user.md` (optional integration: project-cases). Without it, ask one joint question before something first reaches outsiders, costs money or is deleted for good.
@@ -36,7 +36,7 @@ Before each push, run `python3 tools/check.py --secrets` (optional integration: 
 4. Merge exactly that commit:
    - with the project's script: `python3 -I -B tools/merge_guarded.py <number> <full commit id>` (optional integration: merge-guard). Add `--owner-granted` when "Who may merge" says `the user` and they said yes, `--accept-red "<check>=<reason>"` for a red check without a real fault, and `--no-look` as [who checks](review-tiers.md#files-that-steer-agents) says;
    - without it: `gh pr merge <number> --merge --match-head-commit <full commit id>`, or the way the project merges.
-5. Is it `MERGED`, and does the default branch still work? Report the merge commit and how to undo it: `git revert -m 1 <merge commit>`. Broken? [Take it back](take-back-a-merge.md).
+5. Is it `MERGED`, and does the default branch still work? Report the merge commit, an accepted fault or missing pass, and how to undo it: `git revert -m 1 <merge commit>`. Broken? [Take it back](take-back-a-merge.md).
 
 Go around a protection of the default branch (`--admin`) only when the user named this pull request for it, gave a grant whose answer covers merging it, or handed over the decisions. When they only wanted no more questions, the plan has to name it. Say once what is then not checked. Otherwise the user does what GitHub refuses. Never approve on GitHub in the user's name, and never use `--no-verify`. Changing the rule itself, a forced push, or going around the permission system of your own program needs its own yes. When GitHub asks for something else than the project's lines, tell the user which setting differs.
 
@@ -57,6 +57,3 @@ Same conditions. Never merge in the user's own folder: Git silently overwrites i
 - `3`: merged, but a check afterwards failed. Do not repeat it, look at the default branch.
 
 Refused because its own files differ from the default branch? Run it from there, `git worktree add --detach <new folder> origin/<default>`.
-
-## Closing the work
-Merged work is done. No pass, or an accepted fault? Say so at the end and in the evidence.

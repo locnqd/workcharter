@@ -4,7 +4,7 @@ checked: 2026-12-25
 ---
 # How careful the project is
 
-Five lines under the limits in `AGENTS.md` say it. A preset only fills them in. Afterwards the lines alone count, and the user can change each one by itself.
+Six lines under the limits in `AGENTS.md` say it. A preset only fills in the first five. Afterwards the lines alone count, and the user can change each one by itself.
 
 | Line | "Just me" (default) | "Real people use it" |
 |---|---|---|
@@ -13,10 +13,11 @@ Five lines under the limits in `AGENTS.md` say it. A preset only fills them in. 
 | Second reader | where a mistake matters | every code change |
 | Serious known fault | merged after a yes to that fault | the user merges it by hand |
 | More authority for agents | ask again if it grew | yes to the finished text |
+| Issues for leftover faults | `not asked yet`, until the first one comes up. Then `none`, or `agents, ordinary faults only, at most three at a time` | the same |
 
 With a second person, also read "When a team answers for it" in `docs/dev/explanation/merge-policy.md`. Only the person whose project it is changes the limits.
 
-**What holds a line:** the merge script reads the first two from the limits part on the default branch, so they need exactly the words above. If it cannot read "Who may merge", the user merges. If "Red CI" is missing, a reason is enough; if it says something else, CI must be green. Nothing checks the other three: they work only because agents read them.
+**What holds a line:** the merge script reads the first two from the limits part on the default branch, so they need exactly the words above. If it cannot read "Who may merge", the user merges. If "Red CI" is missing, a reason is enough; if it says something else, CI must be green. Nothing checks the other four: they work only because agents read them.
 
 An ordinary known fault is the same in both sets: the agent stops, says it once, and merges on the user's word, or on the tick they gave for it in a grant.
 
