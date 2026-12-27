@@ -18,12 +18,12 @@ Verify claims against the material or process being documented and resolve disag
 
 ## Verify
 
-- The reader gets it done with this page and the pages it links; what could harm them stands on the page itself. Any index lists it.
+- The reader gets it done with this page and the pages it links; what could harm them stands on the page itself. Any index lists it with its summary.
 - Every step works and every path and link resolves.
 - No page the change made wrong is still active.
 - The project check or manual review passes.
 
 ## Stop and ask
 
-- A fact that the reader needs is missing, a claim is unverified, or the sources disagree.
+- A fact that the reader needs is missing, a claim is unverified, or the sources disagree and you cannot tell which is right.
 - You would delete something that is not yours to delete, or the page would contain a secret or a personal path.
