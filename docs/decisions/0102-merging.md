@@ -13,7 +13,7 @@ supersedes: ["0086"]
 
 This record replaces [ADR 0086](superseded/0086-merging.md). The root file held five lines with the project's choices. A sixth now says whether agents may open issues for leftover faults ([ADR 0104](0104-faults.md)). The rest is as it was: a second confirmation once held a pull request up for more than four hours, and a script that compared the recorded base with the default branch would have refused 16 of 17 merges without a fault in any of them.
 
-Every permission of the user may be passed on, not only the yes to one merge. [ADR 0097](0097-advisor-method.md) and [ADR 0098](0098-asking-the-user-and-authority.md) say the same.
+Every permission of the user may be passed on, not only the yes to one merge. [ADR 0105](0105-advisor-method.md) and [ADR 0098](0098-asking-the-user-and-authority.md) say the same.
 
 ## Decision
 

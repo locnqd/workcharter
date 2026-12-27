@@ -48,7 +48,7 @@ Say "tested in", never "supported", and name only what was tested. What was, and
 [ADR 0033](../decisions/0033-agent-harness.md) governs the flat skill library and checked lists,
 and separates charter routing from skill method.
 
-[ADR 0097](../decisions/0097-advisor-method.md) applies those routes to `advisor-partner`.
+[ADR 0105](../decisions/0105-advisor-method.md) applies those routes to `advisor-partner`.
 The standalone `advisor-associate` takes everyday work directly. Partner hardcore and extreme
 compare a build proposal with the current way before Confirm and wait for the user's
 explicit method choice before delivery.

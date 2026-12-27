@@ -13,7 +13,7 @@
 
 ### Changed
 
-- **What the advisors ask.** Each box ends with one question: which point you want to know more about first, and whether to ask another AI. The last box before the work asks topic by topic, and each question holds the list it is about. "The advisor chooses" stands beside a choice only when there is room. The advisor's own choices are numbered, and you answer all, all but some, or one by one; silence no longer accepts them.
+- **What the advisors ask.** From `thorough` on, each box ends with one short question: is there anything else you want to say? You can go on, ask for an explanation, ask for another AI, or type a thought. At `normal` there is no such question. The last box before the work asks topic by topic, and each question holds the list it is about. "The advisor chooses" stands beside a choice only when there is room. The advisor's own choices are numbered, and you answer all, all but some, or one by one; silence no longer accepts them.
 - **What a review says about a fault that stops a merge:** when it counts as closed, whether the part is needed, and whether it can be solved at all. A "no" to the last two is confirmed once, and then nobody goes on patching. A suggested repair is one candidate, not an order. From `thorough` on, the advisor tells you at once what a review found.
 - **A fault stops a merge only when the reviewer can name who meets it,** in ordinary use or on purpose. One that nobody meets is a remark, and you still read of it when data or a secret is at stake. Cases with one cause are one fault. When a repair costs more than the part is worth, `normal` takes the cheap way and says so, and from `thorough` on you pick.
 - **Before you leave,** `grant-authority` asks in as many boxes as the plan needs, also what to do when a part cannot be repaired, when an idea of yours does not work, and when something comes up that nobody foresaw.
@@ -25,6 +25,7 @@
 
 ### Fixed
 
+- `write-doc` said both to split a page of two types and to stop and ask. It now says to split it. `research-question` no longer expects a file from a subagent that was not asked for one, and `progress-report` finds the advisor's own choices under their present name.
 - `worktree.py remove` no longer deletes anything. It moves the whole folder to `../<repo>-removed/`, with its private files, staged work and branch, and says where. The questions that wait in it are kept, as 0.17.0 promised, but they now stay in the moved folder until `question.py list` collects them. Merged branches are no longer deleted for you, and `create` refuses an item whose folder waits there. "Worktrees" in `docs/dev/reference/commands.md` says how to move a folder back or delete it for good.
 - Pages that contradicted each other now say the same: on known faults in a grant, the list for projects without a "Limits" section, a machine that nothing may leave, taking a merge into your folder while another branch is checked out, CI on other forges, and what removing a module deletes.
 

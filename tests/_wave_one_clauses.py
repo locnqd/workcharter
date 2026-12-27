@@ -25,7 +25,7 @@ BUNDLE_CLAUSES = {
     ),
     'progress-report/references/rules.md': (
         (
-            '- If the plan has an `Advisor-decided` section, read it. Inside a grant run, include '
+            '- If the plan has a section `My own choices` (in older plans `Advisor-decided`), read it. Inside a grant run, include '
             'decisions from its log when available (optional integration: grant-authority). If the '
             'log is unavailable, use the plan and say the grant log was unavailable when it was '
             'expected.'

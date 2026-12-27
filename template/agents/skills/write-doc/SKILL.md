@@ -29,6 +29,5 @@ Use this when a change makes documentation wrong or incomplete, or when a reader
 
 ## Stop and ask
 
-- The page would need two types: split it instead of guessing.
 - The fact is unverified, or the sources disagree and you cannot tell which is right.
 - You would delete something that is not yours to delete, or the page would contain a secret or a personal path.
