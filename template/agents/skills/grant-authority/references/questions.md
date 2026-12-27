@@ -32,7 +32,7 @@ A choir site; the user leaves for the night. Its problems, numbers and defaults 
 
 ## When something goes wrong
 
-At `thorough`, `hardcore` or `extreme`. At `normal`, ask none of this: take a way on that [faults](components/faults.md#when-it-does-not-get-done) allows, or stop that part, do other work, and report. Ask only what can happen in this plan, with its own parts, at most four in a box. Question 9 comes always, and at `hardcore` or `extreme` the last tick of 8 too: without it, that part stops at the second failed review.
+Ask none of this at `normal`: take a way on that [faults](components/faults.md#when-it-does-not-get-done) allows, or stop that part, do other work and report. Else ask only what can happen in this plan, at most four in a box. Question 9 comes always, and at `hardcore` or `extreme` the last tick of 8 too: without it, that part stops at the second failed review.
 
 > **5. I cannot finish the new page layout, which the archive needs. What about the archive?** Prepare it in the old layout; nobody sees it yet (my pick) / leave it / the advisor chooses
 >
