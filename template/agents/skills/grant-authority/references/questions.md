@@ -26,13 +26,13 @@ A choir site; the user leaves for the night. Its problems, numbers and defaults 
 >
 > **Before you go:** plug in the laptop, the battery lasts 3 hours. Sign in to the mail service again, the login ends at 23:00.
 >
-> **Decided, change any line:** I use a free add-on for the gallery that passed my checks. If a part fails its check twice, I try another way where you left that to me, then it waits for you, unless you ticked the last line of 3. If an online service does not answer, I try a few times, then do other work. If an AI model stops working, I take the next best one of a company you already allowed, and say so. Older faults that I find go into my report.
+> **Decided, change any line:** I use a free add-on for the gallery that passed my checks. If two reviews of this work find real faults, I try another way where you left that to me, then it waits for you, unless you ticked the last line of 3. If an online service does not answer, I try a few times, then do other work. If an AI model stops working, I take the next best one of a company you already allowed, and say so. Older faults that I find go into my report.
 >
 > **I do** the concert page and the archive, and what you ticked. **I leave** the rest. **I stop** on Saturday at 08:00.
 
 ## When something goes wrong
 
-Ask none of this at `normal`: take a way on that [faults](components/faults.md#when-it-does-not-get-done) allows, or stop that part, do other work and report. Else ask only what can happen in this plan, at most four in a box. Question 9 comes always, and at `hardcore` or `extreme` the last tick of 8 too: without it, that part stops at the second failed review.
+Ask none of this at `normal`: take a way on that [faults](components/faults.md#when-it-does-not-get-done) allows, or stop that part, do other work and report. Else ask only what can happen in this plan, at most four in a box. Question 9 comes always, and at `hardcore` or `extreme` the last tick of 8 too: without it, that part stops at the second review that finds a real fault.
 
 > **5. I cannot finish the new page layout, which the archive needs. What about the archive?** Prepare it in the old layout; nobody sees it yet (my pick) / leave it / the advisor chooses
 >
@@ -43,7 +43,7 @@ Ask none of this at `normal`: take a way on that [faults](components/faults.md#w
 > **8. Which of these may I do without you?** Each can be taken back. Empty: it waits.
 > - [ ] Put the old concert page back if the new one breaks the site. Until then visitors see it broken.
 > - [ ] Change the finished layout if the archive shows a fault in it, once another AI has checked it, if it changes nothing you picked.
-> - [ ] If a part fails its check twice, ask another AI, of a company you already allowed, whether my way is right, and then try another. What it says is advice, never a yes.
+> - [ ] If two reviews of this work find real faults, ask another AI, of a company you already allowed, whether my way is right, and then try another. What it says is advice, never a yes.
 >
 > **9. Something comes up that nobody foresaw, and I would normally ask you. What then?** Decide what can be taken back, falls under no limit and changes none of your picks, and tell you (my pick) / leave it for you. Whatever your project's limits say I must ask you about waits in any case, such as money, passwords, settings, deleting or going public.
 
