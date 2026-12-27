@@ -11,7 +11,7 @@ supersedes: ["0073"]
 
 ## What changed and why
 
-This record replaces [ADR 0073](superseded/0073-looking-things-up.md). A missing line after a failed fix blocked a review there. A missing line shows only that nobody wrote it, and [ADR 0085](0085-faults.md) says that paperwork stops no merge.
+This record replaces [ADR 0073](superseded/0073-looking-things-up.md). A missing line after a failed fix blocked a review there. A missing line shows only that nobody wrote it, and [ADR 0085](superseded/0085-faults.md) says that paperwork stops no merge.
 
 ## Decision
 

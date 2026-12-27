@@ -2,9 +2,22 @@
 
 ## [Unreleased]
 
+### Breaking
+
+- **The middle level of `advisor-partner` is called `thorough`,** as in `advisor-associate`. `guided` is gone: update saved commands and plans.
+
+### Added
+
+- **The skill `brainstorm`.** You name your ideas first, the agent develops them and adds up to three of its own, and nobody judges before you pick. From `thorough` on, the advisors offer it once when a wish is vague or only one way is in sight.
+- A sixth line under the limits in `AGENTS.md`, "Issues for leftover faults". It starts as `not asked yet`; an agent asks at the first small fault that is left over. Without your yes nothing changes, and security and lost data never go into an issue. `copier update` brings the line to an existing project.
+
 ### Changed
 
-- At `thorough`, and from `guided` on, the advisor asks one question before it builds: which finished changes you want to see before they are merged. Before, it asked at each one. Where the project lets agents merge, nothing changes.
+- **What the advisors ask.** Each box ends with one question: which point you want to know more about first, and whether to ask another AI. "The advisor chooses" stands beside a choice only when there is room. The advisor's own choices are numbered, and you answer all, all but some, or one by one; silence no longer accepts them.
+- **What a review says about a fault that stops a merge:** when it counts as closed, whether the part is needed, and whether it can be solved at all. A "no" to the last two is confirmed once, and then nobody goes on patching. A suggested repair is one candidate, not an order. From `thorough` on, the advisor tells you at once what a review found.
+- **Before you leave,** `grant-authority` asks in as many boxes as the plan needs, also what to do when a part cannot be repaired, when an idea of yours does not work, and when something comes up that nobody foresaw.
+- `second-opinion` has two briefs, one for ideas and one for a decision, and one session for each topic. `research-question` looks in the project first and says how old a finding may be.
+- From `thorough` on, the advisor asks one question before it builds: which finished changes you want to see before they are merged. Before, it asked at each one. Where the project lets agents merge, nothing changes.
 - `grant-authority` offers a tick: a finished part with an ordinary fault that could not be repaired goes in and is named in the report. Without the tick it waits.
 - A yes to a deletion covers what you named and the agent's own scratch, no other thing that the agent made.
 - Progress reports count a merged pull request whose red check is no real fault, with the reason written down, and name the check. Where the plan or the project asks for green, it still has to be green.
@@ -52,8 +65,8 @@ What to do by hand: [release notes](docs/maintainers/release-notes/v0.19.0.md).
 - `write-doc` suggests that a fresh small model reads text for people outside the project first.
 - `progress-report`, `write-doc`, `model-domain`, `research-question`, `record-decision` and `plan-work` say what to do where a project tool is missing, and `write-skill` is 40 percent shorter.
 - The checks on paths inside skills run only in the template's own tests. A project no longer hears about them for its own skills ([ADR 0091](docs/decisions/0091-shared-skill-components-and-explicit-paths.md)).
-- Who checks a change follows from what a mistake could cost, no longer from its size ([ADR 0084](docs/decisions/0084-who-checks-a-change.md)). A small code change needs no second reader when its test was seen failing without it and an ordinary case was tried. After a push only the difference is read again.
-- You can accept a known fault, and the agent then merges. A serious fault needs a yes that names it ([ADR 0085](docs/decisions/0085-faults.md)).
+- Who checks a change follows from what a mistake could cost, no longer from its size ([ADR 0084](docs/decisions/superseded/0084-who-checks-a-change.md)). A small code change needs no second reader when its test was seen failing without it and an ordinary case was tried. After a push only the difference is read again.
+- You can accept a known fault, and the agent then merges. A serious fault needs a yes that names it ([ADR 0085](docs/decisions/superseded/0085-faults.md)).
 - One sentence at the start is enough for a merge, and an agent may pass your permissions on to the agents it starts, unchanged ([ADR 0086](docs/decisions/0086-merging.md)).
 - A new project tells you to start working right away. Tailoring it (`docs/dev/how-to/bootstrap-from-template.md`) can wait until you want it.
 - `ACKNOWLEDGEMENTS.md` names every model that worked here, by what it did.

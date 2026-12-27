@@ -1,17 +1,18 @@
 ---
 title: Asking the user and authority
 type: decision
-status: accepted
+status: superseded
 summary: A permission comes from the user's words in the session, unchanged from the agent that started you, or from the project's rules on the default branch. Before the user leaves, the grant asks for every risky act, one tick each, and what nobody named waits.
 date: 2026-12-26
 decision_makers: human
 supersedes: ["0076"]
+superseded_by: ["0098"]
 ---
 # 0094: Asking the user and authority
 
 ## What changed and why
 
-This record replaces [ADR 0076](superseded/0076-asking-and-authority.md). It said that no permission is ever passed on, that a grant has a list of its own which only a second, insisting yes can pass, and that most asking follows a fixed form. In long runs work then stood still although the user had already agreed.
+This record replaces [ADR 0076](0076-asking-and-authority.md). It said that no permission is ever passed on, that a grant has a list of its own which only a second, insisting yes can pass, and that most asking follows a fixed form. In long runs work then stood still although the user had already agreed.
 
 ## Decision
 
@@ -25,7 +26,7 @@ The owner decided these points by 2026-12-25 (paraphrase).
 - **A bot or shared GitHub account** may push and merge under a grant when the user says that it may. An account that changed or cannot be read may not.
 - **At levels that ask more,** the grant also asks about faults that would drag other parts along.
 - **"The AI chooses what is best"** is one more answer to a choice. A permission has it only when the possible acts are listed and each can be undone.
-- **A branch protection** may be gone around for the merges the grant names ([ADR 0086](0086-merging.md)).
+- **A branch protection** may be gone around for the merges the grant names ([ADR 0086](../0086-merging.md)).
 - **What nobody named waits,** and the rest of the work goes on.
 - **A yes to a deletion** covers the things named and the agent's own scratch: made by the agent, needed by nobody, without a result in it. Backups, finished results and unmerged branches stay (owner's decision of 2026-12-26).
 - **No yes covers** a leaked secret, a false report, deliberate harm to others or breaking the law.
@@ -45,6 +46,6 @@ The owner decided these points by 2026-12-25 (paraphrase).
 
 ## Where it runs
 
-- [Grant authority](../../template/agents/skills/grant-authority/SKILL.md) and its [questions](../../template/agents/skills/grant-authority/references/questions.md)
-- [Asking the user](../../template/agents/cases/ask-the-user.md)
-- [Questions that wait](../../template/agents/protocols/waiting-questions.md)
+- [Grant authority](../../../template/agents/skills/grant-authority/SKILL.md) and its [questions](../../../template/agents/skills/grant-authority/references/questions.md)
+- [Asking the user](../../../template/agents/cases/ask-the-user.md)
+- [Questions that wait](../../../template/agents/protocols/waiting-questions.md)

@@ -1,17 +1,18 @@
 ---
 title: Advisor method
 type: decision
-status: accepted
+status: superseded
 summary: Each advisor is five limits, one short entry page and pages for special cases. The user picks how much is asked, from normal over guided to hardcore and extreme, and gates and forms have become suggestions.
 date: 2026-12-26
 decision_makers: human
 supersedes: ["0079", "0082", "0083"]
+superseded_by: ["0097"]
 ---
 # 0093: Advisor method
 
 ## What changed and why
 
-This record replaces [ADR 0082](superseded/0082-advisor-method.md), [ADR 0079](superseded/0079-advisor-look-first.md) and [ADR 0083](superseded/0083-advisor-merge-word-and-briefs.md). Before its first question an advisor read 14 files with about 8,700 words (partner) or 9 files with about 6,200 words (associate). In six trials none followed the opening lines until they stood in the entry file itself. Many rules had no harmful case behind them, and each cost questions and attention.
+This record replaces [ADR 0082](0082-advisor-method.md), [ADR 0079](0079-advisor-look-first.md) and [ADR 0083](0083-advisor-merge-word-and-briefs.md). Before its first question an advisor read 14 files with about 8,700 words (partner) or 9 files with about 6,200 words (associate). In six trials none followed the opening lines until they stood in the entry file itself. Many rules had no harmful case behind them, and each cost questions and attention.
 
 ## Decision
 
@@ -25,7 +26,7 @@ The owner decided these points by 2026-12-25 (paraphrase).
 - **Fresh reader, trial, second opinion, plan file and other advisors** are used when they pay, not at fixed points. Below `hardcore` other advisors come only on clear words.
 - **Looking things up** follows the one shared page. A missing line about it is no fault.
 - **The user can hand over the work.** Then the advisor settles what is left and asks one joint question about going public, cost, private data and deletion when one comes up.
-- **Permissions** may be passed on unchanged ([ADR 0086](0086-merging.md)), also to an orchestrator that an advisor started. ADR 0083 forbade that.
+- **Permissions** may be passed on unchanged ([ADR 0086](../0086-merging.md)), also to an orchestrator that an advisor started. ADR 0083 forbade that.
 - **A second opinion has two sides,** the one who asks and the one who answers. The limits "decide, build, merge and edit nothing" bind only the second.
 
 ## Considered and rejected
@@ -41,6 +42,6 @@ The owner decided these points by 2026-12-25 (paraphrase).
 
 ## Where it runs
 
-- [Partner](../../template/agents/skills/advisor-partner/SKILL.md), [associate](../../template/agents/skills/advisor-associate/SKILL.md) and [second opinion](../../template/agents/skills/second-opinion/SKILL.md)
-- [Plan page](../../template/agents/components/advisor-plan.md) and its [tool](../../template/agents/components/scripts/advisor-plan-tool.py)
-- [Limits test](../../tests/test_rules_installed_alone.py)
+- [Partner](../../../template/agents/skills/advisor-partner/SKILL.md), [associate](../../../template/agents/skills/advisor-associate/SKILL.md) and [second opinion](../../../template/agents/skills/second-opinion/SKILL.md)
+- [Plan page](../../../template/agents/components/advisor-plan.md) and its [tool](../../../template/agents/components/scripts/advisor-plan-tool.py)
+- [Limits test](../../../tests/test_rules_installed_alone.py)

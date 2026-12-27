@@ -19,7 +19,7 @@ The owner decided these points by 2026-12-25 (paraphrase).
 
 - **The skill goes.** One page, "What can go wrong", names places to look and ways to show a fault. Both advisors and `review-work` carry it.
 - **It is a way to think, no form.** No table, no record of what was left out.
-- **How a review runs** stands in `review-work`; who reviews stands in [ADR 0084](0084-who-checks-a-change.md), and which faults count in [ADR 0085](0085-faults.md).
+- **How a review runs** stands in `review-work`; who reviews stands in [ADR 0084](superseded/0084-who-checks-a-change.md), and which faults count in [ADR 0085](superseded/0085-faults.md).
 
 ## Considered and rejected
 
