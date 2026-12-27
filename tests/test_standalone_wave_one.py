@@ -15,9 +15,10 @@ TEMPLATE = Path(__file__).resolve().parents[1] / "template"
 SKILLS = (
     "second-opinion", "write-doc", "progress-report",
     "record-decision", "model-domain", "research-question",
+    "brainstorm",
 )
 
-# Named files from the six reviewed flows. General reference discovery is
+# Named files from the reviewed flows. General reference discovery is
 # tracked by issue #161. These checks concern the specific shipped bundles.
 REQUIRED_FILES = {
     "second-opinion": ("references/asking.md", "references/giving.md"),
@@ -26,6 +27,7 @@ REQUIRED_FILES = {
     "record-decision": (),
     "model-domain": ("CREDITS.md",),
     "research-question": (),
+    "brainstorm": (),
 }
 
 INTEGRATION_NAME = re.compile(r"optional integration: ([a-z0-9-]+)")
@@ -57,7 +59,7 @@ def bundle_problems(skill: str, folder: Path) -> list[str]:
     body = "\n".join(p.read_text(encoding="utf-8") for p in sorted(folder.rglob("*.md"))
                      if p.name != "CREDITS.md" and p.parent.name != "components")
     # The wording of these pages is not pinned, so there are no clauses to hold their integration names against.
-    unpinned = skill in ("record-decision", "second-opinion")
+    unpinned = skill in ("record-decision", "second-opinion", "brainstorm")
     unlisted = set() if unpinned else set(INTEGRATION_NAME.findall(body)) - documented
     for name in sorted(unlisted):
         problems.append(f"no fallback check for optional integration: {name}")
