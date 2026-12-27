@@ -21,6 +21,7 @@ Working space for this repository's research notes: sourced comparisons, prior-a
 
 ## Notes
 
+- [Prior art by part](2026-12-27-prior-art-by-part.md) names who published our methods first, with commits, dates and licences, and compares the texts.
 - [K3 reviewer replay](2026-12-20-k3-reviewer-replay.md) records four rounds of blinded review on historical pull requests and planted faults.
 - [Grep vs BM25 search benchmark](2026-12-21-grep-vs-search-benchmark.md) compares grep-style search with an optional Markdown search tool across five models and 15 questions.
 - [Builder model benchmark, stage 1](2026-12-24-builder-model-benchmark.md) compares six models as builders on six small tasks with a full brief, three of them also from the issue text without it.
