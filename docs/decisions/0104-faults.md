@@ -41,7 +41,7 @@ On 2026-12-27 two small models, Claude Haiku and Gemini Hydrogen, sorted eight t
 
 - **Old page, four runs:** Haiku stopped the merge both times for a name that only a hand-typed tab can produce, Hydrogen never.
 - **New page, 38 runs:** all stopped it for a security hole that takes a hand-written request, and for lost text on one supported system. Two stopped it for the tab, both after another case had made it unclear whether a stranger could send one; with that settled, none of eight did. One run called an ordinary fault a remark, because the page said "fix it" and not "before the merge". It says so now.
-- **Reviews of a real small change:** the version that overwrites a note was stopped in all ten runs. The sound one passed in five of five runs with the final wording, though one asked for a stronger reviewer first. Earlier wordings let reviewers block on simultaneous runs of a program for one person, and on a link they had made themselves.
+- **Reviews of a real small change:** the version that overwrites a note was stopped in all ten runs. With the final wording no fault stopped the sound one in five runs; four passed it, one held its pass back because the tier asks for a stronger reviewer. Earlier wordings let reviewers block on simultaneous runs of a program for one person, and on a link they had made themselves.
 
 Two runs with the final page sorted all twelve right; that is few. No large model was tried this way.
 

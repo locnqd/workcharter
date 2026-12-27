@@ -64,11 +64,11 @@ Count the reviews of one goal that found a real fault, over all pull requests an
 
 - **After the second:** one more small fix is fine if all old faults are closed and only that is left.
 - **Otherwise stop patching.** Ask a fresh session whether the approach is right: give it the goal, the change and the faults, not your own idea. Whether the idea is worth it, the user decides. If the user chose `hardcore` or `extreme`, ask them first; a tick in their grant counts. Then change the approach, or split off the part that fails when the rest can stand alone. One more review follows.
-- **Still a real fault, or a confirmed no, even at the first review?** Stop repairing that part at once. Ways on: another approach, split the part off, promise less and note the limit. Merging with the fault takes the user's yes. Who picks:
+- **Still a real fault, or a confirmed no, even at the first review?** Stop repairing that part at once. Ways on: another approach, split the part off, promise less and note the limit. Merging with it takes the user's yes. Who picks:
   - `normal` or no level: whoever leads. Nothing is deleted, and the report names it. Giving the user less than they asked for, or dropping a part, they ask. Under a grant or in handed-over work the agreed plan or the user's own words may settle that; else it waits as below.
   - `thorough`: the lead picks the technical way, the user decides on "not needed", on a repair that costs too much, and on less than promised.
   - `hardcore`: the user decides each such fault, all of one review together. Other repairs go on without a question.
-  - `extreme`: as `hardcore`, but first a fresh session tries to refute each no. If a fault disproves a point of the plan, ask whether to plan that part again.
+  - `extreme`: as `hardcore`, but first a fresh session tries to refute each no. Hold all faults against the plan, and ask whether to plan a part again that one disproves.
 - **Ordinary faults left over** go into the report, and where the project's line "Issues for leftover faults" or the user allows it, into issues, at most three at a time, after a search for the same one. Security and lost data only in private.
   - No answer there yet? From `thorough` on, ask at the first one, with the exact words, and store the answer in that line. At `normal`, end the report with one line that offers it.
   - Somebody else's repository: ask for each issue, with its text.
