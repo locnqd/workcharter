@@ -27,7 +27,7 @@ REQUIRED_FILES = {
     "record-decision": (),
     "model-domain": ("CREDITS.md",),
     "research-question": ("references/where-a-note-goes.md",),
-    "brainstorm": (),
+    "brainstorm": ("CREDITS.md",),
 }
 
 INTEGRATION_NAME = re.compile(r"optional integration: ([a-z0-9-]+)")

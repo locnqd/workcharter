@@ -10,6 +10,7 @@
 
 - **The skill `brainstorm`.** Pick one of three ways: ideas at once, your own ideas first, or clarify first with choices. Your ideas are developed, not judged, until you pick. From `thorough` on, the advisors offer it once when a wish is vague or only one way is in sight.
 - A sixth line under the limits in `AGENTS.md`, "Issues for leftover faults". It starts as `not asked yet`; an agent asks at the first small fault that is left over. Without your yes nothing changes, and security and lost data never go into an issue. `copier update` brings the line to an existing project.
+- `ACKNOWLEDGEMENTS.md` names nine projects that had one of our methods first, and `brainstorm` says where its list of starting angles comes from.
 
 ### Changed
 
