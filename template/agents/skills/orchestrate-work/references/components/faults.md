@@ -6,6 +6,8 @@ checked: 2026-12-25
 
 ## Does it have to be fixed?
 
+First ask [who meets it](#who-meets-it). Then:
+
 | What was found | Then |
 |---|---|
 | It breaks one of the project's limits: data lost, a secret or a security hole, more than the user allowed, a check that never ran reported as done | Do not merge it. [Merge](merge.md) says what the user can decide |
@@ -23,13 +25,26 @@ checked: 2026-12-25
 
 No level relaxes a limit.
 
+## Who meets it?
+"I made it happen" shows that it is possible, not that it matters. Name who gets there, and by which step. "Anybody who has such a file" names nobody, if you made the file by hand for your test and cannot say how one would come about:
+- **In ordinary use:** a person, machine, language or agent that this is made for. A crash or a full disk can happen to anybody. Two runs at the same moment are ordinary only where several people, agents or jobs share the place. What is certain for one of these is not rare.
+- **On purpose:** somebody who can reach it and gains by it. Not sure about that? Then they can.
+
+| You can name | Then |
+|---|---|
+| Somebody | The table above holds |
+| Nobody, after you looked for both | A remark that names the odd state it needs. Would data be lost or a secret get out? Then the report to the user always has it, in one line |
+| You cannot tell, for example because you may not see the data | It stops the merge only if the harm cannot be undone, and a cheap guard closes it, such as stopping, or a copy before. Say where you looked |
+
+**Name the kind, not the example.** Cases with one cause are one fault. "Closed when" asks for one guard against them all, such as "stops when the file system says that the target exists". Once it holds, another example is a remark, unless you can name who meets it.
+
 ## Who decides
 - The reviewer says how serious a fault is, for whom, and how to see it happen. If it stops the merge, also:
   - **Closed when:** what must then work, in which similar places too, and what must keep working.
   - **Is the part needed?** The smallest part it sits in that could be left out, held against the words of the request. Yes, no or cannot tell, and why.
   - **Can it be solved** while that part stays? Same answers. No means by nobody, or only at a cost out of proportion; if another approach could, yes.
   - Optional: a direction for the repair, marked tried or not tried. Only a small fault may carry a tried repair itself. A security review owes a direction, or "I see none, I looked at ..."; it reports the hole at once, with or without one.
-- A no lowers no fault and removes nothing. Only an ordinary reviewer's (Tier 1) has to be confirmed first, by the user or, without asking, by a fresh session of the strongest model you may use.
+- The cost of a repair lowers no fault either, see [below](#does-the-repair-cost-more-than-the-part-is-worth). A no lowers no fault and removes nothing. Only an ordinary reviewer's (Tier 1) has to be confirmed first, by the user or, without asking, by a fresh session of the strongest model you may use.
 - The builder may answer with evidence. Whoever leads passes both on word for word, lowers and leaves out nothing, and marks its own idea as a suggestion. No merge while they disagree: a fresh session looks at that one question, or the user decides. Only the reviewer changes its verdict.
 - A finding that reads a sentence against its plain sense does not count once its reviewer withdraws it or a second reader agrees, with one line why; never on the builder's word alone, and never when it is about a limit or was shown by running it.
 - A doubt about lost data or security stays open until somebody shows that it is unfounded.
@@ -38,6 +53,11 @@ No level relaxes a limit.
 1. Find the cause and all it breaks, and fix that at once. If one fix did not hold, look the cause up first.
 2. A suggested repair is one candidate: pick the best way, with one line why. Take away before you add, but nothing the user asked for.
 3. For code, first write a test that shows the fault.
+
+## Does the repair cost more than the part is worth?
+For a fault that has to be fixed, whoever repairs says what that would cost, and names the cheapest way that still stops the harm: refuse with a clear message, leave the part out, or promise less. If it can lose data, let a secret out or leave a hole open, writing it down as a known limit is not enough.
+- `normal` or no level: whoever leads takes that way and reports it, but asks before the user gets less than they asked for.
+- From `thorough` on: the user picks, with the cost and the cheapest way named. Away? As the last point below says.
 
 ## When it does not get done
 Count the reviews of one goal that found a real fault, over all pull requests and reviewers.

@@ -37,6 +37,11 @@ Write for a reader who knows nothing. Leave out options, the user's ideas, anybo
 > 2. If the web could change it, do up to five searches, also against your answer.
 > 3. Final answer: reasons, sources, how sure, what would settle it, what I missed, what the web changed. Options follow.
 
+**Does it touch what people see, do or may lose?** Then add, to either, before the answer. Not for a purely technical question:
+> First speak as three to six very different users, two sentences each: what I want, what would annoy or harm me, what I want to be asked. One of them is somebody whom others would forget. Then say where they agree and where not, and whom your answer serves worst.
+
+These users are guesses: a reason to look, never what somebody said.
+
 ## 2. The second round
 
 Put the user's ideas, yours and theirs into one list, for a decision with "do nothing". Rewrite all in one style and length, with temporary letters, in another order for each model. Name no owner and no favourite; keep the key and translate back. Before the user's ideas first go to another company, ask.
