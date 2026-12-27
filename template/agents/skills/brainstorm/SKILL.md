@@ -32,4 +32,4 @@ Praise is no pick; "let's take 4" is. Then name its weakest point and one way to
 
 ## The end
 
-The person ends it; offer it when a round brought nothing new. Leave the whole list and half a page: goal, what they picked and why, what must be true, strongest objection, open questions, smallest next step. A pick is no permission to build, spend or publish.
+The person ends it; offer it when a round brought nothing new. Leave the whole list and half a page: goal, what they picked and why, what must be true, strongest objection, open questions, smallest next step. A pick is no permission for anything, such as to build, spend or publish.

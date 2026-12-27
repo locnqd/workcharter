@@ -12,7 +12,7 @@ superseded_by: ["0099"]
 
 ## What changed and why
 
-This record replaces [ADR 0078](0078-review-loop.md) and, with [ADR 0086](../0086-merging.md) and [ADR 0087](../0087-this-repositorys-gate.md), [ADR 0054](0054-merge-gate-and-governance.md). The old tiers counted lines and kinds of files. Of 180 merges here, 172 were Tier 2, so the top tier no longer said anything. Of 24 passes lost to a push, three had no line of their own changed and 14 had at most 30.
+This record replaces [ADR 0078](0078-review-loop.md) and, with [ADR 0086](0086-merging.md) and [ADR 0087](../0087-this-repositorys-gate.md), [ADR 0054](0054-merge-gate-and-governance.md). The old tiers counted lines and kinds of files. Of 180 merges here, 172 were Tier 2, so the top tier no longer said anything. Of 24 passes lost to a push, three had no line of their own changed and 14 had at most 30.
 
 ## Decision
 

@@ -25,7 +25,7 @@ The owner decided these points by 2026-12-27 (paraphrase).
 - **At levels that ask more,** the plan sets the number of boxes, usually two or three. They ask what the level would still ask, and what to do when a part that others need fails, when a checker says that a part cannot be repaired or is not needed, when an idea of the user does not work, and when something comes up that nobody foresaw. That last answer never covers a permission.
 - **A bot or shared GitHub account** may push and merge under a grant when the user says that it may. An account that changed or cannot be read may not.
 - **"The advisor chooses"** is one more answer to a choice when there is room. A permission has it only when the possible acts are listed and each can be undone.
-- **A branch protection** may be gone around for the merges the grant names ([ADR 0086](0086-merging.md)).
+- **A branch protection** may be gone around for the merges the grant names ([ADR 0102](0102-merging.md)).
 - **What nobody named waits,** and the rest of the work goes on.
 - **A yes to a deletion** covers the things named and the agent's own scratch: made by the agent, needed by nobody, without a result in it. Backups, finished results and unmerged branches stay.
 - **No yes covers** a leaked secret, a false report, deliberate harm to others or breaking the law.

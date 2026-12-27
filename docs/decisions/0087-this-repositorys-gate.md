@@ -11,7 +11,7 @@ supersedes: ["0054"]
 
 ## What changed and why
 
-This record keeps what [ADR 0054](superseded/0054-merge-gate-and-governance.md) said about this repository alone. Tiers now stand in [ADR 0084](superseded/0084-who-checks-a-change.md), faults in [ADR 0085](superseded/0085-faults.md), merging in [ADR 0086](0086-merging.md).
+This record keeps what [ADR 0054](superseded/0054-merge-gate-and-governance.md) said about this repository alone. Tiers now stand in [ADR 0084](superseded/0084-who-checks-a-change.md), faults in [ADR 0085](superseded/0085-faults.md), merging in [ADR 0086](superseded/0086-merging.md).
 
 ## Decision
 

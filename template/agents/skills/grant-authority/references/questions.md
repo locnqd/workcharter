@@ -45,7 +45,7 @@ Ask none of this at `normal`: take a way on that [faults](components/faults.md#w
 > - [ ] Change the finished layout if the archive shows a fault in it, once another AI has checked it, if it changes nothing you picked.
 > - [ ] If two repairs fail, ask other AIs of companies you already allowed. What they say is advice, never a yes.
 >
-> **9. Something comes up that nobody foresaw, and I would normally ask you. What then?** Decide what can be taken back and changes none of your picks, and tell you (my pick) / leave it for you. Money, private data, access, deleting and going public wait in any case.
+> **9. Something comes up that nobody foresaw, and I would normally ask you. What then?** Decide what can be taken back, falls under no limit and changes none of your picks, and tell you (my pick) / leave it for you. Whatever your project's limits say I must ask you about waits in any case, such as money, passwords, settings, deleting or going public.
 
 Second opinions never give a permission, and change what the user picked only if the user said so.
 

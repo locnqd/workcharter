@@ -67,7 +67,7 @@ What to do by hand: [release notes](docs/maintainers/release-notes/v0.19.0.md).
 - The checks on paths inside skills run only in the template's own tests. A project no longer hears about them for its own skills ([ADR 0091](docs/decisions/0091-shared-skill-components-and-explicit-paths.md)).
 - Who checks a change follows from what a mistake could cost, no longer from its size ([ADR 0084](docs/decisions/superseded/0084-who-checks-a-change.md)). A small code change needs no second reader when its test was seen failing without it and an ordinary case was tried. After a push only the difference is read again.
 - You can accept a known fault, and the agent then merges. A serious fault needs a yes that names it ([ADR 0085](docs/decisions/superseded/0085-faults.md)).
-- One sentence at the start is enough for a merge, and an agent may pass your permissions on to the agents it starts, unchanged ([ADR 0086](docs/decisions/0086-merging.md)).
+- One sentence at the start is enough for a merge, and an agent may pass your permissions on to the agents it starts, unchanged ([ADR 0086](docs/decisions/superseded/0086-merging.md)).
 - A new project tells you to start working right away. Tailoring it (`docs/dev/how-to/bootstrap-from-template.md`) can wait until you want it.
 - `ACKNOWLEDGEMENTS.md` names every model that worked here, by what it did.
 - `python3 tools/new_adr.py --supersedes NNNN` now does the repeated work of restating a decision: the new record starts as a copy of the old one with a "What changed and why" section to fill in, the old one moves to `docs/decisions/superseded/`, links and indexes follow, and the command lists the places that still name the old number. Records superseded earlier stay where they are.

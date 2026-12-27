@@ -63,7 +63,7 @@ deep side ask less, needs the owner's word.
 [ADR 0019](../decisions/superseded/0019-retire-the-migration-promise-and-add-a-merge-policy.md)
 introduced the question and
 [ADR 0026](../decisions/superseded/0026-default-to-owner-merges-and-the-standard-profile-and-drop-unmaintained-adapters.md)
-changed its default. [ADR 0086](../decisions/0086-merging.md) governs the
+changed its default. [ADR 0102](../decisions/0102-merging.md) governs the
 `merge_policy` Copier question (`owner` by default, or `agent`) and `strictness`. They fill five of the six lines in a generated
 project's root `AGENTS.md`, and its default-branch ruleset; the sixth, on issues for leftover faults, starts as `not asked yet`. A
 shipped merge text must read right for both values: the template tests render each.

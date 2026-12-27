@@ -19,7 +19,7 @@ checked: 2026-12-25
 - `prototype`: the main thing has to work, the rest is noted;
 - `usable`: the table above, also when nobody chose. Somebody tries it by hand only when no test can show it;
 - `solid`: fragile things are fixed too, and somebody tries the result on a real task beside the old way;
-- `polished`: remarks are fixed too, and two different models try it. Only the user, or the advisor where it decides, may drop a remark, never the reviewer.
+- `polished`: remarks are fixed too, and two different models try it. Only the user, or the advisor where it decides, may drop a remark.
 
 No level relaxes a limit.
 
@@ -29,7 +29,7 @@ No level relaxes a limit.
   - **Is the part needed?** The smallest part it sits in that could be left out, held against the words of the request. Yes, no or cannot tell, and why.
   - **Can it be solved** while that part stays? Same answers. No means by nobody, or only at a cost out of proportion; if another approach could, yes.
   - Optional: a direction for the repair, marked tried or not tried. Only a small fault may carry a tried repair itself. A security review owes a direction, or "I see none, I looked at ..."; it reports the hole at once, with or without one.
-- A no lowers no fault and removes nothing. An ordinary reviewer's (Tier 1) is first confirmed by a fresh session of the strongest model you may use, which needs no yes, or by the user.
+- A no lowers no fault and removes nothing. Only an ordinary reviewer's (Tier 1) has to be confirmed first, by the user or, without asking, by a fresh session of the strongest model you may use.
 - The builder may answer with evidence. Whoever leads passes both on word for word, lowers and leaves out nothing, and marks its own idea as a suggestion. No merge while they disagree: a fresh session looks at that one question, or the user decides. Only the reviewer changes its verdict.
 - A finding that reads a sentence against its plain sense does not count once its reviewer withdraws it or a second reader agrees, with one line why; never on the builder's word alone, and never when it is about a limit or was shown by running it.
 - A doubt about lost data or security stays open until somebody shows that it is unfounded.
@@ -45,11 +45,11 @@ Count the reviews of one goal that found a real fault, over all pull requests an
 - **After the second:** one more small fix is fine if all old faults are closed and only that is left.
 - **Otherwise stop patching.** Ask a fresh session whether the approach is right: give it the goal, the change and the faults, not your own idea. Whether the idea is worth it, the user decides. If the user chose `hardcore` or `extreme`, ask them first; a tick in their grant counts. Then change the approach, or take out the part that fails when the rest can stand alone. One more review follows.
 - **Still a real fault, or a confirmed no, even at the first review?** Stop repairing that part at once. Ways on: another approach, split the part off, promise less and note the limit. Merging with the fault is always the user's yes. Who picks the way on:
-  - `normal` or no level, also under a grant: whoever leads, by the agreed plan, then the user's words, then their habits. Nothing is deleted, and the report names it.
-  - `thorough`: whoever leads picks the technical way. The user decides on "not needed", and when they get less than promised.
-  - `hardcore`: the user decides each such fault, all of one review in one box. The other repairs go on without a question.
-  - `extreme`: as `hardcore`, but first a fresh session tries to refute each no. Hold all faults against the plan too: one that disproves a point of it becomes the question whether to plan that part again.
+  - `normal` or no level: whoever leads picks the technical way, and asks when the user would get less than they asked for or lose a part of it. Under a grant or in handed-over work it picks that too, by the agreed plan, then the user's words, then their habits. Nothing is deleted, and the report names it.
+  - `thorough`: the lead picks the technical way, the user decides on "not needed" and on less than promised.
+  - `hardcore`: the user decides each such fault, all of one review in one box. Other repairs go on without a question.
+  - `extreme`: as `hardcore`, but first a fresh session tries to refute each no. Hold all faults against the plan too: one that disproves a point of it becomes the question: plan that part again?
 - **Ordinary faults left over** go into the report. Where the project's line "Issues for leftover faults" or the user allows it, also into issues, at most three at a time, after a search for the same one. Security and lost data only in private.
   - No answer there yet? From `thorough` on, ask at the first one, with the exact words, and store the answer in that line. At `normal`, end the report with one line that offers it.
   - Somebody else's repository: ask for each issue, with its text.
-- **The user decides, but nobody is there?** Unless their grant covers it, leave that part as a draft with one question and go on with other work.
+- **The user decides, but is away or wants no questions?** Unless their grant covers it, that part waits as a draft with its question, and the rest goes on.
