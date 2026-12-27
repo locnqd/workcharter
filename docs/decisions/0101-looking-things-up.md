@@ -18,7 +18,7 @@ This record replaces [ADR 0095](superseded/0095-looking-things-up.md). It did no
 The owner decided these points by 2026-12-27 (paraphrase).
 
 - **Three moments:** before building something new, before relying on how an outside tool behaves, and after one failed fix.
-- **Order:** the project and its history, also in folders that Git ignores, what is installed, the official source for the version in use, then how others solve it. About three searches and three pages for one question, then say what is open.
+- **Order:** the project and its history, also in hidden folders and those that Git ignores, what is installed, the official source for the version in use, then how others solve it. About three searches and three pages for one question, then say what is open.
 - **The documentation and a real run disagree:** the run counts and the difference is noted. Where data could be lost or it is hard to undo, the agent stops and asks.
 - **No official source:** named experience with its date counts, with low certainty, and is tried when possible.
 - **An old finding** is looked at again when its subject changed, always for money, law, security and what cannot be undone, and otherwise after 1, 6 or 24 months by the speed of the field. The months are estimates. Over the limit it is a lead, not wrong, and a decision of the user never expires by age.

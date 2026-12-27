@@ -10,7 +10,7 @@ The user wants to decide the technical part too. Ask as many questions as the wo
 
 ## Asking
 
-**Up to six options** where several may be ticked: split five or six into "1/2" and "2/2" in one box, same words, two to four each.
+**Up to six options** where several may be ticked: split five or six into "1/2" and "2/2" in one box, same words, two to four each. They count as two questions.
 
 1. **The three opening questions and the limits only they know,** each in its own question (step 2 of the entry page).
 2. **"Where should I look hardest?"** Several answers allowed, at most six risks in plain words that fit this work, the ones you recommend marked. For a salon's booking page: "two customers get the same hour", "a reminder does not arrive". A tick means: dig deep there and show me. No tick means a normal look, and you still report what is serious. Say in the box that the five limits are always checked.
@@ -29,7 +29,7 @@ Each case goes into the brief with a way to check it. A case that touches the fi
 
 ## Confirm
 
-Before the Confirm box, ask each of these in its own question, the usual choice first: how good it has to be, who builds, who checks, where agents may look things up. Then show the full text in the chat and ask by topic, as step 6 says. "Start like this?" also names what makes you stop and what happens then.
+Before Confirm, ask each of these in its own question, the usual choice first: how good it has to be, who builds, who checks, where agents may look things up. Then show the full text in the chat and ask by topic, as step 6 says. "Start like this?" also names what makes you stop and what happens then.
 
 Unless they took the way out above, the user picks every method themselves, before Confirm. A general "do what you think best" is a pick only for the choice they said it about, or when they handed over the whole work. Silence is none: that part waits. After Confirm, ask about a method again only when something new came up, and say what.
 

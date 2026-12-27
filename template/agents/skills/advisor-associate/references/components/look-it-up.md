@@ -10,7 +10,7 @@ Memory is a lead, not a source. Look at three moments:
 2. **Before you rely on how an outside tool behaves,** also that it cannot do something, unless you ran it here.
 3. **After one failed fix,** before the next one.
 
-**Order:** this project and its history (research notes, decisions and plans, also in folders that Git ignores), what is installed, the official documentation or source for the version in use, then how others solve it. Stop when it is settled. After about three searches and three pages for one question, say what is still open and go on.
+**Order:** this project and its history (research notes, decisions and plans, also in hidden folders and those that Git ignores), what is installed, the official documentation or source for the version in use, then how others solve it. Stop when it is settled. After about three searches and three pages for one question, say what is still open and go on.
 
 **Which version:** the one the project uses. A newer one is a separate suggestion, never an upgrade on the side.
 

@@ -36,7 +36,7 @@ Before each push, run `python3 tools/check.py --secrets` (optional integration: 
 4. Merge exactly that commit:
    - with the project's script: `python3 -I -B tools/merge_guarded.py <number> <full commit id>` (optional integration: merge-guard). Add `--owner-granted` when "Who may merge" says `the user` and they said yes, `--accept-red "<check>=<reason>"` for a red check without a real fault, and `--no-look` as [who checks](review-tiers.md#files-that-steer-agents) says;
    - without it: `gh pr merge <number> --merge --match-head-commit <full commit id>`, or the way the project merges.
-5. Is it `MERGED`, and does the default branch still work? Report the merge commit and how to undo it: `git revert -m 1 <merge commit>`. Broken? [Take it back](take-back-a-merge.md).
+5. Is it `MERGED`, and does the default branch still work? Report the merge commit, an accepted fault or missing pass, and how to undo it: `git revert -m 1 <merge commit>`. Broken? [Take it back](take-back-a-merge.md).
 
 Go around a protection of the default branch (`--admin`) only when the user named this pull request for it, gave a grant whose answer covers merging it, or handed over the decisions. When they only wanted no more questions, the plan has to name it. Say once what is then not checked. Otherwise the user does what GitHub refuses. Never approve on GitHub in the user's name, and never use `--no-verify`. Changing the rule itself, a forced push, or going around the permission system of your own program needs its own yes. When GitHub asks for something else than the project's lines, tell the user which setting differs.
 

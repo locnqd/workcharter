@@ -17,7 +17,7 @@ Ask this before anything else, in the question box if there is one:
 
 Do not ask when an advisor opened this skill: take C. Nor when their words settle it: "just give me ideas" is A.
 
-- **A:** five ideas from different directions, your leaning, the questions. Then go on as below.
+- **A:** five ideas from different directions, your leaning, the questions. That is the first round; the cap of three below holds from the next.
 - **B:** say the goal in one sentence and ask what they have thought of already. Skip it if they named an idea or have none.
 - **C:** ask, each with two to four choices and room for their own words: for whom, what bothers them now, how they will see that it worked, what they have thought of already. Leave out what is known. Then each idea is one option to tick: name, one line, "Works only if ...". Four fit into a question; more go into a second one. A tick is a pick.
 

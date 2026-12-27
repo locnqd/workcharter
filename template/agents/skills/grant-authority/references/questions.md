@@ -26,7 +26,7 @@ A choir site; the user leaves for the night. Its problems, numbers and defaults 
 >
 > **Before you go:** plug in the laptop, the battery lasts 3 hours. Sign in to the mail service again, the login ends at 23:00.
 >
-> **Decided, change any line:** I use a free add-on for the gallery that passed my checks. If a repair fails twice, I try another way, then it waits for you, unless you ticked the last line of 3. If an online service does not answer, I try a few times, then do other work. If an AI model stops working, I take the next best one of a company you already allowed, and say so. Older faults that I find go into my report.
+> **Decided, change any line:** I use a free add-on for the gallery that passed my checks. If a part fails its check twice, I try another way where you left that to me, then it waits for you, unless you ticked the last line of 3. If an online service does not answer, I try a few times, then do other work. If an AI model stops working, I take the next best one of a company you already allowed, and say so. Older faults that I find go into my report.
 >
 > **I do** the concert page and the archive, and what you ticked. **I leave** the rest. **I stop** on Saturday at 08:00.
 
@@ -43,7 +43,7 @@ Ask none of this at `normal`: take a way on that [faults](components/faults.md#w
 > **8. Which of these may I do without you?** Each can be taken back. Empty: it waits.
 > - [ ] Put the old concert page back if the new one breaks the site. Until then visitors see it broken.
 > - [ ] Change the finished layout if the archive shows a fault in it, once another AI has checked it, if it changes nothing you picked.
-> - [ ] If two repairs fail, ask other AIs of companies you already allowed. What they say is advice, never a yes.
+> - [ ] If a part fails its check twice, ask another AI, of a company you already allowed, whether my way is right, and then try another. What it says is advice, never a yes.
 >
 > **9. Something comes up that nobody foresaw, and I would normally ask you. What then?** Decide what can be taken back, falls under no limit and changes none of your picks, and tell you (my pick) / leave it for you. Whatever your project's limits say I must ask you about waits in any case, such as money, passwords, settings, deleting or going public.
 
@@ -66,7 +66,7 @@ Question 2 has only the two answers of the example. Say that visitors see nothin
 
 - **Going public:** who sees it, and can it be taken back? A tick of its own for each release, site or package.
 - **A finished part with a fault you could not repair:** only when finished work will be merged, and with the four cases that wait in any case, as in the example.
-- **Leftover faults as issues,** only when the project's line does not answer it: "Write down small faults that are left over as notes on the project's GitHub page ("issues"), at most three. Everybody who can see the project can read them; I can close them, but they stay readable. Never for security or lost data: those I tell only you."
+- **Leftover faults as issues,** only in the user's own repositories, and when the project's line does not answer it. In somebody else's, each issue waits for a yes to its text: "Write down small faults that are left over as notes on the project's GitHub page ("issues"), at most three, none that is already there. Everybody who can see the project can read them; I can close them, but they stay readable. Never for security or lost data: those I tell only you."
 - **A merge in somebody else's project, or of a fork:** each pull request by name.
 - **Personal data reaches somebody new,** or a message goes out: what, to whom, how many at most.
 - **Later sessions will do the same,** updates included: a tick with the exact line for the project's rules ("Later sessions" in `agents/cases/ask-the-user.md` (optional integration: project-cases)). It counts once it is merged, after a second agent has looked.

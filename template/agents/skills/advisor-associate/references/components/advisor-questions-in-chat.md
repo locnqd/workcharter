@@ -4,7 +4,7 @@ checked: 2026-12-25
 ---
 # Questions in chat
 
-At most two sentences before the first question, the most important one first, one line per option, a blank line between questions. Write plain Markdown, never a code block or a table. After a failed box, ask only what is still open and try the box again next round.
+At most two sentences before the first question, the most important one first, one line per option, a blank line between questions. Ask as many at a time as in a box, three and the closing one; the example shows each kind once. Write plain Markdown, never a code block or a table. After a failed box, ask only what is still open and try the box again next round.
 
 **⭐ O1. For whom is it, and when do they use it?** (guesses, pick any or write your own)
 - a) New volunteers, on their first evening

@@ -52,4 +52,4 @@ Then: what is missing, what to combine, did the list change the first answer? Be
 - Compare reasons, not votes. Opinions resting on the same page count as one.
 - Your choice hangs on a fact, or the web turned a conclusion around? Open the source yourself.
 - Answer an objection that several raise for different reasons. Taste stays with the user.
-- Tell the user briefly: which models, where they agree and differ, what you recommend, what changed your mind. Show both sides where the user decides.
+- Tell the user briefly: which models, where they agree and differ, what you recommend (in a brainstorm before the pick nothing; way A may name a leaning), what changed your mind. Show both sides where the user decides.

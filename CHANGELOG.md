@@ -4,7 +4,7 @@
 
 ### Breaking
 
-- **The middle level of `advisor-partner` is called `thorough`,** as in `advisor-associate`. `guided` is gone: update saved commands and plans.
+- **The middle level of `advisor-partner` is called `thorough`,** as in `advisor-associate`. Update saved commands and plans.
 
 ### Added
 
