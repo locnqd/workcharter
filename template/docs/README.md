@@ -31,7 +31,7 @@ Optional module folders sit beside these, one audience each: `product/` (product
 
 ## Rules
 
-- One page, one type. A page that needs two becomes two pages that link.
+- One page, one reader need, filed under one type. A leaflet or form may mix types; two different needs become two pages that link.
 - Every page has front matter with a one-sentence `summary` (schema: `dev/reference/front-matter.md`). The index is built from it.
 - A folder implies its audience. To list a page under another audience, add an `audience:` key (`dev`, `user`, `product`, `ops` or `security`); the index regroups it, the file stays where it is.
 - `_templates/` holds the starting point for each type; `python3 tools/new_doc.py` uses them.
