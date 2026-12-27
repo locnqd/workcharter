@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Collects and develops ideas together with a person, in the way they pick: ideas at once, their own first, or clarify first. Use when somebody asks for ideas, wants to think together, or wants several ways to reach a goal. Not for asking other models (second-opinion) or choosing between known ways.
+description: Collects and develops ideas together with a person, in the way they pick, such as ideas at once or their own first. Use when somebody asks for ideas, wants to think together, or wants several ways to reach a goal. Not for asking other models (second-opinion) or choosing between known ways.
 ---
 # Brainstorm
 
