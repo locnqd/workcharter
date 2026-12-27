@@ -78,4 +78,16 @@ BUNDLE_CLAUSES = {
             'item gets a link, not the text.'
         ),
     ),
+    'research-question/references/where-a-note-goes.md': (
+        (
+            '- **Always put such notes into Git here.** Leave this one out where other people work in '
+            'the repository. After this yes, write one line on it into the project\'s `AGENTS.md` '
+            '(optional integration: project-rules); without that file, ask again next time.'
+        ),
+        (
+            '- **What was chosen because of it** goes where the project keeps decisions, such as '
+            '`docs/decisions/` (optional integration: record-decision), with a link back. Link no '
+            'private note; name the sources there.'
+        ),
+    ),
 }

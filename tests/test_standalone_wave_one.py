@@ -26,7 +26,7 @@ REQUIRED_FILES = {
     "progress-report": ("references/rules.md",),
     "record-decision": (),
     "model-domain": ("CREDITS.md",),
-    "research-question": (),
+    "research-question": ("references/where-a-note-goes.md",),
     "brainstorm": (),
 }
 

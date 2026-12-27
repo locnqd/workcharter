@@ -23,7 +23,7 @@ You cannot write there? Use the folder you are in, and say that the note is gone
 Only for a note from 2: "This note lies only on this computer, in `<path>`. What shall happen with it?" In this order, without a recommendation, so that nobody lets it out by habit:
 - **Keep it private.** No answer means this too.
 - **Put it into Git.** Say who can read it then.
-- **Always put such notes into Git here.** Only in the user's own project: write that as one line into its `AGENTS.md` (optional integration: project-rules).
+- **Always put such notes into Git here.** Leave this one out where other people work in the repository. After this yes, write one line on it into the project's `AGENTS.md` (optional integration: project-rules); without that file, ask again next time.
 
 A subagent or a background agent asks nobody and hands the question on in its reply. Never offer it for a note with a secret, private data or an open security hole.
 

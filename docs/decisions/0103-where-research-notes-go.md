@@ -19,7 +19,7 @@ The owner decided these points on 2026-12-27 (paraphrase).
 - **The project's place and form come first.**
 - **No place:** `research/SHORT_NAME/` in the main worktree, with a `.gitignore` of its own. Nobody is asked before.
 - **A repository that others read:** a note for the team or about the project goes to the project's place. Somebody's own note, or one that cannot be told apart, stays private as above.
-- **One question afterwards:** keep it private, put it into Git, or always do so in this project. "Keep it private" comes first, so that nobody lets a note out by habit.
+- **One question afterwards:** keep it private, put it into Git, or, in a project of one person, always do so. "Keep it private" comes first, so that nobody lets a note out by habit.
 - **Form:** a small question is one `README.md`; many findings or sources add `findings.md` and `sources.md`.
 - Files of numbers, reports of a company and decisions have places of their own.
 
