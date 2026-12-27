@@ -23,6 +23,7 @@
 - `grant-authority` offers a tick: a finished part with an ordinary fault that could not be repaired goes in and is named in the report. Without the tick it waits.
 - A yes to a deletion covers what you named and the agent's own scratch, no other thing that the agent made.
 - Progress reports count a merged pull request whose red check is no real fault, with the reason written down, and name the check. Where the plan or the project asks for green, it still has to be green.
+- `write-doc` starts with who reads the page and what they must get done, then with the facts whose absence would harm or stop them. Is one missing, it asks, and the page says openly that it is not known. One type of page is now the usual case, no longer a must.
 
 ### Fixed
 
