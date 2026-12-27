@@ -6,7 +6,7 @@ checked: 2026-12-25
 
 ## "Start like this?"
 
-From `hardcore` on, about six plain lines: what the user picked, and your defaults for the rest. Below it, use the defaults and mention only what matters to the user; at `thorough`, ask how good it has to be and put the rest into "My own choices":
+From `hardcore` on, about six plain lines: what the user picked, and your defaults for the rest. Below it, use the defaults and mention only what matters to the user; at `thorough`, ask how good it has to be and put the rest into "My own choices", one question: all, all but (numbers), or one by one. Skipped? Ask once more and wait:
 
 - who builds: this session, one builder, or several with somebody leading them;
 - who checks it: the more a mistake would cost, the closer;
@@ -41,7 +41,7 @@ Look at the result yourself, against each "done when". Work that you built gets 
 
 ## A fault that the review found
 
-Have it fixed. From `thorough` on, also tell the user at once, in a few plain lines, while the work goes on: what fails and for whom, what you do now, and whether it says something about their original idea. A fault that cannot be solved, or a part not needed: [faults](faults.md#when-it-does-not-get-done) says who decides. Tell them too of a part that a review called superfluous. If they want to go on without the repair, open "The user wants a known fault merged" in [merge](merge.md). "Accept everything", said before the fault was found, is no yes to it; only the tick for it in a grant is.
+Have it fixed. From `thorough` on, also tell the user at once, in a few lines, while the work goes on: what fails and for whom, what you do now, and whether it says something about their original idea. A fault that cannot be solved, or a part not needed: [faults](faults.md#when-it-does-not-get-done) says who decides. Tell them too of a part that a review called superfluous. If they want to go on without the repair, open "The user wants a known fault merged" in [merge](merge.md). "Accept everything", said before the fault was found, is no yes to it; only the tick for it in a grant is.
 
 ## Merging
 
