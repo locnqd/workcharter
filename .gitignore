@@ -7,3 +7,7 @@ __pycache__/
 venv/
 .DS_Store
 **/.DS_Store
+
+# Private notes of one machine: plans and handoffs never go into Git
+/work/plans/
+/.handoffs/

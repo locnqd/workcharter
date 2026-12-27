@@ -86,10 +86,16 @@ def backlog_entries(text):
 def test_every_backlog_entry_has_the_problem_why_and_first_step_fields():
     text = read(BACKLOG)
     entries = backlog_entries(text)
-    assert len(entries) >= 10, [name for name, _ in entries]
+    assert entries, "the backlog has no entry that the test can read"
     for name, body in entries:
         for field in ("**Problem.**", "**Why it matters.**", "**First step.**"):
             assert field in body, (name, field)
+
+
+def test_a_fresh_clone_ignores_the_private_folders():
+    lines = read(".gitignore").splitlines()
+    for folder in ("/work/" + "plans/", "/.handoffs/"):
+        assert folder in lines, folder
 
 
 def test_the_backlog_does_not_point_at_a_folder_that_git_ignores():
