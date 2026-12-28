@@ -114,7 +114,7 @@ The [module cut guide](template/docs/dev/how-to/cut-a-module.md) shows how to re
 
 Two questions at creation fill five lines in the project's `AGENTS.md`: who merges, whether a red check may pass with a reason, which changes get a second reader, who merges over a serious known fault, and when agents may get more authority. A sixth line, whether agents may open issues for small faults that are left over, waits until the first one comes up.
 
-- `merge_policy`: `owner` (the default) means that you say yes to a merge, also beforehand; at the levels that ask more, you are asked before each merge, and from v0.20.0 you choose once which changes you see first; `agent` lets agents merge once the review that the change needs has passed.
+- `merge_policy`: `owner` (the default) means that you say yes to a merge, also beforehand. At the levels `thorough`, `hardcore` and `extreme`, the advisor asks before the work which changes you want to see first, and until you answer you see each one; a change with a known fault or a missing check, one that goes public, costs or deletes something, or one that lets agents do more is shown to you anyway. `agent` lets agents merge once the review that the change needs has passed.
 - `strictness`: "Just me" (the default) stops you rarely; "Real people use it" wants green CI and a second reader for all code.
 
 Afterwards change the lines, not the answers. The [merge policy page](template/docs/dev/explanation/merge-policy.md) says what each choice trades.
