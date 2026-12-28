@@ -1,5 +1,9 @@
 # workcharter
 
+> **The skills have moved to [conductory](https://github.com/nguyenquocduyloc/conductory),** a repository of their own that is easier to add to Claude, ChatGPT, Gemini and other programs. This repository is archived since 28 December 2026: you can still read it, copy it and start a project from it, but nothing here gets repairs any more.
+>
+> Three skills have a new name there: `advisor-associate` is `advisor-quick`, `grant-authority` is `work-while-away`, and `model-domain` is `define-terms`. Why the skills moved: [ADR 0106](docs/decisions/0106-skill-distribution.md).
+
 Skills and a project template for one person who works with AI agents. They tell the agent to find out what you really want before it builds, to have risky work checked by a second agent, and to ask you before anything that cannot be undone. They are instructions: a good model follows them, but nothing forces it to.
 
 **For whom:** you give an agent one sentence, it guesses the rest, and you notice at the end.
@@ -124,7 +128,7 @@ Afterwards change the lines, not the answers. The [merge policy page](template/d
 - **Claude Code** uses generated `.claude/` adapters and `CLAUDE.md` shims, enabled by default.
 - **OpenCode** follows `AGENTS.md` and its pointers into the Markdown harness. The skill installer can copy portable skills to `.opencode/skills/`.
 - **Codex** discovers `AGENTS.md` and can load project skills from `.agents/skills/`. See [Use Codex](template/docs/dev/how-to/use-with-other-agents.md#use-codex).
-- Install skills for Claude Code, Codex, OpenCode and other tools from the [generated workcharter-skills mirror](https://github.com/nguyenquocduyloc/workcharter-skills); see [ADR 0034](docs/decisions/0034-skill-distribution.md).
+- Install skills for Claude Code, Codex, OpenCode and other tools from [conductory](https://github.com/nguyenquocduyloc/conductory); see [ADR 0106](docs/decisions/0106-skill-distribution.md).
 
 Other tools can compile `AGENTS.md` into native configuration with a dedicated compiler such as rulesync or ruler. Golden task fixtures verify the scenario setup and grading against reference outcomes. Live agent evaluations run separately with an agent CLI.
 

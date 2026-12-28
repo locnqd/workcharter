@@ -1,5 +1,7 @@
 # Security policy
 
+> **This repository is archived since 28 December 2026.** It takes no reports and gets no repairs. For the skills, report in private in [conductory](https://github.com/nguyenquocduyloc/conductory/security/policy). What follows is kept as it was.
+
 ## Reporting a vulnerability
 
 Please report security problems privately. Do not open a public issue with the details. Use GitHub's private vulnerability reporting on the repository where the affected material lives: open the **Security** tab of this repository and choose **Report a vulnerability** for a problem in the template, its tools, its shipped workflows or a distributed skill. For a problem in a project you generated, use that project's Security tab when it has one.
@@ -23,7 +25,7 @@ This repository is a Copier template, so the code that can affect you is the cod
 - the supported standalone skill installer, which copies portable skills from `template/agents/skills/` and skips skills that declare `metadata.requires: work-tracker`; no portability is promised for tracker-bound skills;
 - distributed skill instructions when their behavior introduces a vulnerability, for example by making an agent leak private data, run destructive commands or bypass the review gates.
 
-Out of scope: vulnerabilities in Copier itself (please report those to the Copier project), in an agent tool you use with a generated project, and in a project after you generated it, which is yours to maintain. For a genuine third-party import, keep the source URL, exact revision or tag, author, license, local changes and import date in its import record and retain required notices; the policy is in [ADR 0034](docs/decisions/0034-skill-distribution.md). Report missing or misleading provenance privately rather than opening a public issue.
+Out of scope: vulnerabilities in Copier itself (please report those to the Copier project), in an agent tool you use with a generated project, and in a project after you generated it, which is yours to maintain. For a genuine third-party import, keep the source URL, exact revision or tag, author, license, local changes and import date in its import record and retain required notices; the policy is in [ADR 0034](docs/decisions/superseded/0034-skill-distribution.md). Report missing or misleading provenance privately rather than opening a public issue.
 
 ## Supported versions
 
