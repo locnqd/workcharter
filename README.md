@@ -35,7 +35,7 @@ You can write in your own language. Tested in Arabic, Bengali, Chinese, English,
 - **Only the skills:** you already have a project, or a folder without any code. `npx skills add nguyenquocduyloc/workcharter-skills`, then choose. To undo it, delete the skill folders and `skills-lock.json`. The installer is not ours and sends anonymous usage data; on macOS and Linux, `DISABLE_TELEMETRY=1` in front of the command turns that off. All the skills in the table come with it. The command needs Git and Node.js 22.20 or newer.
 - **The whole template:** a new project in which several agents will work for weeks. It adds rules, records of decisions, a work list, and tools that check the project. The files are yours, and you can delete parts: [quick start](#quick-start).
 
-This page describes v0.19.0 and what comes next: `/advisor-partner thorough` and `/brainstorm` arrive with the release after it. The template comes from the latest [release](https://github.com/nguyenquocduyloc/workcharter/releases). The skills command brings the version named in [mirror.json](https://github.com/nguyenquocduyloc/workcharter-skills/blob/main/mirror.json), which follows a release a little later. While it names one before v0.19.0, `/advisor-partner` has no `normal` either: for few questions take `/advisor-associate`. `orchestrate-work` and `merge-work` then work only with the template.
+This page describes v0.20.0. The template comes from the latest [release](https://github.com/nguyenquocduyloc/workcharter/releases). The skills command brings the version named in [mirror.json](https://github.com/nguyenquocduyloc/workcharter-skills/blob/main/mirror.json), which follows a release a little later. While it names v0.19.0, `/advisor-partner` has `guided` in place of `thorough`, and there is no `/brainstorm`. While it names one before v0.19.0, `/advisor-partner` has no `normal` either: for few questions take `/advisor-associate`. `orchestrate-work` and `merge-work` then work only with the template.
 
 You need Claude Code, Codex or OpenCode, and a strong model. A second agent uses your normal AI allowance. The new skills also work without GitHub.
 
@@ -114,7 +114,7 @@ The [module cut guide](template/docs/dev/how-to/cut-a-module.md) shows how to re
 
 Two questions at creation fill five lines in the project's `AGENTS.md`: who merges, whether a red check may pass with a reason, which changes get a second reader, who merges over a serious known fault, and when agents may get more authority. A sixth line, whether agents may open issues for small faults that are left over, waits until the first one comes up.
 
-- `merge_policy`: `owner` (the default) means that you say yes to a merge, also beforehand; at the levels that ask more, you are asked before each merge, and after v0.19.0 you choose once which changes you see first; `agent` lets agents merge once the review that the change needs has passed.
+- `merge_policy`: `owner` (the default) means that you say yes to a merge, also beforehand; at the levels that ask more, you are asked before each merge, and from v0.20.0 you choose once which changes you see first; `agent` lets agents merge once the review that the change needs has passed.
 - `strictness`: "Just me" (the default) stops you rarely; "Real people use it" wants green CI and a second reader for all code.
 
 Afterwards change the lines, not the answers. The [merge policy page](template/docs/dev/explanation/merge-policy.md) says what each choice trades.

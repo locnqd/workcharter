@@ -2,9 +2,13 @@
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-28
+
+What to do by hand: [release notes](docs/maintainers/release-notes/v0.20.0.md).
+
 ### Breaking
 
-- **The middle level of `advisor-partner` is called `thorough`,** as in `advisor-associate`. Update saved commands and plans.
+- **The middle level of `advisor-partner` is called `thorough`,** as in `advisor-associate`. `guided` is gone and nothing translates it: update saved commands, plans and your own pages.
 
 ### Added
 
@@ -14,11 +18,16 @@
 
 ### Changed
 
-- **What the advisors ask.** From `thorough` on, each box ends with one short question: is there anything else you want to say? You can go on, ask for an explanation, ask for another AI, or type a thought. At `normal` there is no such question. The last box before the work asks topic by topic, and each question holds the list it is about. "The advisor chooses" stands beside a choice only when there is room. The advisor's own choices are numbered, and you answer all, all but some, or one by one; silence no longer accepts them.
-- **What a review says about a fault that stops a merge:** when it counts as closed, whether the part is needed, and whether it can be solved at all. A "no" to the last two is confirmed once, and then nobody goes on patching. A suggested repair is one candidate, not an order. From `thorough` on, the advisor tells you at once what a review found.
-- **A fault stops a merge only when the reviewer can name who meets it,** in ordinary use or on purpose. One that nobody meets is a remark, and you still read of it when data or a secret is at stake. Cases with one cause are one fault. When a repair costs more than the part is worth, `normal` takes the cheap way and says so, and from `thorough` on you pick.
-- **Before you leave,** `grant-authority` asks in as many boxes as the plan needs, also what to do when a part cannot be repaired, when an idea of yours does not work, and when something comes up that nobody foresaw.
+- **What the advisors ask.** From `thorough` on, each box ends with one short question: is there anything else you want to say? You can go on, ask for an explanation, ask for another AI, or type a thought. At `normal` there is no such question. From `thorough` on, `advisor-partner` asks its last boxes before the work topic by topic, each question holding the list it is about, and the advisor's own choices are numbered: you answer all, all but some, or one by one, and silence no longer accepts them. "The advisor chooses" stands beside a choice only when there is room, and a free trial that can be undone adds "The advisor tests, then chooses".
+- **What a review says about a fault that stops a merge:** when it counts as closed, whether the part is needed, and whether it can be solved at all. A "no" to the last two stops the repair of that part; one from an ordinary reviewer is confirmed first. A suggested repair is one candidate, not an order. From `thorough` on, the advisor tells you at once what a review found.
+- **A fault stops a merge only when the reviewer can name who meets it,** in ordinary use or on purpose. One that nobody meets is a remark, and you still read of it when data or a secret is at stake. A doubt about a security hole or harm that cannot be undone still stops it. Cases with one cause are one fault. When a repair costs more than the part is worth, `normal` takes the cheap way and says so, but asks before you get less than you asked for; from `thorough` on you pick.
+- **When a repair does not hold,** at `normal` the agent that leads picks the other way itself and names it in the report. It deletes nothing, and it asks before you get less than you asked for or a part is dropped.
+- **Before you leave,** `grant-authority` asks in as many boxes as the plan needs. From `thorough` on, also what to do when a part cannot be repaired, when an idea of yours does not work, and when something comes up that nobody foresaw.
 - `second-opinion` has two briefs, one for ideas and one for a decision, and one session for each topic. Where people see, do or may lose something, the asked model first speaks as several different users. `research-question` looks in the project first and says how old a finding may be. It uses the project's place for notes. Without one, or for your own note in a repository that others read, it writes to `research/SHORT_NAME/`, which Git ignores, and asks once afterwards whether the note goes into Git.
+- Before your own ideas first go to a model of another company, `second-opinion` asks.
+- Where the documentation and a real run disagree, the agent follows the run and says so; when data could be lost, it asks. A page on medicine, law or safety from `write-doc` goes to a qualified person.
+- When a new project starts, `advisor-partner` can offer the public [templates](https://github.com/nguyenquocduyloc/template-draft).
+- A skill that brings its own list of limits, for a project without one, now also asks before it deletes a branch that is not merged. `merge-work` also names production, another company's model and outside packages there.
 - From `thorough` on, the advisor asks one question before it builds: which finished changes you want to see before they are merged. Before, it asked at each one. Where the project lets agents merge, nothing changes.
 - `grant-authority` offers a tick: a finished part with an ordinary fault that could not be repaired goes in and is named in the report. Without the tick it waits.
 - A yes to a deletion covers what you named and the agent's own scratch, no other thing that the agent made.
