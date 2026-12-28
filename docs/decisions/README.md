@@ -13,7 +13,7 @@ A generated project has its own [decision directory](../../template/docs/decisio
 | Decision records | [0031](0031-decision-records.md) | Use MADR records, one current record per topic, immutable within a major version, restated whole on change, renumbered at a new major version or repository. |
 | Repository | [0032](0032-repository-shape-and-modularity.md) | One Copier product with `template/` as the single source, separate docs, work and harness, docs by audience and type, the standard profile by default, and a modularity principle. |
 | Harness | [0033](0033-agent-harness.md) | Portable, tool-neutral harness under `agents/`: flat skills, checked charter lists, routing in charters and method in skills, Claude Code adapters plus the open-standard paths. |
-| Harness | [0034](0034-skill-distribution.md) | Skills run alone or declare the work-tracker dependency, third-party imports keep provenance, and a generated mirror publishes the skills. |
+| Skill distribution | [0106](0106-skill-distribution.md) | The skills are maintained in conductory and nowhere else. This repository and the mirror are archived with a note and keep the copies they have. |
 | Skill components | [0091](0091-shared-skill-components-and-explicit-paths.md) | Each skill carries its own copies of shared rules and works when installed alone, and only this repository's tests check the paths that a skill names. |
 | Project checks | [0090](0090-project-checks.md) | The project check turns red only for a real fault, makes generated copies again by itself without touching what a person wrote, and looks for clear forms of secrets before each push. |
 | Work items and records | [0092](0092-work-items-questions-and-records.md) | A work item is one note for the next session with three states and no gate, and a decision record names the user only when the user chose. |
@@ -45,8 +45,8 @@ The old records keep their original text; only their front matter marks them sup
 | [0006](superseded/0006-keep-the-role-roster-and-admission-test.md) | Keep the role roster and admission test | [0088](0088-roles.md) |
 | [0007](superseded/0007-use-flat-skills-and-charter-skill-lists.md) | Use flat skills and charter skill lists | [0033](0033-agent-harness.md) |
 | [0008](superseded/0008-separate-charter-routing-from-skill-method.md) | Separate charter routing from skill method | [0033](0033-agent-harness.md) |
-| [0009](superseded/0009-declare-skill-dependencies-for-standalone-installation.md) | Declare skill dependencies for standalone installation | [0034](0034-skill-distribution.md) |
-| [0010](superseded/0010-curate-third-party-skill-imports.md) | Curate third-party skill imports | [0034](0034-skill-distribution.md) |
+| [0009](superseded/0009-declare-skill-dependencies-for-standalone-installation.md) | Declare skill dependencies for standalone installation | [0106](0106-skill-distribution.md) |
+| [0010](superseded/0010-curate-third-party-skill-imports.md) | Curate third-party skill imports | [0106](0106-skill-distribution.md) |
 | [0011](superseded/0011-require-python-3-13.md) | Require Python 3.13 | [0040](0040-releases-and-versions.md) |
 | [0012](superseded/0012-start-releases-at-v0-1-0.md) | Start releases at v0.1.0 | [0040](0040-releases-and-versions.md) |
 | [0013](superseded/0013-single-owner-organization-access.md) | Keep single-owner organization access | [0087](0087-this-repositorys-gate.md) |
@@ -63,10 +63,11 @@ The old records keep their original text; only their front matter marks them sup
 | [0024](superseded/0024-let-a-role-land-its-own-record.md) | Let a role land its own record on the item branch | [0088](0088-roles.md) |
 | [0025](superseded/0025-move-the-repository-to-the-owners-personal-account.md) | Move the repository to the owner's personal account | [0087](0087-this-repositorys-gate.md) |
 | [0026](superseded/0026-default-to-owner-merges-and-the-standard-profile-and-drop-unmaintained-adapters.md) | Default to owner merges and the standard profile, and drop unmaintained adapters | [0032](0032-repository-shape-and-modularity.md), [0033](0033-agent-harness.md), [0102](0102-merging.md) |
-| [0027](superseded/0027-publish-the-skills-through-a-generated-mirror-repository.md) | Publish the skills through a generated mirror repository | [0034](0034-skill-distribution.md) |
+| [0027](superseded/0027-publish-the-skills-through-a-generated-mirror-repository.md) | Publish the skills through a generated mirror repository | [0106](0106-skill-distribution.md) |
 | [0028](superseded/0028-ask-clarifying-and-decision-questions-and-keep-an-advisor-plan.md) | Ask clarifying and decision questions and keep an advisor plan | [0105](0105-advisor-method.md), [0098](0098-asking-the-user-and-authority.md) |
 | [0029](superseded/0029-ground-and-judge-the-advisors-recommendations.md) | Ground and judge the advisor's recommendations | [0105](0105-advisor-method.md), [0098](0098-asking-the-user-and-authority.md) |
 | [0030](superseded/0030-add-second-opinion-skill-and-drop-delegated-mode.md) | Add a second-opinion skill and drop delegated mode | [0105](0105-advisor-method.md) |
+| [0034](superseded/0034-skill-distribution.md) | Skill distribution | [0106](0106-skill-distribution.md) |
 | [0035](superseded/0035-roles.md) | Roles | [0088](0088-roles.md) |
 | [0036](superseded/0036-asking-and-authority.md) | Asking the owner and authority | [0098](0098-asking-the-user-and-authority.md) |
 | [0037](superseded/0037-advisor-method.md) | Advisor method | [0105](0105-advisor-method.md) |

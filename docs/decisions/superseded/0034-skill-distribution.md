@@ -1,11 +1,12 @@
 ---
 title: Skill distribution
 type: decision
-status: accepted
+status: superseded
 summary: Skills are canonical in template/agents/skills, run alone or declare the work-tracker dependency, third-party imports are adapted with provenance, and a generated mirror publishes the skills for direct installation.
 date: 2026-12-10
 decision_makers: human
 supersedes: ["0009", "0010", "0027"]
+superseded_by: ["0106"]
 ---
 # 0034: Skill distribution
 
@@ -38,7 +39,7 @@ The template's procedures are useful outside generated projects, but some depend
 
 ## Where it runs
 
-- [Standalone installer](../../template/tools/install_skills.py) and its tests in [`tests/test_template.py`](../../tests/test_template.py); [path checks](../../tests/skill_paths.py) inspect the shipped skills.
-- [Adding a skill](../../template/docs/dev/how-to/add-a-skill.md) and the [`write-skill` checklist](../../template/agents/skills/write-skill/references/checklist.md) hold the import provenance record.
-- [Installation guide and mirror routes](../../template/docs/dev/how-to/use-with-other-agents.md) and the [skill schema](../../template/docs/dev/reference/front-matter.md).
+- [Standalone installer](../../../template/tools/install_skills.py) and its tests in [`tests/test_template.py`](../../../tests/test_template.py); [path checks](../../../tests/skill_paths.py) inspect the shipped skills.
+- [Adding a skill](../../../template/docs/dev/how-to/add-a-skill.md) and the [`write-skill` checklist](../../../template/agents/skills/write-skill/references/checklist.md) hold the import provenance record.
+- [Installation guide and mirror routes](../../../template/docs/dev/how-to/use-with-other-agents.md) and the [skill schema](../../../template/docs/dev/reference/front-matter.md).
 - The mirror's own workflow runs in the mirror repository, not here.
