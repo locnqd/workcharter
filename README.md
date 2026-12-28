@@ -36,10 +36,10 @@ You can write in your own language. Tested in Arabic, Bengali, Chinese, English,
 
 ## Only the skills, or the whole template?
 
-- **Only the skills:** you already have a project, or a folder without any code. `npx skills add nguyenquocduyloc/workcharter-skills`, then choose. To undo it, delete the skill folders and `skills-lock.json`. The installer is not ours and sends anonymous usage data; on macOS and Linux, `DISABLE_TELEMETRY=1` in front of the command turns that off. All the skills in the table come with it. The command needs Git and Node.js 22.20 or newer.
+- **Only the skills:** you already have a project, or a folder without any code. `npx skills add nguyenquocduyloc/conductory`, then choose. To undo it, delete the skill folders and `skills-lock.json`. The installer is not ours and sends anonymous usage data; on macOS and Linux, `DISABLE_TELEMETRY=1` in front of the command turns that off. All the skills in the table come with it, three of them under the new names above. The command needs Git and Node.js 22.20 or newer.
 - **The whole template:** a new project in which several agents will work for weeks. It adds rules, records of decisions, a work list, and tools that check the project. The files are yours, and you can delete parts: [quick start](#quick-start).
 
-This page describes v0.20.0. The template comes from the latest [release](https://github.com/nguyenquocduyloc/workcharter/releases). The skills command brings the version named in [mirror.json](https://github.com/nguyenquocduyloc/workcharter-skills/blob/main/mirror.json), which follows a release a little later. While it names v0.19.0, `/advisor-partner` has `guided` in place of `thorough`, and there is no `/brainstorm`. While it names one before v0.19.0, `/advisor-partner` has no `normal` either: for few questions take `/advisor-associate`. `orchestrate-work` and `merge-work` then work only with the template.
+This page describes v0.20.0. The template comes from the latest [release](https://github.com/nguyenquocduyloc/workcharter/releases).
 
 You need Claude Code, Codex or OpenCode, and a strong model. A second agent uses your normal AI allowance. The new skills also work without GitHub.
 
